@@ -1,12 +1,14 @@
 # From the Adoption table in project-ecosystem/projects/powsybl/powsybl.md (Public rows only).
 # Coreso is listed there as Anecdotal and is left out until approved for this site.
+# Logos: RTE, TenneT, Grupo AIA from the Community Logos cache (Brandfetch);
+# Baltic RCC and Artelys from projects/powsybl/slide/ (recolored for light backgrounds).
 - name: RTE
-  roles: [Contributor, Adopter]
+  logo: images/orgs/rte.png
 - name: TenneT
-  roles: [Adopter]
+  logo: images/orgs/tennet.png
 - name: Baltic RCC
-  roles: [Adopter]
+  logo: images/orgs/baltic-rcc.png
 - name: Artelys
-  roles: [Contributor]
+  logo: images/orgs/artelys.png
 - name: Grupo AIA
-  roles: [Contributor]
+  logo: images/orgs/grupo-aia.png

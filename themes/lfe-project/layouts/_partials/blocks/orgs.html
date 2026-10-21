@@ -1,5 +1,5 @@
 {{- /* Organizations from data/<source>.yaml (default: organizations).
-       Each entry: name, roles (list), url, logo (optional). */ -}}
+       Each entry: name, logo (optional), url (optional), roles (optional list). */ -}}
 {{- $b := .b }}
 {{- $orgs := index hugo.Data ($b.source | default "organizations") }}
 <section class="section{{ if .tint }} tinted{{ end }}"{{ with $b.id }} id="{{ . }}"{{ end }}>
@@ -7,9 +7,9 @@
     {{- partial "section-head.html" $b }}
     <ul class="orgs">
       {{- range $orgs }}
-      <li class="org">
+      <li class="org{{ if .logo }} has-logo{{ end }}">
         {{- if .logo }}<img src="{{ .logo | relURL }}" alt="{{ .name }}" loading="lazy">{{ else }}<span class="org-name">{{ .name }}</span>{{ end }}
-        <span class="org-roles">{{ delimit .roles ", " }}</span>
+        {{- with .roles }}<span class="org-roles">{{ delimit . ", " }}</span>{{ end }}
       </li>
       {{- end }}
     </ul>
