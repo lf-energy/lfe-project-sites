@@ -40,7 +40,7 @@ Any page can list `blocks` in its front matter. Each block's `type` selects a pa
 | `steps` | numbered list (use cases) | `items [{text, link {label, url}}]` |
 | `code` | text beside code snippets | `text`, `snippets [{label, language, code}]`, `buttons` |
 | `orgs` | organizations from `data/organizations.yaml` | `heading`, `intro` |
-| `resources` | links from `data/resources.yaml`, newest first | `featured`, `limit`, `groupByType` |
+| `resources` | links from `data/resources.yaml`, newest first (entries: `title`, `url`, `type`, `date`, `venue`, `note`, `featured`, `yearOnly`) | `featured`, `limit`, `groupByType` |
 | `video` | YouTube playlist or video | `playlist` or `video` |
 | `cta` | colored call-to-action band | `heading`, `text`, `buttons` |
 

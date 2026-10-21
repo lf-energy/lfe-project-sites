@@ -2,7 +2,7 @@
   {{- range . }}
   <li class="resource">
     <a href="{{ .url }}">
-      <span class="resource-meta">{{ .type }} · {{ time.Format "January 2006" .date }}{{ with .venue }} · {{ . }}{{ end }}</span>
+      <span class="resource-meta">{{ .type }} · {{ time.Format (cond (eq .yearOnly true) "2006" "January 2006") .date }}{{ with .venue }} · {{ . }}{{ end }}</span>
       <span class="resource-title">{{ .title }}</span>
       {{- with .note }}<span class="resource-note">{{ . }}</span>{{ end }}
     </a>

@@ -1,0 +1,80 @@
+baseURL = "https://example.org/"   # TODO: set to the site's real domain before deploying
+title = "SEAPATH"
+locale = "en"
+theme = "lfe-project"
+themesDir = "../../themes"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term", "RSS"]
+
+[markup.highlight]
+  style = "dracula"
+  noClasses = true
+
+[params]
+  tagline = "Real-time virtualization platform for digital substations"
+  description = "Open source, real-time virtualization platform that runs protection, automation, and control applications from multiple vendors on shared substation servers."
+  logo = "images/seapath-horizontal-color.svg"
+  logoOnDark = "images/seapath-horizontal-knockout-white.svg"
+  icon = "images/seapath-icon-color.svg"
+  headerButton = { label = "GitHub", url = "https://github.com/seapath" }
+
+  # Colors taken from the SEAPATH logo (lf-energy/artwork, seapath-icon-color.svg).
+  # secondaryText is the logo's mid blue, which passes WCAG AA on white; #009ADE does not.
+  [params.brand]
+    primary = "#003764"
+    primaryDeep = "#001E38"
+    secondary = "#009ADE"
+    secondaryText = "#086CB7"
+    accent = "#B1E8FC"
+    onAccent = "#003764"
+    tint = "#F2F8FC"
+    ink = "#0F2235"
+
+  [params.lfenergy]
+    stage = "Graduated"
+
+  [[params.footerColumns]]
+    title = "Project"
+    links = [
+      { name = "Capabilities", url = "/capabilities/" },
+      { name = "Use cases", url = "/use-cases/" },
+      { name = "Get started", url = "/get-started/" },
+      { name = "Resources", url = "/resources/" },
+    ]
+  [[params.footerColumns]]
+    title = "Develop"
+    links = [
+      { name = "GitHub", url = "https://github.com/seapath" },
+      { name = "Documentation", url = "https://lf-energy.atlassian.net/wiki/spaces/SEAP/overview" },
+      { name = "Security policy", url = "https://github.com/seapath/.github/blob/main/SECURITY.md" },
+    ]
+  [[params.footerColumns]]
+    title = "Community"
+    links = [
+      { name = "Mailing list", url = "https://lists.lfenergy.org/g/SEAPATH" },
+      { name = "Slack", url = "https://lfenergy.slack.com/archives/C01EH8ZLJTC" },
+      { name = "Meeting calendar", url = "https://zoom-lfx.platform.linuxfoundation.org/meetings/seapath?view=month" },
+      { name = "LinkedIn", url = "https://www.linkedin.com/showcase/seapath-project/" },
+    ]
+
+[menus]
+  [[menus.main]]
+    name = "Capabilities"
+    url = "/capabilities/"
+    weight = 10
+  [[menus.main]]
+    name = "Use cases"
+    url = "/use-cases/"
+    weight = 20
+  [[menus.main]]
+    name = "Get started"
+    url = "/get-started/"
+    weight = 30
+  [[menus.main]]
+    name = "Community"
+    url = "/community/"
+    weight = 40
+  [[menus.main]]
+    name = "Resources"
+    url = "/resources/"
+    weight = 50

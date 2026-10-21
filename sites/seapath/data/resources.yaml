@@ -1,0 +1,65 @@
+# From Learn more in project-ecosystem/projects/seapath/seapath.md.
+# Entries with only a year in the overview use January 1 for sorting and yearOnly: true, so the page shows the year alone.
+- title: "SEAPATH 2026 Annual Review to the LF Energy TAC"
+  url: https://github.com/lf-energy/tac/blob/main/meetings/2026/2026-07-21/SEAPATH_2026_Annual_Review.pdf
+  type: Talk
+  venue: LF Energy TAC
+  date: 2026-07-21
+- title: "EcoPhi on SEAPATH: Virtualizing Substation Monitoring and Analytics for Grid Efficiency and Reliability"
+  url: https://lfenergy.org/ecophi-on-seapath-virtualizing-substation-monitoring-and-analytics-for-grid-efficiency-and-reliability/
+  type: Case study
+  date: 2025-12-01
+  featured: true
+- title: "Building the digital substation: Exploring the LF Energy SEAPATH architecture on Red Hat Enterprise Linux"
+  url: https://developers.redhat.com/articles/2025/11/18/exploring-lf-energy-seapath-architecture-rhel
+  type: Article
+  venue: Red Hat Developer
+  date: 2025-11-18
+- title: "What Do Virtualization and SEAPATH Really Change for RTE?"
+  url: https://lfenergysummiteu2025.sched.com/event/26Ixk/what-do-virtualization-and-seapath-really-change-for-rte-bastien-desbos-rte
+  type: Talk
+  venue: LF Energy Summit
+  date: 2025-09-10
+- title: "A Case Study on Testing LFE Seapath at National Grid Electricity Transmission"
+  url: https://lfenergysummiteu2025.sched.com/event/26Ixn/a-case-study-on-testing-lfe-seapath-at-national-grid-electricity-transmission-thomas-charton-national-grid-electricity-transmission
+  type: Talk
+  venue: LF Energy Summit
+  date: 2025-09-10
+- title: "Streamlining SEAPATH Deployment and Management in Electrical Substations"
+  url: https://lfenergysummiteu2025.sched.com/event/26J6Y/streamlining-seapath-deployment-and-management-in-electrical-substations-matias-vara-red-hat-erwann-roussy-savoir-faire-linux
+  type: Talk
+  venue: LF Energy Summit
+  date: 2025-09-10
+- title: "SEAPATH: What's New - Recent Improvements and Future Developments"
+  url: https://lfenergysummiteu2025.sched.com/event/26IxV/seapath-whats-new-recent-improvements-and-future-developments-eloi-bail-savoir-faire-linux
+  type: Talk
+  venue: LF Energy Summit
+  date: 2025-09-10
+- title: "National Grid Electricity Transmission and GE Vernova Collaborate on LF Energy SEAPATH to Advance Virtualized Protection and Control"
+  url: https://lfenergy.org/national-grid-electricity-transmission-and-ge-vernova-collaborate-on-lf-energy-seapath-to-advance-virtualized-protection-and-control/
+  type: Case study
+  date: 2025-01-01
+  yearOnly: true
+  featured: true
+- title: "LF Energy SEAPATH Project Completes Security Audit and Threat Model"
+  url: https://lfenergy.org/lf-energy-seapath-project-completes-security-audit-and-threat-model/
+  type: Security audit
+  date: 2024-12-19
+  note: "OSTIF-coordinated audit and threat model by Ada Logics (April–June 2024), including an ISA/IEC 62443 assessment with 14 recommendations."
+  featured: true
+- title: "SEAPATH - Current Application and Perspectives"
+  url: https://lfenergysummit2024.sched.com/event/1ehJF/seapath-current-application-and-perspectives-bastien-desbos-florent-carli-rte
+  type: Talk
+  venue: LF Energy Summit
+  date: 2024-09-06
+- title: "Deploying a Virtual IED on LF Energy SEAPATH, Advices and Experience Feedback"
+  url: https://lfenergysummit2024.sched.com/event/1ehJL/deploying-a-virtual-ied-on-lf-energy-seapath-advices-and-experience-feedback-erwann-roussy-savoir-faire-linux-camilo-de-arriba-ge-vernova
+  type: Talk
+  venue: LF Energy Summit
+  date: 2024-09-06
+- title: "RTE Deploys LF Energy SEAPATH for Virtual Protection Automation and Control"
+  url: https://lfenergy.org/rte-deploys-lf-energy-seapath-for-virtual-protection-automation-and-control/
+  type: Case study
+  date: 2024-01-01
+  yearOnly: true
+  featured: true
