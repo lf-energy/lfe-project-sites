@@ -14,7 +14,7 @@ disableKinds = ["taxonomy", "term", "RSS"]
   tagline = "Building blocks for grid analysis, visualization, and simulation"
   description = "Modular, open source framework for grid modeling, analysis, and visualization, used to build and extend planning and operations tools."
   logo = "images/powsybl-horizontal-color.svg"
-  logoOnDark = "images/powsybl-horizontal-reversed.svg"   # color cubes, white type; the artwork white version flattens the cubes
+  logoOnDark = "images/powsybl-horizontal-white.svg"   # corrected white (solid gray cube faces); see lf-energy/artwork PR
   icon = "images/powsybl-icon-color.svg"
   headerButton = { label = "GitHub", url = "https://github.com/powsybl" }
 
