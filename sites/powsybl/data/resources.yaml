@@ -1,0 +1,52 @@
+# From Learn more in project-ecosystem/projects/powsybl/powsybl.md.
+# type: Case study | Talk | Security audit. featured: shown on the home page.
+- title: "Grid Security at Scale: How TenneT Built a 10× Faster Analysis Platform on PowSyBl"
+  url: https://lfenergy.org/grid-security-at-scale-tennet-powsybl/
+  type: Case study
+  date: 2026-04-02
+  featured: true
+- title: "PowSyBl: A community-led open source project for European grid sovereignty"
+  url: https://lfenergy.org/powsybl-a-community-led-open-source-project-for-european-grid-sovereignty/
+  type: Case study
+  date: 2025-10-21
+  featured: true
+- title: "PowSyBl: Grid modeling at the core of Europe's power grid planning and operation"
+  url: https://lfenergysummiteu2025.sched.com/event/26J6V/lfe-project-powsybl-grid-modeling-at-the-core-of-europes-power-grid-planification-and-operation-nicolas-omont-artelys
+  type: Talk
+  venue: LF Energy Summit
+  date: 2025-09-10
+- title: "Audit of LF Energy PowSyBl ensures security of power systems tool"
+  url: https://lfenergy.org/audit-of-lf-energy-powsybl-ensures-security-of-power-systems-tool/
+  type: Security audit
+  date: 2025-07-29
+  note: "OSTIF-coordinated audit by Ada Logics of 13 core repositories; nine issues found (three moderate, six low), all fixed."
+  featured: true
+- title: "Baltic RCC's use of open source technology to meet energy transition challenges"
+  url: https://lfenergy.org/baltic-rccs-use-of-open-source-technology-to-meet-energy-transition-challenges/
+  type: Case study
+  date: 2024-10-07
+- title: "European Merging Function made open source"
+  url: https://lfenergysummit2024.sched.com/event/1ehIZ/european-merging-function-made-open-source-kristjan-vilgo-baltic-rcc-elering
+  type: Talk
+  venue: LF Energy Summit
+  date: 2024-09-05
+- title: "Non-linear Optimal Power Flows in PowSyBl"
+  url: https://lfenergysummit2024.sched.com/event/1ehI5/powsybl-ac-optimal-power-flows-nicolas-omont-artelys
+  type: Talk
+  venue: LF Energy Summit
+  date: 2024-09-05
+- title: "Electrical Grid Modelling and Simulation Through PowSyBl - A Hands-On Approach"
+  url: https://community.linuxfoundation.org/events/details/lfhq-lf-energy-presents-electrical-grid-modelling-and-simulation-through-powsybl-a-hands-on-approach/
+  type: Talk
+  venue: LF Energy webinar
+  date: 2024-06-03
+- title: "GridSuite and PowSyBl: an Open Source approach to develop advanced tools for grid analysis and simulation of power systems"
+  url: https://archive.fosdem.org/2024/schedule/event/fosdem-2024-1918-gridsuite-and-powsybl-an-open-source-approach-to-develop-advanced-tools-for-grid-analysis-and-simulation-of-power-systems-/
+  type: Talk
+  venue: FOSDEM
+  date: 2024-02-03
+- title: "Sharing the operational cost of Europe's electricity grid: optimization and transparency through open source"
+  url: https://archive.fosdem.org/2024/schedule/event/fosdem-2024-2640-sharing-the-operational-cost-of-europe-s-electricity-grid-optimization-and-transparency-through-open-source/
+  type: Talk
+  venue: FOSDEM
+  date: 2024-02-03

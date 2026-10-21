@@ -1,0 +1,16 @@
+{{- $b := .b }}
+<section class="section{{ if .tint }} tinted{{ end }}"{{ with $b.id }} id="{{ . }}"{{ end }}>
+  <div class="container intro{{ if $b.image }} has-image{{ end }}">
+    <div class="intro-text">
+      {{- with $b.heading }}<h2>{{ . }}</h2>{{ end }}
+      <div class="prose">{{ $b.text | markdownify }}</div>
+      {{- with $b.link }}<p><a class="more" href="{{ .url | relURL }}">{{ .label }}</a></p>{{ end }}
+    </div>
+    {{- with $b.image }}
+    <figure class="intro-figure">
+      <img src="{{ .src | relURL }}" alt="{{ .alt }}" loading="lazy">
+      {{- with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+    </figure>
+    {{- end }}
+  </div>
+</section>

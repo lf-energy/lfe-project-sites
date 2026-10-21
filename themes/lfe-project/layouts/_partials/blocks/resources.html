@@ -1,0 +1,24 @@
+{{- /* Resources from data/<source>.yaml (default: resources), newest first.
+       Options: featured (only featured entries), limit, groupByType. */ -}}
+{{- $b := .b }}
+{{- $items := index hugo.Data ($b.source | default "resources") }}
+{{- if $b.featured }}{{ $items = where $items "featured" true }}{{ end }}
+{{- $items = sort $items "date" "desc" }}
+{{- with $b.limit }}{{ $items = first . $items }}{{ end }}
+<section class="section{{ if .tint }} tinted{{ end }}"{{ with $b.id }} id="{{ . }}"{{ end }}>
+  <div class="container">
+    {{- partial "section-head.html" $b }}
+    {{- if $b.groupByType }}
+      {{- range $type := $b.groupByType }}
+        {{- $group := where $items "type" $type }}
+        {{- with $group }}
+        <h3 class="group-title">{{ $type }}s</h3>
+        {{- partial "resource-list.html" . }}
+        {{- end }}
+      {{- end }}
+    {{- else }}
+      {{- partial "resource-list.html" $items }}
+    {{- end }}
+    {{- with $b.link }}<p class="section-more"><a class="more" href="{{ .url | relURL }}">{{ .label }}</a></p>{{ end }}
+  </div>
+</section>

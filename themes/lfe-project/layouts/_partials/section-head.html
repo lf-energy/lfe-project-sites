@@ -1,0 +1,6 @@
+{{- if or .heading .intro }}
+<div class="section-head">
+  {{- with .heading }}<h2>{{ . }}</h2>{{ end }}
+  {{- with .intro }}<p>{{ . | markdownify }}</p>{{ end }}
+</div>
+{{- end }}

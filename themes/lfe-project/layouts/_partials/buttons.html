@@ -1,0 +1,7 @@
+{{- with .buttons }}
+<div class="buttons">
+  {{- range $i, $btn := . }}
+  <a class="btn {{ if eq $i 0 }}btn-primary{{ else }}btn-secondary{{ end }}" href="{{ $btn.url | relURL }}">{{ $btn.label }}</a>
+  {{- end }}
+</div>
+{{- end }}

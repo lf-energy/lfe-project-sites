@@ -1,0 +1,14 @@
+{{- $b := .b }}
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      {{- with $b.eyebrow }}<p class="eyebrow">{{ . | markdownify }}</p>{{ end }}
+      <h1>{{ $b.title }}</h1>
+      {{- with $b.subtitle }}<p class="hero-sub">{{ . | markdownify }}</p>{{ end }}
+      {{- partial "buttons.html" (dict "buttons" $b.buttons "onDark" true) }}
+    </div>
+    {{- with $b.image }}
+    <div class="hero-art" aria-hidden="true"><img src="{{ . | relURL }}" alt=""></div>
+    {{- end }}
+  </div>
+</section>

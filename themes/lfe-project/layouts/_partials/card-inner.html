@@ -1,0 +1,4 @@
+{{- with .icon }}<span class="card-icon">{{ partial "icon.html" . }}</span>{{ end }}
+{{- with .meta }}<p class="card-meta">{{ . }}</p>{{ end }}
+<h3>{{ .title }}</h3>
+{{- with .text }}<p>{{ . | markdownify }}</p>{{ end }}

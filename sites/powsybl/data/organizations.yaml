@@ -1,0 +1,12 @@
+# From the Adoption table in project-ecosystem/projects/powsybl/powsybl.md (Public rows only).
+# Coreso is listed there as Anecdotal and is left out until approved for this site.
+- name: RTE
+  roles: [Contributor, Adopter]
+- name: TenneT
+  roles: [Adopter]
+- name: Baltic RCC
+  roles: [Adopter]
+- name: Artelys
+  roles: [Contributor]
+- name: Grupo AIA
+  roles: [Contributor]

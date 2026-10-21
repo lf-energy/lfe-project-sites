@@ -1,0 +1,9 @@
+{{- /* YouTube playlist (playlist: list ID) or single video (video: ID). */ -}}
+{{- $b := .b }}
+{{- $src := cond (isset $b "playlist") (printf "https://www.youtube-nocookie.com/embed/videoseries?list=%s" $b.playlist) (printf "https://www.youtube-nocookie.com/embed/%s" $b.video) }}
+<section class="section{{ if .tint }} tinted{{ end }}"{{ with $b.id }} id="{{ . }}"{{ end }}>
+  <div class="container">
+    {{- partial "section-head.html" $b }}
+    <div class="video"><iframe src="{{ $src }}" title="{{ $b.heading | default "Video" }}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+  </div>
+</section>

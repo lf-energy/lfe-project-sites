@@ -1,0 +1,16 @@
+{{- /* Numbered list of short statements, e.g. use cases. Items: text, link {label, url}. */ -}}
+{{- $b := .b }}
+<section class="section{{ if .tint }} tinted{{ end }}"{{ with $b.id }} id="{{ . }}"{{ end }}>
+  <div class="container">
+    {{- partial "section-head.html" $b }}
+    <ol class="steps">
+      {{- range $b.items }}
+      <li>
+        <p>{{ .text | markdownify }}</p>
+        {{- with .link }}<a class="more" href="{{ .url | relURL }}">{{ .label }}</a>{{ end }}
+      </li>
+      {{- end }}
+    </ol>
+    {{- with $b.link }}<p class="section-more"><a class="more" href="{{ .url | relURL }}">{{ .label }}</a></p>{{ end }}
+  </div>
+</section>

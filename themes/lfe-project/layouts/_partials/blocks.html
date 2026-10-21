@@ -1,0 +1,13 @@
+{{- /* Renders the page's `blocks` front matter in order. Each block's `type`
+       selects a partial in _partials/blocks/. Alternate sections get a tint
+       unless the block sets `tint` itself. */ -}}
+{{- $page := . }}
+{{- range $i, $b := .Params.blocks }}
+  {{- $tpl := printf "blocks/%s.html" $b.type }}
+  {{- if templates.Exists (printf "_partials/%s" $tpl) }}
+    {{- $tint := cond (isset $b "tint") $b.tint (eq (mod $i 2) 1) }}
+    {{- partial $tpl (dict "b" $b "page" $page "tint" $tint) }}
+  {{- else }}
+    {{- warnf "Unknown block type %q on %s" $b.type $page.File.Path }}
+  {{- end }}
+{{- end }}

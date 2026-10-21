@@ -1,0 +1,18 @@
+{{- $b := .b }}
+<section class="section{{ if .tint }} tinted{{ end }}"{{ with $b.id }} id="{{ . }}"{{ end }}>
+  <div class="container code-block">
+    <div class="code-text">
+      {{- with $b.heading }}<h2>{{ . }}</h2>{{ end }}
+      <div class="prose">{{ $b.text | markdownify }}</div>
+      {{- partial "buttons.html" (dict "buttons" $b.buttons) }}
+    </div>
+    <div class="code-panels">
+      {{- range $b.snippets }}
+      <div class="code-panel">
+        {{- with .label }}<p class="code-label">{{ . }}</p>{{ end }}
+        {{ highlight .code (.language | default "text") "" }}
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</section>

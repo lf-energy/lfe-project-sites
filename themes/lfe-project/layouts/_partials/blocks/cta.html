@@ -1,0 +1,10 @@
+{{- $b := .b }}
+<section class="cta-band">
+  <div class="container cta-inner">
+    <div>
+      <h2>{{ $b.heading }}</h2>
+      {{- with $b.text }}<p>{{ . | markdownify }}</p>{{ end }}
+    </div>
+    {{- partial "buttons.html" (dict "buttons" $b.buttons "onDark" true) }}
+  </div>
+</section>

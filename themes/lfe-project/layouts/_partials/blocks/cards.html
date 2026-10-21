@@ -1,0 +1,18 @@
+{{- /* Grid of cards. Items: title, text, icon (see icon.html), url, meta. */ -}}
+{{- $b := .b }}
+<section class="section{{ if .tint }} tinted{{ end }}"{{ with $b.id }} id="{{ . }}"{{ end }}>
+  <div class="container">
+    {{- partial "section-head.html" $b }}
+    <div class="cards cols-{{ $b.columns | default 3 }}">
+      {{- range $b.items }}
+      {{- $inner := partial "card-inner.html" . }}
+      {{- if .url }}
+      <a class="card card-link" href="{{ .url | relURL }}">{{ $inner }}</a>
+      {{- else }}
+      <div class="card">{{ $inner }}</div>
+      {{- end }}
+      {{- end }}
+    </div>
+    {{- with $b.link }}<p class="section-more"><a class="more" href="{{ .url | relURL }}">{{ .label }}</a></p>{{ end }}
+  </div>
+</section>

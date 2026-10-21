@@ -1,0 +1,82 @@
+baseURL = "https://example.org/"   # TODO: set to the site's real domain before deploying
+title = "PowSyBl"
+locale = "en"
+theme = "lfe-project"
+themesDir = "../../themes"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term", "RSS"]
+
+[markup.highlight]
+  style = "dracula"
+  noClasses = true
+
+[params]
+  tagline = "Building blocks for grid analysis, visualization, and simulation"
+  description = "Modular, open source framework for grid modeling, analysis, and visualization, used to build and extend planning and operations tools."
+  logo = "images/powsybl-horizontal-color.svg"
+  logoOnDark = "images/powsybl-horizontal-white.svg"
+  icon = "images/powsybl-icon-color.svg"
+  headerButton = { label = "GitHub", url = "https://github.com/powsybl" }
+
+  # Colors taken from the PowSyBl logo (lf-energy/artwork, powsybl-icon-color.svg).
+  # secondaryText is the coral darkened to pass WCAG AA for small text on white.
+  [params.brand]
+    primary = "#6F2277"
+    primaryDeep = "#3F1145"
+    secondary = "#FD495C"
+    secondaryText = "#D12F45"
+    accent = "#FFB259"
+    onAccent = "#2A0F2E"
+    tint = "#FBF6F8"
+    ink = "#24152A"
+
+  [params.lfenergy]
+    stage = "Early Adoption"
+    sig = "Grid Simulation and Modeling"
+
+  [[params.footerColumns]]
+    title = "Project"
+    links = [
+      { name = "Capabilities", url = "/capabilities/" },
+      { name = "Use cases", url = "/use-cases/" },
+      { name = "Get started", url = "/get-started/" },
+      { name = "Resources", url = "/resources/" },
+    ]
+  [[params.footerColumns]]
+    title = "Develop"
+    links = [
+      { name = "GitHub", url = "https://github.com/powsybl" },
+      { name = "Documentation", url = "https://powsybl.readthedocs.io/en/latest/" },
+      { name = "PyPowSyBl docs", url = "https://pypowsybl.readthedocs.io/" },
+      { name = "Security policy", url = "https://github.com/powsybl/.github/blob/main/SECURITY.md" },
+    ]
+  [[params.footerColumns]]
+    title = "Community"
+    links = [
+      { name = "Slack", url = "https://slack.powsybl.org" },
+      { name = "Mailing lists", url = "/community/#mailing-lists" },
+      { name = "Meeting calendar", url = "https://zoom-lfx.platform.linuxfoundation.org/meetings/powsybl?view=month" },
+      { name = "LF Energy", url = "https://lfenergy.org/projects/powsybl/" },
+    ]
+
+[menus]
+  [[menus.main]]
+    name = "Capabilities"
+    url = "/capabilities/"
+    weight = 10
+  [[menus.main]]
+    name = "Use cases"
+    url = "/use-cases/"
+    weight = 20
+  [[menus.main]]
+    name = "Get started"
+    url = "/get-started/"
+    weight = 30
+  [[menus.main]]
+    name = "Community"
+    url = "/community/"
+    weight = 40
+  [[menus.main]]
+    name = "Resources"
+    url = "/resources/"
+    weight = 50

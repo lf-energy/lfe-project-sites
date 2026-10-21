@@ -1,0 +1,15 @@
+{{- /* Project colors come from site params ([params.brand]), so each project
+       re-skins the theme from its own hugo.toml without touching CSS. */ -}}
+{{- $b := site.Params.brand | default dict -}}
+<style>
+  :root {
+    --brand-primary: {{ $b.primary | default "#003764" | safeCSS }};
+    --brand-primary-deep: {{ $b.primaryDeep | default $b.primary | default "#001f3a" | safeCSS }};
+    --brand-secondary: {{ $b.secondary | default "#009ADE" | safeCSS }};
+    --brand-secondary-text: {{ $b.secondaryText | default $b.secondary | default "#007bb3" | safeCSS }};
+    --brand-accent: {{ $b.accent | default "#009ADE" | safeCSS }};
+    --brand-on-accent: {{ $b.onAccent | default "#ffffff" | safeCSS }};
+    --brand-tint: {{ $b.tint | default "#f4f8fb" | safeCSS }};
+    --ink: {{ $b.ink | default "#1b2430" | safeCSS }};
+  }
+</style>
