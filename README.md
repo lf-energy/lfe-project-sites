@@ -37,6 +37,7 @@ Checks colour contrast (WCAG AA), that `data/organizations.yaml` matches the ove
 
 Carried over from the flyers where the reasoning holds on the web; print-only constraints (logo caps, column balancing, QR codes) are not.
 
+- Project logos are the official files from lf-energy/artwork (artwork.lfenergy.org), unmodified. Where a color logo doesn't show on a dark background, use the official white or knockout-white version.
 - Same type family as the flyers: DM Serif Display headings, DM Sans text, self-hosted from the theme.
 - One accent per project, from the logo, at least 4.5:1 on white (`secondaryText`). If the project has a flyer, use its approved accent. Accents stay few: the header rule, a short rule under section headings, captions, step numbers. No gradient stripes on cards.
 - Who's involved lists Public: Yes adopters only. Order: utilities (grid operators, energy suppliers, and bodies acting for them such as ENTSO-E and RCCs), then everyone else; LF Energy members first in each group, checked by organization on lfenergy.org/members; then alphabetical. Logos are trimmed to their visible mark, sized for equal visual weight, and set in evenly filled rows of up to seven. Organizations without a logo are not shown at all.

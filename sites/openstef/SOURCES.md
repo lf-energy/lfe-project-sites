@@ -17,6 +17,6 @@ Not from the overview (checked 2026-10-30):
 - Sigholm spotlight: the Sigholm case study (lfenergy.org, 2025-12-16): hourly workflows, per-facility models, weekly retraining deployed only when verified, first use in district heating, ~20,000 forecasts a week, ~4 seconds a cycle, ~40% of Sweden's district heating production.
 - Alliander and E.ON details: Alliander case study ("hundreds of locations"); E.ON per the overview's Messaging Notes (2026 Summit deck).
 - Community: OpenSTEF .github (CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, SUPPORT, PROJECT_GOVERNANCE: consensus, TSC, four-weekly community meetings); contributor guide in the docs.
-- Logos and colors: lf-energy/artwork, projects/openstef. The home page banner uses `*-icon-on-dark.svg`: the color icon with its navy parts turned white, since they matched the banner's navy and disappeared (2026-10-30). Everywhere else uses the official files.
+- Logos and colors: lf-energy/artwork, projects/openstef. The home page banner uses the official white icon, since the color icon's navy matches the banner. All logos are the official files, unmodified.
 
 Not used: the Sigholm platform's product name and procurement scores, TSC member names, and comparisons with other forecasting libraries (Messaging Notes, competitive context).
