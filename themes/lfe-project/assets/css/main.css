@@ -246,6 +246,8 @@ p { margin: 0 0 1em; }
 .evidence-title { font-size: 0.96rem; font-weight: 500; }
 .usecase-closing { counter-increment: none; background: var(--brand-tint); border-style: dashed; justify-content: center; }
 .usecase-closing::before { content: none; }
+/* With an even number of use cases the closing card starts a new row: span it instead of leaving half the row empty. */
+.usecase-closing:nth-child(odd) { grid-column: 1 / -1; }
 @media (max-width: 760px) { .usecases { grid-template-columns: 1fr; } }
 
 /* Code */

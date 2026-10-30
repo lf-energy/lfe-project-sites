@@ -1,0 +1,84 @@
+baseURL = "https://example.org/"   # TODO: set to the site's real domain before deploying
+title = "GEISA"
+locale = "en"
+theme = "lfe-project"
+themesDir = "../../themes"
+enableRobotsTXT = true
+# Root-relative links ("/get-started/") are rewritten relative to the site, so the site works
+# from a subfolder (GitHub Pages: /lfe-project-sites/<project>/) as well as at a domain root.
+relativeURLs = true
+disableKinds = ["taxonomy", "term", "RSS"]
+
+[markup.highlight]
+  style = "dracula"
+  noClasses = true
+
+[params]
+  noindex = true   # review drafts: keep out of search engines until launch
+  tagline = "Specification for secure, interoperable grid edge computing"
+  description = "Open specification that lets utilities run isolated applications from many vendors on a mixed fleet of smart meters and grid devices, all managed from a single system."
+  logo = "images/geisa-horizontal-color.svg"
+  logoOnDark = "images/geisa-horizontal-white.svg"
+  icon = "images/geisa-icon-color.svg"
+  # Overview this copy comes from (project-ecosystem), checked by scripts/check_site.py.
+  overview = "projects/geisa/geisa.md"
+  sourceCommit = "1afea8f"
+  headerButton = { label = "GitHub", url = "https://github.com/geisa" }
+
+  # Colors from the GEISA logo (lf-energy/artwork). secondaryText is the green accent of the
+  # approved GEISA flyer (2026-10-28). scripts/check_site.py checks contrast.
+  [params.brand]
+    primary = "#1F5C3D"
+    primaryDeep = "#18422D"
+    secondary = "#339966"
+    secondaryText = "#308259"
+    accent = "#00CCCC"
+    onAccent = "#18422D"
+    tint = "#F1F8F4"
+    ink = "#13261C"
+
+  [[params.footerColumns]]
+    title = "Project"
+    links = [
+      { name = "Capabilities", url = "/capabilities/" },
+      { name = "Use cases", url = "/use-cases/" },
+      { name = "Get started", url = "/get-started/" },
+      { name = "Resources", url = "/resources/" },
+    ]
+  [[params.footerColumns]]
+    title = "Develop"
+    links = [
+      { name = "GitHub", url = "https://github.com/geisa" },
+      { name = "Specification", url = "https://spec.geisa-energy.org/" },
+      { name = "Conformance tests", url = "https://github.com/geisa/conformance" },
+    ]
+  [[params.footerColumns]]
+    title = "Community"
+    links = [
+      { name = "Discussion list", url = "https://lists.lfenergy.org/g/geisa-discussion" },
+      { name = "Industry list", url = "https://lists.lfenergy.org/g/geisa-industry" },
+      { name = "Slack", url = "https://lfenergy.slack.com/archives/C07PULLH00P" },
+      { name = "Meeting calendar", url = "https://zoom-lfx.platform.linuxfoundation.org/meetings/geisa?view=month" },
+    ]
+
+[menus]
+  [[menus.main]]
+    name = "Capabilities"
+    url = "/capabilities/"
+    weight = 10
+  [[menus.main]]
+    name = "Use cases"
+    url = "/use-cases/"
+    weight = 20
+  [[menus.main]]
+    name = "Get started"
+    url = "/get-started/"
+    weight = 30
+  [[menus.main]]
+    name = "Community"
+    url = "/community/"
+    weight = 40
+  [[menus.main]]
+    name = "Resources"
+    url = "/resources/"
+    weight = 50

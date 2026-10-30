@@ -1,0 +1,30 @@
+# From Learn more in project-ecosystem/projects/opensynth/opensynth.md.
+# Entries with only a month in the overview use the 1st for sorting.
+- title: "OpenSynth Dataset Extension: 7K Challenge"
+  url: https://lfenergysummiteu2026.sched.com/event/2PMYr/opensynth-dataset-extension-7k-challenge-pierre-olivier-cayetanot-cresym-josh-cooney-mercadal-eroots-analytics
+  type: Talk
+  venue: LF Energy Summit
+  date: 2026-09-15
+  featured: true
+- title: "OpenSynth Expands with D-GITT & RTE7000"
+  url: https://lfenergysummiteu2025.sched.com/event/26Iyu/opensynth-expands-with-d-gitt-rte7000-open-transmission-system-data-for-grid-aware-innovation-geethu-joseph-cresym-josep-fanals-batllori-eroots-analytics
+  type: Talk
+  venue: LF Energy Summit
+  date: 2025-09-11
+  featured: true
+- title: "Synthetic Data for Smart Energy"
+  url: https://cdn.sanity.io/files/lrxd4jqj/production/5e309155a488a8ef5d4e20660e1699440f197744.pdf
+  type: White paper
+  venue: Centre for Net Zero
+  date: 2025-04-01
+  featured: true
+- title: "Defining 'Good': Evaluation Framework for Synthetic Smart Meter Data"
+  url: https://arxiv.org/abs/2407.11785
+  type: Research paper
+  venue: arXiv (preprint)
+  date: 2024-07-16
+- title: "Faraday: Synthetic Smart Meter Generator for the Smart Grid"
+  url: https://arxiv.org/abs/2404.04314
+  type: Research paper
+  venue: arXiv
+  date: 2024-04-05

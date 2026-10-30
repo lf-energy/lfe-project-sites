@@ -1,0 +1,18 @@
+# Public: Yes rows of the Adoption table in project-ecosystem/projects/opensynth/opensynth.md.
+# Order as on the approved OpenSynth flyer: utilities first, then everyone else; LF Energy members
+# first within each group, then alphabetical.
+# Logos: the flyer's files (Community Logos cache and projects/opensynth/slide/), trimmed.
+- name: Alliander
+  logo: images/orgs/alliander.png
+- name: RTE
+  logo: images/orgs/rte.png
+- name: Centre for Net Zero
+  logo: images/orgs/centre-for-net-zero.png
+- name: CRESYM
+  logo: images/orgs/cresym.png
+- name: Delft University of Technology
+  logo: images/orgs/delft-university-of-technology.png
+- name: AI4OPT
+  logo: images/orgs/ai4opt.png
+- name: eRoots Analytics
+  logo: images/orgs/eroots-analytics.png

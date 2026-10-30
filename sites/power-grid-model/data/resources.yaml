@@ -1,0 +1,53 @@
+# From Learn more in project-ecosystem/projects/power-grid-model/power-grid-model.md.
+- title: "Bringing the Industry Together Through LF Energy: A Power Grid Model Story"
+  url: https://lfenergysummiteu2026.sched.com/event/2PMb8/bringing-the-industry-together-through-lf-energy-a-power-grid-model-story-peter-salemink-alliander-udo-schmitz-soptim-ag
+  type: Talk
+  venue: LF Energy Summit
+  date: 2026-09-16
+- title: "Global adoption of Power Grid Model surpasses 10 million downloads"
+  url: https://lfenergy.org/power-grid-model-surpasses-10-million-downloads/
+  type: Blog post
+  venue: LF Energy
+  date: 2026-08-03
+  featured: true
+- title: "Power Grid Model DS: Simplifying Data Science for Distribution System Analysis"
+  url: https://lfenergy.org/power-grid-model-ds-europe-summmit/
+  type: Blog post
+  venue: LF Energy
+  date: 2025-11-26
+  featured: true
+- title: "From Prototype to Innersource to Open Source: Lessons from a Power Grid Model Journey"
+  url: https://lfenergysummiteu2025.sched.com/event/27Tb3/keynote-from-prototype-to-innersource-to-open-source-lessons-from-a-power-grid-model-journey-tony-xiang-principal-scientist-alliander-nv-jonas-van-den-bogaard-open-source-office-lead-alliander
+  type: Talk
+  venue: LF Energy Summit
+  date: 2025-09-11
+- title: "Power-Grid-Model-DS: simplifying data science for distribution system analysis"
+  url: https://lfenergysummiteu2025.sched.com/event/26Iy8/power-grid-model-ds-simplifying-data-science-for-distribution-system-analysis-peter-salemink-jaap-schouten-alliander
+  type: Talk
+  venue: LF Energy Summit
+  date: 2025-09-10
+- title: "Lightning Talk: Integrating CGMES-Based Grid Models Using the Generic Branch in Power Grid Model"
+  url: https://lfenergysummiteu2025.sched.com/event/26Iyc/lightning-talk-integrating-cgmes-based-grid-models-using-the-generic-branch-in-power-grid-model-udo-schmitz-soptim-ag
+  type: Talk
+  venue: LF Energy Summit
+  date: 2025-09-10
+- title: "The Power Grid Model Story: Advancing Grid Calculations Through Collaborative Open Source Innovation"
+  url: https://community.linuxfoundation.org/events/details/lfhq-lf-energy-presents-the-power-grid-model-story-advancing-grid-calculations-through-collaborative-open-source-innovation/
+  type: Webinar
+  venue: LF Energy
+  date: 2025-01-20
+- title: "Distribution system analysis using Power Grid Model"
+  url: https://lfenergysummit2024.sched.com/event/1ehHh/distribution-system-analysis-using-power-grid-model-peter-salemink-alliander
+  type: Talk
+  venue: LF Energy Summit
+  date: 2024-09-05
+- title: "Power Grid Model: A High-Performance Distribution Grid Calculation Library"
+  url: https://archive.fosdem.org/2024/schedule/event/fosdem-2024-2101-power-grid-model-open-source-high-performance-power-systems-analysis/
+  type: Talk
+  venue: FOSDEM
+  date: 2024-02-03
+- title: "Power Grid Model and DELVI integration case study"
+  url: https://lfenergy.org/power-grid-model-delvi/
+  type: Case study
+  date: 2024-01-18
+  featured: true
