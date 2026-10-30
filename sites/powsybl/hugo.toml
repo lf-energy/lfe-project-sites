@@ -4,6 +4,9 @@ locale = "en"
 theme = "lfe-project"
 themesDir = "../../themes"
 enableRobotsTXT = true
+# Root-relative links ("/get-started/") are rewritten relative to the site, so the site works
+# from a subfolder (GitHub Pages: /lfe-project-sites/<project>/) as well as at a domain root.
+relativeURLs = true
 disableKinds = ["taxonomy", "term", "RSS"]
 
 [markup.highlight]
@@ -11,6 +14,7 @@ disableKinds = ["taxonomy", "term", "RSS"]
   noClasses = true
 
 [params]
+  noindex = true   # review drafts: keep out of search engines until launch
   tagline = "Building blocks for grid analysis, visualization, and simulation"
   description = "Modular, open source framework for grid modeling, analysis, and visualization, used to build and extend planning and operations tools."
   logo = "images/powsybl-horizontal-color.svg"

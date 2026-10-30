@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{- if site.Params.noindex }}<meta name="robots" content="noindex, nofollow">{{ end }}
   {{- $title := cond .IsHome (printf "%s: %s" site.Title site.Params.tagline) (printf "%s | %s" .Title site.Title) }}
   <title>{{ $title }}</title>
   {{- $desc := .Params.description | default .Params.lead | default site.Params.description }}
