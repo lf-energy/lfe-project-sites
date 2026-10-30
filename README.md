@@ -21,6 +21,10 @@ hugo server        # http://localhost:1313
 hugo --minify      # builds to sites/powsybl/public/
 ```
 
+## Review builds (GitHub Pages)
+
+Every push to `main` builds all sites with `scripts/build_all.sh` and publishes them through `.github/workflows/pages.yml`, one folder per project with an index page. `relativeURLs = true` in each `hugo.toml` lets a site run from a subfolder. To preview the combined build locally: `scripts/build_all.sh _site && python3 -m http.server -d _site`.
+
 ## Check a site
 
 ```bash

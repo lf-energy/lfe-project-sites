@@ -4,6 +4,9 @@ locale = "en"
 theme = "lfe-project"
 themesDir = "../../themes"
 enableRobotsTXT = true
+# Root-relative links ("/get-started/") are rewritten relative to the site, so the site works
+# from a subfolder (GitHub Pages: /lfe-project-sites/<project>/) as well as at a domain root.
+relativeURLs = true
 disableKinds = ["taxonomy", "term", "RSS"]
 
 [markup.highlight]
@@ -11,6 +14,7 @@ disableKinds = ["taxonomy", "term", "RSS"]
   noClasses = true
 
 [params]
+  noindex = true   # review drafts: keep out of search engines until launch
   tagline = "Real-time virtualization platform for digital substations"
   description = "Open source, real-time virtualization platform that runs protection, automation, and control applications from multiple vendors on shared substation servers."
   logo = "images/seapath-horizontal-color.svg"
