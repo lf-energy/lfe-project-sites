@@ -14,10 +14,12 @@ blocks:
     heading: What is OpenSTEF?
     text: |
       OpenSTEF (Open Short-Term Energy Forecasting) is a Python framework for probabilistic forecasts of energy load and generation, minutes to days ahead. It covers the full pipeline: input validation, feature engineering from weather, calendar, and price data, model training, forecasting, and backtesting. Forecasts come with uncertainty bands, not just a single value. Designed for teams that build their own forecasting systems, it lets them choose trained models, ensembles, or pretrained foundation models, and swap any step of the pipeline. Its users include grid operators, energy companies, and district heating operators.
-    image:
-      src: images/openstef-figure.png
-      alt: "Diagram: weather and other input data flow into OpenSTEF, which produces a forecast with an uncertainty band"
-      caption: From input data to a forecast
+    video:
+      id: OgXk4r6U8Z8
+      title: Introduction to OpenSTEF
+      thumbnail: images/openstef-intro-video.jpg
+      duration: "2:12"
+      caption: "Watch: Introduction to OpenSTEF (2 minutes)"
 
   - type: cards
     heading: Key capabilities
