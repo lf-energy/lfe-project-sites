@@ -7,16 +7,16 @@ blocks:
     prosLabel: "What's in it"
     items:
       - title: Model repository
-        text: Python code for generating synthetic smart meter data, on GitHub. An organization trains a model on its own smart meter data and shares the synthetic output.
+        text: Python code for generating synthetic smart meter data, [on GitHub](https://github.com/OpenSynth-energy/OpenSynth). An organization trains a model on its own smart meter data and shares the synthetic output.
         pros:
           - Generative models for household load profiles
           - Tests for privacy and fidelity before release
           - Tutorials as Jupyter notebooks
       - title: Data repository
-        text: Datasets on Hugging Face, ready to download and use. Synthetic profiles produced by contributors' models, cleaned public meter data, and real transmission grid topology.
+        text: Datasets [on Hugging Face](https://huggingface.co/OpenSynth), ready to download and use. Synthetic profiles produced by contributors' models, cleaned public meter data, and real transmission grid topology.
         pros:
           - Synthetic household and large-customer profiles
-          - Five-minute snapshots of the French transmission network, 2021 to 2023
+          - Five-minute snapshots of the French transmission network, 2021 to 2023, with [tutorials on GitHub](https://github.com/OpenSynth-energy/D-GITT)
           - Cleaned public smart meter datasets from four countries
 
   - type: cards
