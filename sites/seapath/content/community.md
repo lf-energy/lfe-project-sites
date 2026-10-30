@@ -1,23 +1,18 @@
 ---
 title: Community
 lead: SEAPATH is developed in the open by grid operators and vendors, under neutral governance at LF Energy, part of the Linux Foundation.
+aside:
+  - title: Talk with the community
+    links:
+      - { label: Mailing list, text: The main project list, url: "https://lists.lfenergy.org/g/SEAPATH", icon: mail }
+      - { label: Slack, text: The SEAPATH channel on LF Energy Slack, url: "https://lfenergy.slack.com/archives/C01EH8ZLJTC", icon: chat }
+      - { label: Community meetings, text: Upcoming meetings on the LFX calendar, url: "https://zoom-lfx.platform.linuxfoundation.org/meetings/seapath?view=month", icon: calendar }
+      - { label: LinkedIn, text: Project news, url: "https://www.linkedin.com/showcase/seapath-project/", icon: link }
+  - title: Project facts
+    facts:
+      - { label: License, value: Apache 2.0 }
+      - { label: Governance, value: Technical Steering Committee }
 blocks:
-  - type: cards
-    heading: Talk with the community
-    columns: 3
-    items:
-      - title: Mailing list
-        icon: mail
-        text: The main project list.
-        url: "https://lists.lfenergy.org/g/SEAPATH"
-      - title: Slack
-        icon: chat
-        text: The SEAPATH channel on LF Energy Slack.
-        url: "https://lfenergy.slack.com/archives/C01EH8ZLJTC"
-      - title: Community meetings
-        icon: calendar
-        text: Upcoming meetings on the LFX calendar.
-        url: "https://zoom-lfx.platform.linuxfoundation.org/meetings/seapath?view=month"
   - type: orgs
     heading: Who's involved
     intro: Grid operators, PAC vendors, hardware makers, and Linux distributions that use SEAPATH or contribute to it.
@@ -36,8 +31,3 @@ Code, documentation, test results, and adopter stories are all welcome.
 ## Governance
 
 SEAPATH is an [LF Energy](https://lfenergy.org/projects/seapath/) project, hosted by the Linux Foundation. A Technical Steering Committee guides the project; see the [governance document](https://github.com/seapath/.github/blob/main/seapath_governance.md).
-
-| | |
-|---|---|
-| Lifecycle stage | Graduated |
-| License | Apache License 2.0 |

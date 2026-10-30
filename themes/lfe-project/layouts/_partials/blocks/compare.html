@@ -1,0 +1,25 @@
+{{- /* Side-by-side options, e.g. deployment modes. Items: title, text, pros [], cons [],
+       prosLabel, consLabel. */ -}}
+{{- $b := .b }}
+<section class="section{{ if .tint }} tinted{{ end }}"{{ with $b.id }} id="{{ . }}"{{ end }}>
+  <div class="container">
+    {{- partial "section-head.html" $b }}
+    <div class="compare cols-{{ len $b.items }}">
+      {{- range $b.items }}
+      <div class="compare-item">
+        <h3>{{ .title }}</h3>
+        {{- with .text }}<p class="compare-text">{{ . | markdownify }}</p>{{ end }}
+        {{- with .pros }}
+        <p class="compare-label">{{ $.b.prosLabel | default "Benefits" }}</p>
+        <ul class="ticks">{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
+        {{- end }}
+        {{- with .cons }}
+        <p class="compare-label">{{ $.b.consLabel | default "Trade-offs" }}</p>
+        <ul class="dashes">{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
+        {{- end }}
+      </div>
+      {{- end }}
+    </div>
+    {{- with $b.link }}<p class="section-more"><a class="more" href="{{ .url | relURL }}">{{ .label }}</a></p>{{ end }}
+  </div>
+</section>

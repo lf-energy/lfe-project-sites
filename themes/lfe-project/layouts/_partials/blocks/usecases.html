@@ -1,0 +1,32 @@
+{{- /* Numbered use-case cards in two columns. Items: title, text, detail (optional),
+       evidence [{title, type, year, url}]. An optional `closing` card {title, text, link}
+       fills the grid's last slot. */ -}}
+{{- $b := .b }}
+<section class="section{{ if .tint }} tinted{{ end }}"{{ with $b.id }} id="{{ . }}"{{ end }}>
+  <div class="container">
+    {{- partial "section-head.html" $b }}
+    <ol class="usecases">
+      {{- range $b.items }}
+      <li class="usecase">
+        <h3>{{ .title }}</h3>
+        <p>{{ .text | markdownify }}</p>
+        {{- with .detail }}<p class="usecase-detail">{{ . | markdownify }}</p>{{ end }}
+        {{- with .evidence }}
+        <ul class="evidence">
+          {{- range . }}
+          <li><a href="{{ .url }}"><span class="evidence-meta">{{ .type }}{{ with .year }} · {{ . }}{{ end }}</span><span class="evidence-title">{{ .title }}</span></a></li>
+          {{- end }}
+        </ul>
+        {{- end }}
+      </li>
+      {{- end }}
+      {{- with $b.closing }}
+      <li class="usecase usecase-closing">
+        <h3>{{ .title }}</h3>
+        <p>{{ .text | markdownify }}</p>
+        {{- with .link }}<p><a class="more" href="{{ .url | relURL }}">{{ .label }}</a></p>{{ end }}
+      </li>
+      {{- end }}
+    </ol>
+  </div>
+</section>

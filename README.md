@@ -21,12 +21,33 @@ hugo server        # http://localhost:1313
 hugo --minify      # builds to sites/powsybl/public/
 ```
 
+## Check a site
+
+```bash
+python3 scripts/check_site.py seapath
+```
+
+Checks colour contrast (WCAG AA), that `data/organizations.yaml` matches the overview's Public: Yes adopters and every logo file exists, whether the overview has changed since `sourceCommit`, and that Hugo builds without warnings. Run it before every review.
+
+## Design rules
+
+Carried over from the flyers where the reasoning holds on the web; print-only constraints (logo caps, column balancing, QR codes) are not.
+
+- Same type family as the flyers: DM Serif Display headings, DM Sans text, self-hosted from the theme.
+- One accent per project, from the logo, at least 4.5:1 on white (`secondaryText`). If the project has a flyer, use its approved accent. Accents stay few: the header rule, a short rule under section headings, captions, step numbers. No gradient stripes on cards.
+- Who's involved lists Public: Yes adopters only. Order: utilities (grid operators, energy suppliers, and bodies acting for them such as ENTSO-E and RCCs), then everyone else; LF Energy members first in each group, checked by organization on lfenergy.org/members; then alphabetical. Logos are trimmed to their visible mark, sized for equal visual weight, and set in evenly filled rows of up to seven. Organizations without a logo are not shown at all.
+- Reuse text Alex has already approved in another derivative (image captions, alt text) rather than writing new versions; list any new text for approval.
+- No narrow text column alone on a wide page: one-line items go in cards or columns, long prose gets a sidebar (`aside`).
+- Deeper content may come from the project's own docs or wiki; record each page used in `SOURCES.md`. Leave out vendor comparisons and personal contact details.
+- The footer carries the LF Energy logo and "LF Energy is part of the Linux Foundation."
+
 ## Add a new project
 
 1. Copy `sites/powsybl/` to `sites/<project>/` and delete `public/`.
 2. Logos: download the horizontal (color and white) and icon SVGs from `lf-energy/artwork/projects/<project>/` into `static/images/`.
 3. In `hugo.toml`, set the title, tagline, logo paths, links, and `[params.brand]`. Take colors from the logo SVG's `<style>` block. Check small-text colors for contrast against white (`secondaryText` exists for this).
-4. Rewrite `content/` and `data/` from the project's overview in `project-ecosystem` (Messaging and Reference sections only), and record the source commit in `SOURCES.md`.
+4. Rewrite `content/` and `data/` from the project's overview in `project-ecosystem` (Messaging and Reference sections only). Record the source commit in `SOURCES.md` and as `sourceCommit` in `hugo.toml`, with `overview` set to the overview's path.
+5. Run `scripts/check_site.py` and fix what it reports.
 
 ## Page building blocks
 
@@ -35,15 +56,20 @@ Any page can list `blocks` in its front matter. Each block's `type` selects a pa
 | type | what it renders | key fields |
 |---|---|---|
 | `hero` | home page banner | `eyebrow`, `title`, `subtitle`, `image`, `buttons` |
-| `intro` | text beside an image | `heading`, `text` (markdown), `image {src, alt, caption}` |
-| `cards` | grid of cards, optionally linked | `heading`, `intro`, `columns`, `items [{title, text, icon, meta, url}]` |
+| `intro` | text beside an image | `heading`, `text` (markdown), `image {src, alt, caption}`, `wideImage`, `flip` |
+| `cards` | grid of cards, optionally linked | `heading`, `intro`, `columns`, `items [{title, text, icon, meta, url, points, more {label, url}}]` (use `more`, not `url`, on cards with `points`) |
 | `steps` | numbered list (use cases) | `items [{text, link {label, url}}]` |
 | `code` | text beside code snippets | `text`, `snippets [{label, language, code}]`, `buttons` |
-| `orgs` | organizations from `data/organizations.yaml` | `heading`, `intro` |
+| `orgs` | logo wall from `data/organizations.yaml` (`name`, `logo`), in file order | `heading`, `intro` |
 | `resources` | links from `data/resources.yaml`, newest first (entries: `title`, `url`, `type`, `date`, `venue`, `note`, `featured`, `yearOnly`) | `featured`, `limit`, `groupByType` |
 | `video` | YouTube playlist or video | `playlist` or `video` |
 | `cta` | colored call-to-action band | `heading`, `text`, `buttons` |
+| `usecases` | numbered use-case cards, two columns, with linked evidence | `items [{title, text, detail, evidence [{type, year, title, url}]}]`, `closing {title, text, link}` |
+| `spotlight` | featured deployment: story beside key facts | `eyebrow`, `heading`, `text`, `facts [{value, label}]`, `links`, `logo` |
+| `compare` | side-by-side options with benefits and trade-offs | `items [{title, text, pros, cons}]` |
+| `facts` | columns of short labelled lists | `items [{title, icon, points}]` |
 
 Every block also takes `heading`, `link {label, url}`, `id` (anchor), and `tint` (override the alternating background).
 Card icons: exchange, analysis, optimize, simulation, diagram, code, chat, mail, calendar, book, shield, users, link, chart.
-Markdown body text renders above the blocks on inner pages.
+Markdown body text renders above the blocks on inner pages. Give a page with a markdown body an `aside` (panels of `links [{label, text, url, icon}]` or `facts [{label, value}]`) so the reading column has a sidebar beside it rather than empty space.
+Buttons that link to github.com get the GitHub mark automatically.
