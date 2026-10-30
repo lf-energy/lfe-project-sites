@@ -2,3 +2,9 @@
 {{- with .meta }}<p class="card-meta">{{ . }}</p>{{ end }}
 <h3>{{ .title }}</h3>
 {{- with .text }}<p>{{ . | markdownify }}</p>{{ end }}
+{{- with .points }}
+<ul class="card-points">
+  {{- range . }}<li>{{ . | markdownify }}</li>{{ end }}
+</ul>
+{{- end }}
+{{- with .more }}<p class="card-more"><a class="more" href="{{ .url | relURL }}">{{ .label }}</a></p>{{ end }}

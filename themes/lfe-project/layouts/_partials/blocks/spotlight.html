@@ -1,0 +1,24 @@
+{{- /* A featured deployment or project: story on the left, key facts on the right.
+       Fields: eyebrow, heading, text (markdown), facts [{value, label}], links [{label, url}],
+       logo (optional, shown above the facts). */ -}}
+{{- $b := .b }}
+<section class="section{{ if .tint }} tinted{{ end }}"{{ with $b.id }} id="{{ . }}"{{ end }}>
+  <div class="container spotlight">
+    <div class="spotlight-text">
+      {{- with $b.eyebrow }}<p class="kicker">{{ . }}</p>{{ end }}
+      <div class="section-head"><h2>{{ $b.heading }}</h2></div>
+      <div class="prose">{{ $b.text | markdownify }}</div>
+      {{- with $b.links }}
+      <ul class="spotlight-links">{{ range . }}<li><a class="more" href="{{ .url | relURL }}">{{ .label }}</a></li>{{ end }}</ul>
+      {{- end }}
+    </div>
+    <aside class="spotlight-facts">
+      {{- with $b.logo }}<img class="spotlight-logo" src="{{ . | relURL }}" alt="" loading="lazy">{{ end }}
+      <dl>
+        {{- range $b.facts }}
+        <div><dt>{{ .value }}</dt><dd>{{ .label | markdownify }}</dd></div>
+        {{- end }}
+      </dl>
+    </aside>
+  </div>
+</section>

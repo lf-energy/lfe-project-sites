@@ -13,11 +13,11 @@ blocks:
   - type: intro
     heading: What is SEAPATH?
     text: |
-      SEAPATH is a real-time virtualization platform for IEC 61850 digital substations. It runs protection, automation, and control (PAC) applications, along with HMI, gateway, and monitoring functions, as virtual machines on a cluster of standard servers instead of on dedicated devices. If a server fails, its virtual machines automatically move to the surviving servers, and the whole platform is deployed and configured through infrastructure as code. It is built for transmission and distribution operators that want to run applications from several vendors on a platform they control, and for PAC vendors delivering their functions as software.
+      SEAPATH is a real-time virtualization platform for IEC 61850 digital substations. It runs virtualized protection, automation, and control (vPAC) applications, along with HMI, gateway, and monitoring functions, on a cluster of standard servers instead of on dedicated devices. If a server fails, its virtual machines automatically move to the surviving servers, and the whole platform is deployed and configured through infrastructure as code. It is built for transmission and distribution operators that want to run applications from several vendors on a platform they control, and for PAC vendors delivering their functions as software.
     image:
-      src: images/seapath_substation.jpg
-      alt: "SEAPATH in a digital substation: gateway, SCADA, protection, and third-party virtual machines run on SEAPATH, in standalone or cluster mode, connected to merging units over the IEC 61850 station and process bus."
-      caption: SEAPATH in a digital substation.
+      src: images/seapath-diagram.jpg
+      alt: SEAPATH running gateway, SCADA, protection, and third-party virtual machines on a real-time hypervisor, standalone or in a cluster
+      caption: Gateway, SCADA, protection, and third-party virtual machines on SEAPATH, standalone or in a cluster
 
   - type: cards
     heading: Key capabilities
@@ -49,12 +49,12 @@ blocks:
       - text: Consolidate substation HMI, gateway, and automation functions from several suppliers onto one server cluster
         link: { label: RTE case study, url: "https://lfenergy.org/rte-deploys-lf-energy-seapath-for-virtual-protection-automation-and-control/" }
       - text: Add or update substation functions without installing new hardware
-      - text: Replace duplicated devices with cluster redundancy, where a failed server's functions move to the remaining servers
+      - text: Replace duplicated devices with cluster redundancy, where a failed server's functions move to the remaining servers, and a server can be taken down for maintenance without stopping them
       - text: Run virtualized protection relays (vIEDs) on shared substation servers
         link: { label: National Grid and GE Vernova case study, url: "https://lfenergy.org/national-grid-electricity-transmission-and-ge-vernova-collaborate-on-lf-energy-seapath-to-advance-virtualized-protection-and-control/" }
       - text: Host substation monitoring and analytics applications alongside PAC functions
         link: { label: EcoPhi case study, url: "https://lfenergy.org/ecophi-on-seapath-virtualizing-substation-monitoring-and-analytics-for-grid-efficiency-and-reliability/" }
-    link: { label: More on use cases, url: /use-cases/ }
+    link: { label: More use cases, including for vendors, url: /use-cases/ }
 
   - type: intro
     heading: Try it without substation hardware

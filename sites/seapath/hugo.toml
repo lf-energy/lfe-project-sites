@@ -16,22 +16,24 @@ disableKinds = ["taxonomy", "term", "RSS"]
   logo = "images/seapath-horizontal-color.svg"
   logoOnDark = "images/seapath-horizontal-knockout-white.svg"
   icon = "images/seapath-icon-color.svg"
+  # Overview this copy comes from (project-ecosystem), checked by scripts/check_site.py.
+  overview = "projects/seapath/seapath.md"
+  sourceCommit = "22c57af"
   headerButton = { label = "GitHub", url = "https://github.com/seapath" }
 
   # Colors taken from the SEAPATH logo (lf-energy/artwork, seapath-icon-color.svg).
-  # secondaryText is the logo's mid blue, which passes WCAG AA on white; #009ADE does not.
+  # secondaryText is the accent Alex approved for the SEAPATH flyer (2026-10-28), 5.5:1 on white;
+  # the logo's #009ADE fails WCAG AA for text. scripts/check_site.py verifies the ratios.
   [params.brand]
     primary = "#003764"
     primaryDeep = "#001E38"
     secondary = "#009ADE"
-    secondaryText = "#086CB7"
+    secondaryText = "#086BB6"
     accent = "#B1E8FC"
     onAccent = "#003764"
     tint = "#F2F8FC"
     ink = "#0F2235"
 
-  [params.lfenergy]
-    stage = "Graduated"
 
   [[params.footerColumns]]
     title = "Project"

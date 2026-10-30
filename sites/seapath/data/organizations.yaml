@@ -1,22 +1,42 @@
-# From the Adoption table in project-ecosystem/projects/seapath/seapath.md (all rows are Public).
-# Names only for now; logos skipped for the prototype.
+# Public: Yes rows of the Adoption table in project-ecosystem/projects/seapath/seapath.md.
+# Order: utilities first, then everyone else; LF Energy members first within each group
+# (checked on lfenergy.org/members, 2026-10-29), then alphabetical.
+# Logos: Community Logos cache in the shared drive; EcoPhi and Savoir-faire Linux from
+# projects/seapath/slide/ (recolored for light backgrounds). Trimmed to the visible mark.
+# Entries without a logo are not shown on the site (kept here so check_site.py can match the
+# overview). Brandfetch credits ran out on 2026-10-29; fetch them with fetch-company-logo
+# when the quota resets.
+- name: Alliander
+  logo: images/orgs/alliander.png
 - name: RTE
-- name: Savoir-faire Linux
-- name: GE Vernova
-- name: Welotec
-- name: ABB
-- name: EcoPhi
-- name: National Grid
-- name: Elia
+  logo: images/orgs/rte.png
 - name: Amprion
 - name: Avangrid
+- name: Elia
+  logo: images/orgs/elia.png
 - name: Enedis
-- name: Alliander
-- name: Schneider Electric
-- name: Siemens Energy
-- name: SDEL
-- name: SCLE
-- name: Omicron
-- name: RTE International
-- name: SUSE
+  logo: images/orgs/enedis.png
+- name: National Grid
+  logo: images/orgs/national-grid.png
+- name: EcoPhi
+  logo: images/orgs/ecophi.png
+- name: GE Vernova
+  logo: images/orgs/ge-vernova.png
 - name: Red Hat
+  logo: images/orgs/red-hat.png
+- name: Savoir-faire Linux
+  logo: images/orgs/savoir-faire-linux.png
+- name: Welotec
+- name: ABB
+  logo: images/orgs/abb.png
+- name: Omicron
+  logo: images/orgs/omicron.png
+- name: RTE International
+  logo: images/orgs/rte-international.png
+- name: Schneider Electric
+  logo: images/orgs/schneider-electric.png
+- name: SCLE
+- name: SDEL
+- name: Siemens Energy
+- name: SUSE
+  logo: images/orgs/suse.png

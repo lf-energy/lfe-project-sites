@@ -1,7 +1,8 @@
 {{- with .buttons }}
 <div class="buttons">
   {{- range $i, $btn := . }}
-  <a class="btn {{ if eq $i 0 }}btn-primary{{ else }}btn-secondary{{ end }}" href="{{ $btn.url | relURL }}">{{ $btn.label }}</a>
+  <a class="btn {{ if eq $i 0 }}btn-primary{{ else }}btn-secondary{{ end }}" href="{{ $btn.url | relURL }}">
+    {{- if strings.Contains $btn.url "github.com" }}{{ partial "github-mark.html" }}{{ end }}{{ $btn.label }}</a>
   {{- end }}
 </div>
 {{- end }}

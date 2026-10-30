@@ -1,35 +1,21 @@
 ---
 title: Get started
 lead: Try SEAPATH as a virtual cluster on a Linux workstation, then install it on servers and configure it with Ansible. SEAPATH is licensed under the Apache License 2.0.
-blocks:
-  - type: cards
-    heading: Next steps
-    columns: 3
-    items:
-      - title: SEAPATH wiki
-        icon: book
-        text: Installation, configuration, and advanced setups.
-        url: "https://lf-energy.atlassian.net/wiki/spaces/SEAP/overview"
-      - title: Virtual cluster
-        icon: diagram
-        text: A three-node SEAPATH cluster on QEMU/KVM.
-        url: "https://github.com/seapath/virtual-cluster"
-      - title: Pre-built Debian images
-        icon: code
-        text: Release images for physical hardware.
-        url: "https://github.com/seapath/build_debian_iso/releases"
-      - title: Ansible playbooks
-        icon: code
-        text: Configure the network and the high-availability cluster.
-        url: "https://github.com/seapath/ansible"
-      - title: Source code
-        icon: code
-        text: All SEAPATH repositories on GitHub.
-        url: "https://github.com/seapath"
-      - title: Ask the community
-        icon: mail
-        text: Questions about getting set up? Ask on the mailing list.
-        url: "https://lists.lfenergy.org/g/SEAPATH"
+aside:
+  - title: Resources
+    links:
+      - { label: SEAPATH wiki, text: "Installation, configuration, and advanced setups", url: "https://lf-energy.atlassian.net/wiki/spaces/SEAP/overview", icon: book }
+      - { label: Virtual cluster, text: A three-node SEAPATH cluster on QEMU/KVM, url: "https://github.com/seapath/virtual-cluster", icon: diagram }
+      - { label: Pre-built Debian images, text: Release images for physical hardware, url: "https://github.com/seapath/build_debian_iso/releases", icon: code }
+      - { label: Ansible playbooks, text: Configure the network and the cluster, url: "https://github.com/seapath/ansible", icon: code }
+      - { label: Ask the community, text: Questions about getting set up, url: "https://lists.lfenergy.org/g/SEAPATH", icon: mail }
+  - title: Server requirements
+    facts:
+      - { label: Architecture, value: x86-64 }
+      - { label: Virtualization, value: Intel VT-x or AMD-V }
+      - { label: IOMMU, value: Required }
+      - { label: Firmware, value: UEFI }
+      - { label: Cluster, value: "Three machines, two disks each" }
 ---
 
 ## Try it without substation hardware

@@ -1,16 +1,23 @@
-{{- /* Organizations from data/<source>.yaml (default: organizations).
-       Each entry: name, logo (optional), url (optional), roles (optional list). */ -}}
+{{- /* Logo wall from data/<source>.yaml (default: organizations), in file order.
+       Each entry: name, logo. Entries without a logo are not shown: the site names an
+       organization only with its logo. Logos are sized for equal visual weight: wide
+       wordmarks shorter, compact marks taller (height scales with 1/sqrt(aspect), 34px
+       at 3.5:1). Rows are filled evenly, at most seven per row (14 is 7 + 7, 10 is 5 + 5),
+       so no row is left with a stray logo or two. */ -}}
 {{- $b := .b }}
-{{- $orgs := index hugo.Data ($b.source | default "organizations") }}
+{{- $orgs := where (index hugo.Data ($b.source | default "organizations")) "logo" "!=" nil }}
+{{- $n := len $orgs }}
+{{- $rows := math.Ceil (div (float (math.Max $n 1)) 7) }}
+{{- $cols := int (math.Ceil (div (float (math.Max $n 1)) $rows)) }}
 <section class="section{{ if .tint }} tinted{{ end }}"{{ with $b.id }} id="{{ . }}"{{ end }}>
   <div class="container">
     {{- partial "section-head.html" $b }}
-    <ul class="orgs">
+    <ul class="orgs" style="--cols: {{ $cols }}">
       {{- range $orgs }}
-      <li class="org{{ if .logo }} has-logo{{ end }}">
-        {{- if .logo }}<img src="{{ .logo | relURL }}" alt="{{ .name }}" loading="lazy">{{ else }}<span class="org-name">{{ .name }}</span>{{ end }}
-        {{- with .roles }}<span class="org-roles">{{ delimit . ", " }}</span>{{ end }}
-      </li>
+      {{- $cfg := imageConfig (path.Join "static" .logo) }}
+      {{- $aspect := div (float $cfg.Width) $cfg.Height }}
+      {{- $h := math.Max 24 (math.Min 54 (mul 34 (math.Sqrt (div 3.5 $aspect)))) }}
+      <li><img src="{{ .logo | relURL }}" alt="{{ .name }}" title="{{ .name }}" style="height:{{ math.Round $h }}px" loading="lazy"></li>
       {{- end }}
     </ul>
     {{- with $b.link }}<p class="section-more"><a class="more" href="{{ .url | relURL }}">{{ .label }}</a></p>{{ end }}

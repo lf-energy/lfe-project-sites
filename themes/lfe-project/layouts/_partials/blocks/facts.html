@@ -1,0 +1,18 @@
+{{- /* Columns of short labelled lists, e.g. requirements or standards.
+       Items: title, icon, points []. */ -}}
+{{- $b := .b }}
+<section class="section{{ if .tint }} tinted{{ end }}"{{ with $b.id }} id="{{ . }}"{{ end }}>
+  <div class="container">
+    {{- partial "section-head.html" $b }}
+    <div class="facts cols-{{ len $b.items }}">
+      {{- range $b.items }}
+      <div class="fact">
+        {{- with .icon }}<span class="card-icon">{{ partial "icon.html" . }}</span>{{ end }}
+        <h3>{{ .title }}</h3>
+        <ul>{{ range .points }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
+      </div>
+      {{- end }}
+    </div>
+    {{- with $b.link }}<p class="section-more"><a class="more" href="{{ .url | relURL }}">{{ .label }}</a></p>{{ end }}
+  </div>
+</section>

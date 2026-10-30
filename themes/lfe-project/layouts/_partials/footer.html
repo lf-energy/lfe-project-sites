@@ -3,12 +3,6 @@
     <div class="footer-brand">
       <img src="{{ site.Params.logoOnDark | default site.Params.logo | relURL }}" alt="{{ site.Title }}" height="40">
       <p>{{ site.Title }} is an <a href="https://lfenergy.org/">LF Energy</a> project, hosted by the <a href="https://www.linuxfoundation.org/">Linux Foundation</a>.</p>
-      {{- with site.Params.lfenergy }}
-      <p class="footer-meta">
-        {{- with .stage }}Project lifecycle stage: {{ . }}{{ end }}
-        {{- with .sig }}<br>Special interest group: {{ . }}{{ end }}
-      </p>
-      {{- end }}
     </div>
     {{- range site.Params.footerColumns }}
     <div class="footer-col">
@@ -20,6 +14,10 @@
       </ul>
     </div>
     {{- end }}
+  </div>
+  <div class="container footer-lfe">
+    <a href="https://lfenergy.org/"><img src="{{ "images/lf-energy-horizontal-white.svg" | relURL }}" alt="LF Energy" height="34"></a>
+    <p>LF Energy is part of the Linux Foundation. Contact: <a href="mailto:info@lfenergy.org">info@lfenergy.org</a></p>
   </div>
   <div class="container footer-legal">
     <p>Copyright &copy; {{ now.Year }} The Linux Foundation&reg;. All rights reserved. The Linux Foundation has registered trademarks and uses trademarks. For a list of trademarks of The Linux Foundation, please see our <a href="https://www.linuxfoundation.org/legal/trademark-usage">Trademark Usage</a> page. Linux is a registered trademark of Linus Torvalds. <a href="https://www.linuxfoundation.org/legal/privacy-policy">Privacy Policy</a> and <a href="https://www.linuxfoundation.org/legal/terms">Terms of Use</a>.</p>

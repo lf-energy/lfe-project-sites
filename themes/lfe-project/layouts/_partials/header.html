@@ -13,7 +13,7 @@
         {{- end }}
       </ul>
       {{- with site.Params.headerButton }}
-      <a class="btn btn-small btn-primary" href="{{ .url }}">{{ .label }}</a>
+      <a class="btn btn-small btn-primary" href="{{ .url }}">{{ if strings.Contains .url "github.com" }}{{ partial "github-mark.html" }}{{ end }}{{ .label }}</a>
       {{- end }}
     </nav>
   </div>

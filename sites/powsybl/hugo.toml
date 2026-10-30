@@ -30,9 +30,6 @@ disableKinds = ["taxonomy", "term", "RSS"]
     tint = "#FBF6F8"
     ink = "#24152A"
 
-  [params.lfenergy]
-    stage = "Early Adoption"
-    sig = "Grid Simulation and Modeling"
 
   [[params.footerColumns]]
     title = "Project"
