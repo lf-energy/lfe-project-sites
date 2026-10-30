@@ -133,7 +133,7 @@ blocks:
         url: "https://lf-energy.atlassian.net/wiki/spaces/SEAP/overview"
       - title: Security audit report
         meta: 2024
-        text: The full audit and threat model report, including 14 recommendations.
+        text: The full audit and threat model report.
         url: "https://ostif.org/wp-content/uploads/2024/08/SEAPATH-audit-report-23-july-2024.pdf"
 
   - type: cta
