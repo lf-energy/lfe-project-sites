@@ -5,7 +5,7 @@ blocks:
     eyebrow: "An [LF Energy](https://lfenergy.org/) project · Linux Foundation"
     title: Machine learning pipelines for short-term energy forecasting
     subtitle: Open source Python framework for probabilistic forecasts of energy load and generation, minutes to days ahead, for grid operation and energy production planning.
-    image: images/openstef-icon-color.svg
+    image: images/openstef-icon-on-dark.svg
     buttons:
       - { label: Get started, url: /get-started/ }
       - { label: View on GitHub, url: "https://github.com/OpenSTEF/openstef" }
