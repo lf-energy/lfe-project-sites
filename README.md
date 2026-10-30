@@ -56,7 +56,7 @@ Any page can list `blocks` in its front matter. Each block's `type` selects a pa
 | type | what it renders | key fields |
 |---|---|---|
 | `hero` | home page banner | `eyebrow`, `title`, `subtitle`, `image`, `buttons` |
-| `intro` | text beside an image | `heading`, `text` (markdown), `image {src, alt, caption}`, `wideImage`, `flip` |
+| `intro` | text beside an image | `heading`, `text` (markdown), `image {src, alt, caption}`, `wideImage`, `flip`, `stack` (very wide image: full width under the text) |
 | `cards` | grid of cards, optionally linked | `heading`, `intro`, `columns`, `items [{title, text, icon, meta, url, points, more {label, url}}]` (use `more`, not `url`, on cards with `points`) |
 | `steps` | numbered list (use cases) | `items [{text, link {label, url}}]` |
 | `code` | text beside code snippets | `text`, `snippets [{label, language, code}]`, `buttons` |

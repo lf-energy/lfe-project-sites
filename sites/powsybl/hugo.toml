@@ -16,15 +16,19 @@ disableKinds = ["taxonomy", "term", "RSS"]
   logo = "images/powsybl-horizontal-color.svg"
   logoOnDark = "images/powsybl-horizontal-white.svg"   # corrected white (solid gray cube faces); see lf-energy/artwork PR
   icon = "images/powsybl-icon-color.svg"
+  # Overview this copy comes from (project-ecosystem), checked by scripts/check_site.py.
+  overview = "projects/powsybl/powsybl.md"
+  sourceCommit = "1a27628"
   headerButton = { label = "GitHub", url = "https://github.com/powsybl" }
 
   # Colors taken from the PowSyBl logo (lf-energy/artwork, powsybl-icon-color.svg).
-  # secondaryText is the coral darkened to pass WCAG AA for small text on white.
+  # secondaryText is the purple wordmark, the accent Alex approved for the PowSyBl flyer
+  # (2026-10-28; the logo's coral read as brown when darkened). scripts/check_site.py checks contrast.
   [params.brand]
     primary = "#6F2277"
     primaryDeep = "#3F1145"
     secondary = "#FD495C"
-    secondaryText = "#D12F45"
+    secondaryText = "#6F2277"
     accent = "#FFB259"
     onAccent = "#2A0F2E"
     tint = "#FBF6F8"
@@ -51,7 +55,7 @@ disableKinds = ["taxonomy", "term", "RSS"]
     title = "Community"
     links = [
       { name = "Slack", url = "https://slack.powsybl.org" },
-      { name = "Mailing lists", url = "/community/#mailing-lists" },
+      { name = "Mailing lists", url = "/community/" },
       { name = "Meeting calendar", url = "https://zoom-lfx.platform.linuxfoundation.org/meetings/powsybl?view=month" },
       { name = "LF Energy", url = "https://lfenergy.org/projects/powsybl/" },
     ]

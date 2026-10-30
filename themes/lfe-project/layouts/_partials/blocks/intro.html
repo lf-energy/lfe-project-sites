@@ -1,6 +1,6 @@
 {{- $b := .b }}
 <section class="section{{ if .tint }} tinted{{ end }}"{{ with $b.id }} id="{{ . }}"{{ end }}>
-  <div class="container intro{{ if $b.image }} has-image{{ end }}{{ if $b.flip }} flip{{ end }}{{ if $b.wideImage }} wide-image{{ end }}">
+  <div class="container intro{{ if $b.image }} has-image{{ end }}{{ if $b.flip }} flip{{ end }}{{ if $b.wideImage }} wide-image{{ end }}{{ if $b.stack }} stacked{{ end }}">
     <div class="intro-text">
       {{- with $b.heading }}<h2>{{ . }}</h2>{{ end }}
       <div class="prose">{{ $b.text | markdownify }}</div>

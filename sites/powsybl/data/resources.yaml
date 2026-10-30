@@ -19,7 +19,7 @@
   url: https://lfenergy.org/audit-of-lf-energy-powsybl-ensures-security-of-power-systems-tool/
   type: Security audit
   date: 2025-07-29
-  note: "OSTIF-coordinated audit by Ada Logics of 13 core repositories; nine issues found (three moderate, six low), all fixed."
+  note: "OSTIF-coordinated audit by Ada Logics of 13 core repositories."
   featured: true
 - title: "Baltic RCC's use of open source technology to meet energy transition challenges"
   url: https://lfenergy.org/baltic-rccs-use-of-open-source-technology-to-meet-energy-transition-challenges/

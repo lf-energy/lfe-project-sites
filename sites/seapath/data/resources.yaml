@@ -45,7 +45,7 @@
   url: https://lfenergy.org/lf-energy-seapath-project-completes-security-audit-and-threat-model/
   type: Security audit
   date: 2024-12-19
-  note: "OSTIF-coordinated audit and threat model by Ada Logics (April–June 2024), including an ISA/IEC 62443 assessment with 14 recommendations."
+  note: "OSTIF-coordinated audit and threat model by Ada Logics (April–June 2024), including an ISA/IEC 62443 assessment."
   featured: true
 - title: "SEAPATH - Current Application and Perspectives"
   url: https://lfenergysummit2024.sched.com/event/1ehJF/seapath-current-application-and-perspectives-bastien-desbos-florent-carli-rte

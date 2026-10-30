@@ -1,7 +1,10 @@
-# From the Adoption table in project-ecosystem/projects/powsybl/powsybl.md (Public rows only).
-# Coreso is listed there as Anecdotal and is left out until approved for this site.
-# Logos: RTE, TenneT, Grupo AIA from the Community Logos cache (Brandfetch);
-# Baltic RCC and Artelys from projects/powsybl/slide/ (recolored for light backgrounds).
+# Public: Yes rows of the Adoption table in project-ecosystem/projects/powsybl/powsybl.md.
+# Order (as on the PowSyBl flyer): utilities first, including regional coordination centres;
+# LF Energy members first within each group, then alphabetical.
+# Logos: Community Logos cache in the shared drive and projects/powsybl/slide/ (recolored for
+# light backgrounds), the same files as the flyer. Trimmed to the visible mark.
+- name: Coreso
+  logo: images/orgs/coreso.png
 - name: RTE
   logo: images/orgs/rte.png
 - name: TenneT
