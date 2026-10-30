@@ -4,8 +4,9 @@ logo files, whether the overview has moved on since the copy was taken, and a cl
 
     python3 scripts/check_site.py seapath
 
-Reads the overview from project-ecosystem ($ECOSYSTEM_REPO, default ~/Projects/project-ecosystem).
-Exits non-zero if anything fails.
+Reads the overview from project-ecosystem ($ECOSYSTEM_REPO, default ~/Projects/project-ecosystem), LF Energy's
+private repository. Without it (project maintainers, pull request checks) the overview checks are skipped and
+the rest still run. Exits non-zero if anything fails.
 """
 import os
 import re
@@ -25,6 +26,10 @@ def fail(msg):
 
 def ok(msg):
     print("  ok  ", msg)
+
+
+def skip(msg):
+    print("  skip", msg)
 
 
 def luminance(hexc):
@@ -83,11 +88,17 @@ def main(project):
 
     print("Adopters")
     overview_path = REPO / (params["overview"] or f"projects/{project}/{project}.md")
-    overview = overview_path.read_text()
-    want, have = public_adopters(overview), org_names(site / "data/organizations.yaml")
+    overview = overview_path.read_text() if overview_path.exists() else None
+    have = org_names(site / "data/organizations.yaml")
+    if overview is None:
+        skip(f"overview not available ({overview_path}); adopters, verbatim fields, and source not compared")
+        want = have
+    else:
+        want = public_adopters(overview)
     missing, extra = [n for n in want if n not in have], [n for n in have if n not in want]
-    (ok if not missing else fail)(f"{len(want)} Public: Yes rows in the overview"
-                                  + (f"; missing from the site: {', '.join(missing)}" if missing else ""))
+    if overview is not None:
+        (ok if not missing else fail)(f"{len(want)} Public: Yes rows in the overview"
+                                      + (f"; missing from the site: {', '.join(missing)}" if missing else ""))
     if extra:
         fail(f"on the site but not Public: Yes in the overview: {', '.join(extra)}")
     logos = org_logos(site / "data/organizations.yaml")
@@ -97,7 +108,7 @@ def main(project):
 
     print("Verbatim fields (home page)")
     home = (site / "content/_index.md").read_text()
-    for field in ("Tagline", "Short description", "Long description"):
+    for field in (("Tagline", "Short description", "Long description") if overview else ()):
         m = re.search(rf"^### {field}\n\n(.+?)\n", overview, re.M)
         value = m.group(1).strip() if m else None
         if not value:
@@ -109,7 +120,9 @@ def main(project):
 
     print("Source")
     commit = params.get("sourceCommit")
-    if not commit:
+    if overview is None:
+        skip("overview not available")
+    elif not commit:
         fail("sourceCommit not set in hugo.toml [params]")
     else:
         rel = overview_path.relative_to(REPO)

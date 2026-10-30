@@ -197,6 +197,13 @@ p { margin: 0 0 1em; }
 .card-points li { position: relative; padding-left: 18px; }
 .card-points li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 7px; height: 7px; background: var(--brand-secondary-text); }
 .card-more { margin: 16px 0 0 !important; font-size: 0.95rem; }
+/* Detail from a Markdown file in content/capabilities/: bullets as card points, a last link as "more". */
+.card-details ul { margin: 14px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); list-style: none; display: grid; gap: 8px; font-size: 0.96rem; }
+.card-details li { position: relative; padding-left: 18px; }
+.card-details li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 7px; height: 7px; background: var(--brand-secondary-text); }
+.card-details > p { margin: 16px 0 0 !important; font-size: 0.95rem; }
+.card-details > p:last-child a { font-weight: 600; text-decoration: none; }
+.card-details > p:last-child a::after { content: " \2192"; }
 .cards.cols-2 .card { padding: 32px 32px 28px; }
 .card-icon {
   display: inline-flex; width: 44px; height: 44px; border-radius: 12px; align-items: center; justify-content: center;
@@ -266,6 +273,14 @@ p { margin: 0 0 1em; }
 .evidence a:hover { background: var(--brand-tint); }
 .evidence-meta { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--brand-secondary-text); }
 .evidence-title { font-size: 0.96rem; font-weight: 500; }
+/* Detail and sources from a Markdown file in content/use-cases/: "- Case study, 2024: [Title](url)". */
+.usecase-body { display: flex; flex-direction: column; flex: 1; }
+.usecase-body p { color: var(--muted); font-size: 0.97rem; margin: 0 0 0.6em; }
+.usecase-body ul { list-style: none; margin: auto 0 0; padding: 16px 0 0; display: grid; gap: 12px; }
+.usecase-body li { display: grid; gap: 2px; font-size: 0.96rem; }
+.usecase-body li .evidence-meta { display: block; }
+.usecase-body li a { font-weight: 500; color: var(--ink); text-decoration: none; }
+.usecase-body li a:hover { text-decoration: underline; }
 .usecase-closing { counter-increment: none; background: var(--brand-tint); border-style: dashed; justify-content: center; }
 .usecase-closing::before { content: none; }
 /* With an even number of use cases the closing card starts a new row: span it instead of leaving half the row empty. */

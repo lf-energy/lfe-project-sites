@@ -22,36 +22,14 @@ blocks:
   - type: cards
     heading: Key capabilities
     columns: 3
-    items:
-      - title: Analysis
-        icon: analysis
-        text: Power flow, state estimation, and short circuit calculation based on IEC 60909, each for balanced or fully asymmetric (per-phase) grids
-      - title: Batch calculation
-        icon: chart
-        text: Time-series, contingency, and scenario studies in a single call, with native multi-threading
-      - title: Interfaces
-        icon: code
-        text: Python and C APIs and a Java wrapper; built into pandapower and VeraGrid as a calculation engine
-      - title: Data exchange
-        icon: exchange
-        text: Import from Vision and pandapower
-      - title: Control modeling
-        icon: optimize
-        text: Automatic tap changing and voltage-regulated generators and loads
-      - title: Data science toolkit
-        icon: diagram
-        text: Graph-based grid modeling for topology analysis, network changes, and visualization of large grids
-    link: { label: Explore capabilities, url: /capabilities/ }
+    from: capabilities
+    link: {label: Explore capabilities, url: /capabilities/}
 
   - type: steps
     heading: What grid operators use it for
-    items:
-      - text: "Daily operations: monitor MV grids in near real time with state estimation from limited measurements, and forecast congestion a day or two ahead to decide how much flexibility to activate and where"
-      - text: "Operational planning: plan maintenance and outages by simulating switching and restoration strategies"
-      - text: "Grid connection planning: assess new customer connections for feasibility and local network impact"
-      - text: "Strategic and investment planning: run thousands of load-flow scenarios for the adoption of EVs, heat pumps, and local generation to find future bottlenecks in LV and MV grids"
-        link: { label: Alliander DELVI case study, url: "https://lfenergy.org/power-grid-model-delvi/" }
-    link: { label: More on use cases, url: /use-cases/ }
+    from: use-cases
+    titles: true
+    link: {label: More on use cases, url: /use-cases/}
 
   - type: code
     heading: Try it in Python

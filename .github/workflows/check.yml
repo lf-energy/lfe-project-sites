@@ -1,0 +1,32 @@
+# Checks every site on each pull request: colour contrast, logo files, and a clean Hugo build.
+# The overview comparisons need LF Energy's private project-ecosystem repository and are skipped here.
+name: Check sites
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Hugo (extended)
+        env:
+          HUGO_VERSION: 0.168.0
+        run: |
+          curl -sSLo hugo.deb "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          sudo dpkg -i hugo.deb
+      - name: Check each site
+        run: |
+          status=0
+          for site in sites/*/; do
+            name=$(basename "$site")
+            echo "::group::$name"
+            python3 scripts/check_site.py "$name" || status=1
+            echo "::endgroup::"
+          done
+          exit $status

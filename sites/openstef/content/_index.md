@@ -25,38 +25,13 @@ blocks:
   - type: cards
     heading: Key capabilities
     columns: 3
-    items:
-      - title: Probabilistic forecasting
-        icon: chart
-        text: Forecasts of load and generation with uncertainty bands, typically at 15-minute resolution, from minutes to days ahead
-      - title: Models
-        icon: analysis
-        text: Gradient-boosted trees (XGBoost, LightGBM), linear models, ensembles, and a pretrained foundation model that forecasts new locations without training
-      - title: Data preparation
-        icon: exchange
-        text: Input validation and features from load history, weather forecasts, calendar and holidays, and day-ahead prices
-      - title: Automatic retraining
-        icon: calendar
-        text: Models retrain on a schedule and replace the current model only if they score better
-      - title: Backtesting and evaluation
-        icon: optimize
-        text: Backtests, forecast metrics by lead time, baselines, and benchmarks
-      - title: Modular pipeline
-        icon: code
-        text: Replace or add any step; integrations with MLflow and Optuna, and deployment examples for Airflow, Dagster, and Celery
-    link: { label: Explore capabilities, url: /capabilities/ }
+    from: capabilities
+    link: {label: Explore capabilities, url: /capabilities/}
 
   - type: steps
     heading: What it's used for
-    items:
-      - text: Forecast congestion at substations, transformers, and MV routes a day or two ahead, so flexibility or redispatch can be activated in time
-        link: { label: Alliander case study, url: "https://lfenergy.org/openstef-delivers-operational-forecasts-at-hundreds-of-grid-locations-for-alliander/" }
-      - text: Produce day-ahead transport forecasts for each DSO–TSO coupling point
-      - text: Forecast grid losses for day-ahead energy procurement
-      - text: Forecast free capacity to allocate unused headroom to flexible loads such as EV charging
-      - text: Forecast heat demand for district heating and combined heat and power production planning
-        link: { label: Sigholm case study, url: "https://lfenergy.org/openstef-sigholm-nordic-heating-case-study/" }
-    link: { label: More on use cases, url: /use-cases/ }
+    from: use-cases
+    link: {label: More on use cases, url: /use-cases/}
 
   - type: code
     heading: Try it in Python

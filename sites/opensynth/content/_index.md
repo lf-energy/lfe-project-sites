@@ -24,37 +24,13 @@ blocks:
   - type: cards
     heading: Key capabilities
     columns: 3
-    items:
-      - title: Synthetic demand data
-        icon: chart
-        text: Household load profiles for chosen household types, such as property type, energy rating, low carbon technologies, or tariff, and 15-minute profiles for large non-household customers
-      - title: Model training
-        icon: code
-        text: Generative models that an organization trains on its own smart meter data to produce synthetic profiles, with optional differential privacy
-      - title: Privacy and fidelity testing
-        icon: shield
-        text: Checks whether synthetic profiles reveal real households, and compares their seasonal peaks and daily and weekly patterns with the real data
-      - title: Transmission grid data
-        icon: diagram
-        text: Node-breaker snapshots of the French network, about 7,000 nodes from 63 to 400 kV, every five minutes for 2021 to 2023, in PowSyBl's XIIDM format, plus reconstructed load and generation time series
-      - title: Historical demand data
-        icon: book
-        text: Cleaned public smart meter datasets from the UK, the Netherlands, Germany, and Australia
-      - title: Open licenses
-        icon: link
-        text: Code under the Apache License 2.0; every dataset on Hugging Face under the Community Data License Agreement, Permissive 2.0
-        url: /get-started/
-    link: { label: Explore capabilities, url: /capabilities/ }
+    from: capabilities
+    link: {label: Explore capabilities, url: /capabilities/}
 
   - type: steps
     heading: What it's used for
-    items:
-      - text: Estimate substation and feeder loads under different heat pump, EV, and solar uptake scenarios for distribution planning
-      - text: Supply pseudo-measurements for low-voltage state estimation where grid measurements are sparse
-      - text: Release a synthetic version of a utility's or supplier's smart meter data for outside research, after testing it for privacy leaks
-      - text: Train and test AI models on realistic demand data before fine-tuning them on an organization's own data
-      - text: Develop and benchmark topology optimization, power flow, and injection reconstruction methods on a full-size real transmission network
-    link: { label: More on use cases, url: /use-cases/ }
+    from: use-cases
+    link: {label: More on use cases, url: /use-cases/}
 
   - type: intro
     heading: Start with the data

@@ -1,0 +1,43 @@
+{{ define "main" }}
+  <section class="page-hero">
+    <div class="container">
+      <h1>{{ .Title }}</h1>
+      {{- with .Params.lead }}<p class="lead">{{ . | markdownify }}</p>{{ end }}
+    </div>
+  </section>
+  {{- with .Content }}
+  {{- /* Markdown body. With an `aside` in front matter, panels of links and facts sit
+         beside it, so the reading column doesn't leave half the page empty. Panels:
+         title, links [{label, url, text, icon}], facts [{label, value}]. */}}
+  <section class="section">
+    <div class="container{{ with $.Params.aside }} with-aside{{ end }}">
+      <div class="prose">{{ . }}</div>
+      {{- with $.Params.aside }}
+      <aside class="page-aside">
+        {{- range . }}
+        <div class="aside-panel">
+          <h2>{{ .title }}</h2>
+          {{- with .links }}
+          <ul class="aside-links">
+            {{- range . }}
+            <li><a href="{{ .url | relURL }}">
+              {{- with .icon }}<span class="aside-icon">{{ partial "icon.html" . }}</span>{{ end }}
+              <span><span class="aside-label">{{ .label }}</span>{{ with .text }}<span class="aside-text">{{ . }}</span>{{ end }}</span>
+            </a></li>
+            {{- end }}
+          </ul>
+          {{- end }}
+          {{- with .facts }}
+          <dl class="aside-facts">
+            {{- range . }}<div><dt>{{ .label }}</dt><dd>{{ .value | markdownify }}</dd></div>{{ end }}
+          </dl>
+          {{- end }}
+        </div>
+        {{- end }}
+      </aside>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+  {{- partial "blocks.html" . }}
+{{ end }}

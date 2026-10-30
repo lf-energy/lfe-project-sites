@@ -23,37 +23,13 @@ blocks:
   - type: cards
     heading: Key capabilities
     columns: 3
-    items:
-      - title: Application and device management
-        icon: users
-        text: One management system for devices and applications from different vendors, based on OMA LwM2M over CoAP, covering registration, firmware updates, and application install, activation, and removal
-      - title: Device API
-        icon: exchange
-        text: A local MQTT message bus that gives applications the same access to instantaneous metering, billing quantities, waveform data, sensors, and actuators on every conformant device
-      - title: Execution environments
-        icon: code
-        text: A Linux environment that runs each application in its own container, and a virtual environment for C/C++ and Java applications
-      - title: Security
-        icon: shield
-        text: Applications isolated from each other and denied access by default; signed manifests set each one's CPU, memory, storage, and network limits; certificate-based identity for devices and application publishers
-      - title: Conformance testing
-        icon: analysis
-        text: Open source tests for the management, API, and Linux environment parts, run by vendors or utilities on their own hardware
-      - title: Open specification
-        icon: book
-        text: Published in HTML and PDF under the Community Specification License, with nightly drafts between releases; schemas and tests under the Apache License 2.0
-        url: "https://spec.geisa-energy.org/"
-    link: { label: Explore capabilities, url: /capabilities/ }
+    from: capabilities
+    link: {label: Explore capabilities, url: /capabilities/}
 
   - type: steps
     heading: What utilities can do with it
-    items:
-      - text: Manage meters from several manufacturers, and the applications on them, from one edge management system
-      - text: Detect incipient faults on primary distribution circuits, such as vegetation contact, downed wires, and high-impedance faults, from waveform data at the meter
-      - text: Capture time-synchronized waveform snippets when configured triggers occur, such as sags, swells, transients, or harmonic distortion
-      - text: Detect unauthorized behind-the-meter generation by comparing measured signatures with the customer's DER enrollment
-      - text: Connect customer DER that speak SunSpec Modbus to the utility's IEEE 2030.5 DERMS through a translation application on the meter
-    link: { label: More on use cases, url: /use-cases/ }
+    from: use-cases
+    link: {label: More on use cases, url: /use-cases/}
 
   - type: intro
     heading: Read the specification
