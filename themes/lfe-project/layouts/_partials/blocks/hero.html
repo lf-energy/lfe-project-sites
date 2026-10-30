@@ -1,11 +1,14 @@
+{{- /* Home banner. style: light gives a light banner with dark text, for projects whose official color
+       icon disappears on the dark banner (OpenSTEF, OpenSynth). */ -}}
 {{- $b := .b }}
-<section class="hero">
+{{- $light := eq $b.style "light" }}
+<section class="hero{{ if $light }} hero-light{{ end }}">
   <div class="container hero-inner">
     <div class="hero-text">
       {{- with $b.eyebrow }}<p class="eyebrow">{{ . | markdownify }}</p>{{ end }}
       <h1>{{ $b.title }}</h1>
       {{- with $b.subtitle }}<p class="hero-sub">{{ . | markdownify }}</p>{{ end }}
-      {{- partial "buttons.html" (dict "buttons" $b.buttons "onDark" true) }}
+      {{- partial "buttons.html" (dict "buttons" $b.buttons "onDark" (not $light)) }}
     </div>
     {{- with $b.image }}
     <div class="hero-art" aria-hidden="true"><img src="{{ . | relURL }}" alt=""></div>

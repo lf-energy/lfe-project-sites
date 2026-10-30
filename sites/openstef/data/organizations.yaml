@@ -1,0 +1,13 @@
+# Public: Yes rows of the Adoption table in project-ecosystem/projects/openstef/openstef.md.
+# Order as on the approved OpenSTEF flyer: utilities first, then everyone else; LF Energy members first
+# within each group, then alphabetical. Logo files are the flyer's, trimmed.
+- name: Alliander
+  logo: images/orgs/alliander.png
+- name: RTE
+  logo: images/orgs/rte.png
+- name: E.ON
+  logo: images/orgs/e-on.png
+- name: Sia Partners
+  logo: images/orgs/sia-partners.png
+- name: Sigholm
+  logo: images/orgs/sigholm.png

@@ -1,0 +1,47 @@
+# Public: Yes rows of the Adoption table in project-ecosystem/projects/power-grid-model/power-grid-model.md.
+# Logos in the order of the approved Power Grid Model flyer: utilities first (incl. ENTSO-E), then everyone
+# else; LF Energy members first within each group, then alphabetical. Logo files are the flyer's, trimmed.
+# The rows after them have no cached logo yet and are not shown (organizations appear only with a logo);
+# fetch them with fetch-company-logo and place them in order.
+- name: Alliander
+  logo: images/orgs/alliander.png
+- name: ENTSO-E
+  logo: images/orgs/entso-e.png
+- name: Statnett
+  logo: images/orgs/statnett.png
+- name: Enedis
+  logo: images/orgs/enedis.png
+- name: Enexis
+  logo: images/orgs/enexis.png
+- name: Stedin
+  logo: images/orgs/stedin.png
+- name: Eindhoven University of Technology
+  logo: images/orgs/eindhoven-university-of-technology.png
+- name: TU Delft
+  logo: images/orgs/tu-delft.png
+- name: BearingPoint
+  logo: images/orgs/bearingpoint.png
+- name: pandapower
+  logo: images/orgs/pandapower.png
+- name: RSE
+  logo: images/orgs/rse.png
+- name: SOPTIM
+  logo: images/orgs/soptim.png
+- name: VeraGrid
+  logo: images/orgs/veragrid.png
+- name: "emsys"
+- name: "Vattenfall"
+- name: "DataThings"
+- name: "Eaton"
+- name: "Efacec"
+- name: "Energy Strategies"
+- name: "Göteborg Energi"
+- name: "KU Leuven"
+- name: "London South Bank University"
+- name: "NTCS Energy"
+- name: "Open source fintech inc."
+- name: "Qcells"
+- name: "Sensor Networks LTD"
+- name: "Tsinghua University"
+- name: "Universidad Tecnológica de Pereira"
+- name: "XM S.A. E.S.P."

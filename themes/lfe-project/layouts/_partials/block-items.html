@@ -1,0 +1,13 @@
+{{- /* A block's items: its own `items`, or (with `from: <section>`) the section's Markdown files,
+       filtered by `group` and by where they show. place: home or page. */ -}}
+{{- $b := .b }}
+{{- $items := $b.items }}
+{{- with $b.from }}
+  {{- $items = slice }}
+  {{- range partial "section-items.html" (dict "section" .) }}
+    {{- if and $b.group (ne .group $b.group) }}{{ continue }}{{ end }}
+    {{- if and .show (ne .show $.place) }}{{ continue }}{{ end }}
+    {{- $items = $items | append . }}
+  {{- end }}
+{{- end }}
+{{- return $items }}

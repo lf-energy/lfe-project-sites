@@ -1,0 +1,29 @@
+# From Learn more in project-ecosystem/projects/geisa/geisa.md.
+- title: "Building the Interoperable Edge with GEISA"
+  url: https://lfenergysummiteu2026.sched.com/event/2VzLM/building-the-interoperable-edge-with-geisa-michael-stuber-sce
+  type: Talk
+  venue: LF Energy Summit
+  date: 2026-09-16
+  featured: true
+- title: "Testing GEISA Conformance"
+  url: https://lfenergysummiteu2026.sched.com/event/2PMZv/testing-geisa-conformance-kevin-lhopital-savoir-faire-linux
+  type: Talk
+  venue: LF Energy Summit
+  date: 2026-09-16
+  featured: true
+- title: "Introduction to GEISA"
+  url: https://lfenergysummiteu2025.sched.com/event/26Iyf/introduction-to-geisa-michael-stuber-southern-california-edison
+  type: Talk
+  venue: LF Energy Summit
+  date: 2025-09-10
+- title: "LF Energy GEISA: Addressing Edge Interoperability at the Meter"
+  url: https://www.youtube.com/watch?v=9saQwUgk000
+  type: Webinar
+  venue: LF Energy
+  date: 2025-02-27
+  featured: true
+- title: "Linux Foundation Energy Announces Open Source Power Grid Projects for AI Modeling and Edge Applications, Plus Scope 3 Emissions Visibility"
+  url: https://lfenergy.org/linux-foundation-energy-announces-open-source-power-grid-projects-for-ai-modeling-and-edge-applications-plus-scope-3-emissions-visibility/
+  type: News
+  venue: LF Energy
+  date: 2024-12-11

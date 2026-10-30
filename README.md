@@ -6,8 +6,12 @@ One shared theme, one folder per project.
 ```
 themes/lfe-project/   shared theme: layouts, block partials, CSS
 sites/<project>/      one project's site
+  EDITING.md          for the project's maintainers: what to edit where
   hugo.toml           name, logo, brand colors, menus, footer links
   content/*.md        pages (markdown body + optional `blocks` in front matter)
+  content/capabilities/, content/use-cases/
+                      one Markdown file per capability or use case, read by the home page and the
+                      section's own page (`from:` in a block)
   data/*.yaml         organizations and resources, reused across pages
   static/images/      logos (from lf-energy/artwork) and images
   SOURCES.md          where the copy came from
@@ -31,12 +35,13 @@ Every push to `main` builds all sites with `scripts/build_all.sh` and publishes 
 python3 scripts/check_site.py seapath
 ```
 
-Checks colour contrast (WCAG AA), that `data/organizations.yaml` matches the overview's Public: Yes adopters and every logo file exists, whether the overview has changed since `sourceCommit`, and that Hugo builds without warnings. Run it before every review.
+Checks colour contrast (WCAG AA), that `data/organizations.yaml` matches the overview's Public: Yes adopters and every logo file exists, whether the overview has changed since `sourceCommit`, and that Hugo builds without warnings. Run it before every review. Without the private project-ecosystem repository (project maintainers, pull request checks) the overview comparisons are skipped. `.github/workflows/check.yml` runs it for every site on each pull request.
 
 ## Design rules
 
 Carried over from the flyers where the reasoning holds on the web; print-only constraints (logo caps, column balancing, QR codes) are not.
 
+- Project logos are the official files from lf-energy/artwork (artwork.lfenergy.org), unmodified. If the color icon disappears on the dark home banner, give the hero block `style: light` (OpenSTEF, OpenSynth) rather than recoloring it.
 - Same type family as the flyers: DM Serif Display headings, DM Sans text, self-hosted from the theme.
 - One accent per project, from the logo, at least 4.5:1 on white (`secondaryText`). If the project has a flyer, use its approved accent. Accents stay few: the header rule, a short rule under section headings, captions, step numbers. No gradient stripes on cards.
 - Who's involved lists Public: Yes adopters only. Order: utilities (grid operators, energy suppliers, and bodies acting for them such as ENTSO-E and RCCs), then everyone else; LF Energy members first in each group, checked by organization on lfenergy.org/members; then alphabetical. Logos are trimmed to their visible mark, sized for equal visual weight, and set in evenly filled rows of up to seven. Organizations without a logo are not shown at all.
@@ -51,7 +56,8 @@ Carried over from the flyers where the reasoning holds on the web; print-only co
 2. Logos: download the horizontal (color and white) and icon SVGs from `lf-energy/artwork/projects/<project>/` into `static/images/`.
 3. In `hugo.toml`, set the title, tagline, logo paths, links, and `[params.brand]`. Take colors from the logo SVG's `<style>` block. Check small-text colors for contrast against white (`secondaryText` exists for this).
 4. Rewrite `content/` and `data/` from the project's overview in `project-ecosystem` (Messaging and Reference sections only). Record the source commit in `SOURCES.md` and as `sourceCommit` in `hugo.toml`, with `overview` set to the overview's path.
-5. Run `scripts/check_site.py` and fix what it reports.
+5. Put each capability and use case in its own file under `content/capabilities/` and `content/use-cases/` (copy an existing site's), and adapt `EDITING.md`.
+6. Run `scripts/check_site.py` and fix what it reports.
 
 ## Page building blocks
 
@@ -74,6 +80,8 @@ Any page can list `blocks` in its front matter. Each block's `type` selects a pa
 | `facts` | columns of short labelled lists | `items [{title, icon, points}]` |
 
 Every block also takes `heading`, `link {label, url}`, `id` (anchor), and `tint` (override the alternating background).
+
+`cards`, `steps`, and `usecases` can take their items from a content folder instead of `items`: `from: capabilities` or `from: use-cases`. Each Markdown file in the folder is one item: front matter `title`, `weight` (order), and optional `icon`, `group`, and `show` (`home` or `page`, to show an item in one place only); the first paragraph of the body is the short text, and anything after it (bullets, a detail paragraph, sources as `- Type, year: [Title](url)`, a final link) appears only on the section's own page. Block options: `detail: true` on `cards` shows that detail; `group:` filters `steps` and `usecases`; `titles: true` on `steps` starts each line with the item's title. The folder's `_index.md` sets `cascade` so the item files get no pages of their own. Edit capabilities and use cases there, not in block YAML: maintainers edit them as plain Markdown, and the home page and detail page can't drift apart.
 Card icons: exchange, analysis, optimize, simulation, diagram, code, chat, mail, calendar, book, shield, users, link, chart.
 Markdown body text renders above the blocks on inner pages. Give a page with a markdown body an `aside` (panels of `links [{label, text, url, icon}]` or `facts [{label, value}]`) so the reading column has a sidebar beside it rather than empty space.
 Buttons that link to github.com get the GitHub mark automatically.

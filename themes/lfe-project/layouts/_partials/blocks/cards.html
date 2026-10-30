@@ -1,11 +1,13 @@
-{{- /* Grid of cards. Items: title, text, icon (see icon.html), url, meta. */ -}}
+{{- /* Grid of cards. Items: title, text, icon (see icon.html), url, meta; or `from: capabilities` to use
+       the Markdown files in content/capabilities/, with `detail: true` to show each one's bullets. */ -}}
 {{- $b := .b }}
 <section class="section{{ if .tint }} tinted{{ end }}"{{ with $b.id }} id="{{ . }}"{{ end }}>
   <div class="container">
     {{- partial "section-head.html" $b }}
     <div class="cards cols-{{ $b.columns | default 3 }}">
-      {{- range $b.items }}
-      {{- $inner := partial "card-inner.html" . }}
+      {{- range partial "block-items.html" (dict "b" $b "place" (cond $b.detail "page" "home")) }}
+      {{- $item := cond $b.detail . (merge . (dict "details" "")) }}
+      {{- $inner := partial "card-inner.html" $item }}
       {{- if .url }}
       <a class="card card-link" href="{{ .url | relURL }}">{{ $inner }}</a>
       {{- else }}

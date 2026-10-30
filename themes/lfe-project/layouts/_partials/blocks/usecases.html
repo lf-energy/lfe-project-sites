@@ -1,16 +1,18 @@
 {{- /* Numbered use-case cards in two columns. Items: title, text, detail (optional),
-       evidence [{title, type, year, url}]. An optional `closing` card {title, text, link}
+       evidence [{title, type, year, url}]; or `from: use-cases` (optionally `group`) for the Markdown
+       files in content/use-cases/, whose text after the first paragraph is the detail and sources. An optional `closing` card {title, text, link}
        fills the grid's last slot. */ -}}
 {{- $b := .b }}
 <section class="section{{ if .tint }} tinted{{ end }}"{{ with $b.id }} id="{{ . }}"{{ end }}>
   <div class="container">
     {{- partial "section-head.html" $b }}
     <ol class="usecases">
-      {{- range $b.items }}
-      <li class="usecase">
+      {{- range partial "block-items.html" (dict "b" $b "place" "page") }}
+      <li class="usecase" id="{{ .id }}">
         <h3>{{ .title }}</h3>
         <p>{{ .text | markdownify }}</p>
         {{- with .detail }}<p class="usecase-detail">{{ . | markdownify }}</p>{{ end }}
+        {{- with .details }}<div class="usecase-body">{{ . }}</div>{{ end }}
         {{- with .evidence }}
         <ul class="evidence">
           {{- range . }}

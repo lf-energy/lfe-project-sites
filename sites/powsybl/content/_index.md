@@ -22,39 +22,13 @@ blocks:
   - type: cards
     heading: Key capabilities
     columns: 3
-    items:
-      - title: Analysis
-        icon: analysis
-        text: AC and DC load flow, N-k contingency analysis with pre- and post-contingency remedial actions, sensitivity analysis (PTDF, PSDF), short-circuit analysis (Open Short-Circuit module)
-      - title: Data exchange
-        icon: exchange
-        text: CIM-CGMES, UCTE-DEF, PSS®E, PowerFactory, Matpower, and other formats
-      - title: Remedial action optimization
-        icon: optimize
-        text: Coordinated topology changes, phase-shifter settings, HVDC setpoints, and redispatching
-      - title: Simulation
-        icon: simulation
-        text: Dynamic time-domain studies (via Dynaωo), multi-variant time-series simulation for planning studies
-      - title: Network diagrams
-        icon: diagram
-        text: Automatically generated single-line and network-area diagrams
-      - title: Java and Python
-        icon: code
-        text: Build on the Java framework directly, or work from Python with PyPowSyBl.
-        url: /get-started/
-    link: { label: Explore capabilities, url: /capabilities/ }
+    from: capabilities
+    link: {label: Explore capabilities, url: /capabilities/}
 
   - type: steps
     heading: What grid operators use it for
-    items:
-      - text: Run N-1 security studies and manage congestion on transmission grids
-        link: { label: TenneT case study, url: "https://lfenergy.org/grid-security-at-scale-tennet-powsybl/" }
-      - text: Plan grid reinforcements and new renewable connections with time-series scenario simulation
-      - text: "Coordinate security across TSOs: optimize remedial actions and share their costs through a transparent, auditable method"
-      - text: Calculate cross-zonal capacity with flow-based and NTC methods
-      - text: Merge national CGMES grid models into one pan-European model
-        link: { label: Baltic RCC case study, url: "https://lfenergy.org/baltic-rccs-use-of-open-source-technology-to-meet-energy-transition-challenges/" }
-    link: { label: More on use cases, url: /use-cases/ }
+    from: use-cases
+    link: {label: More on use cases, url: /use-cases/}
 
   - type: code
     heading: Try it in Python

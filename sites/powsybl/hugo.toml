@@ -18,7 +18,7 @@ disableKinds = ["taxonomy", "term", "RSS"]
   tagline = "Building blocks for grid analysis, visualization, and simulation"
   description = "Modular, open source framework for grid modeling, analysis, and visualization, used to build and extend planning and operations tools."
   logo = "images/powsybl-horizontal-color.svg"
-  logoOnDark = "images/powsybl-horizontal-white.svg"   # corrected white (solid gray cube faces); see lf-energy/artwork PR
+  logoOnDark = "images/powsybl-horizontal-white.svg"
   icon = "images/powsybl-icon-color.svg"
   # Overview this copy comes from (project-ecosystem), checked by scripts/check_site.py.
   overview = "projects/powsybl/powsybl.md"

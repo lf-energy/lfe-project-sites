@@ -23,55 +23,8 @@ blocks:
   - type: cards
     heading: Key capabilities
     columns: 2
-    items:
-      - title: Analysis
-        icon: analysis
-        text: AC and DC load flow, N-k contingency analysis with pre- and post-contingency remedial actions, sensitivity analysis (PTDF, PSDF), short-circuit analysis (Open Short-Circuit module)
-        points:
-          - Security analysis checks current, power, voltage, and voltage-angle limits in the base case and after each contingency, with or without remedial actions
-          - Sensitivity analysis shows how flows on monitored lines respond to changes in generation or phase-shifter taps, the basis of capacity calculation
-          - Short-circuit analysis computes currents and voltages after a fault, to check that faults are detected without damaging equipment
-        more: { label: Simulation documentation, url: "https://powsybl.readthedocs.io/projects/powsybl-core/en/latest/simulation/index.html" }
-      - title: Data exchange
-        icon: exchange
-        text: CIM-CGMES, UCTE-DEF, PSS®E, PowerFactory, Matpower, and other formats
-        points:
-          - Import and export CIM-CGMES, the standard format for European grid data exchange, and PSS®E
-          - Import PowerFactory, Matpower, and IEEE-CDF models
-          - Import UCTE-DEF, and export back to it for models imported from it
-          - Export to AMPL for optimization tools
-        more: { label: Grid exchange formats, url: "https://powsybl.readthedocs.io/projects/powsybl-core/en/latest/grid_exchange_formats/index.html" }
-      - title: Remedial action optimization
-        icon: optimize
-        text: Coordinated topology changes, phase-shifter settings, HVDC setpoints, and redispatching
-        points:
-          - Built for coordinated capacity calculation, local security analysis, and coordinated security analysis
-          - Aims to reduce redispatching and countertrading costs
-          - Developed by several TSOs together, keeping room for national differences in how grids are run
-        more: { label: Remedial action optimization documentation, url: "https://powsybl.readthedocs.io/projects/openrao/en/latest/" }
-      - title: Simulation
-        icon: simulation
-        text: Dynamic time-domain studies (via Dynaωo), multi-variant time-series simulation for planning studies
-        points:
-          - Dynamic simulation and dynamic security analysis, which runs the same contingencies with dynamic models, through Dynaωo
-          - Multi-variant network simulation for planning studies across many scenarios
-        more: { label: Dynamic simulation documentation, url: "https://powsybl.readthedocs.io/projects/powsybl-core/en/latest/simulation/dynamic/index.html" }
-      - title: Network diagrams
-        icon: diagram
-        text: Automatically generated single-line and network-area diagrams
-        points:
-          - Network-area diagrams show voltage levels and the lines and transformers between them, for the whole network or part of it
-          - Single-line diagrams of voltage levels, substations, and zones, laid out automatically or from CGMES diagram layout data
-          - SVG output styled with CSS, and display in Jupyter notebooks from Python
-        more: { label: Diagram source and examples, url: "https://github.com/powsybl/powsybl-diagram" }
-      - title: Java, Python, and the command line
-        icon: code
-        text: Build on the Java framework directly, work from Python with PyPowSyBl, or run commands from a terminal.
-        points:
-          - PyPowSyBl is published on PyPI for Linux, Windows, and macOS, and returns network data as pandas DataFrames
-          - A command-line interface (iTools) runs PowSyBl commands on Windows or Linux
-          - Licensed under the Mozilla Public License 2.0
-        more: { label: Get started, url: /get-started/ }
+    from: capabilities
+    detail: true
 
   - type: facts
     heading: At a glance
@@ -130,4 +83,11 @@ blocks:
     buttons:
       - { label: Get started, url: /get-started/ }
       - { label: Read the docs, url: "https://powsybl.readthedocs.io/en/latest/" }
+# The files in this folder are the items on this page and the home page; they have no pages of their own.
+cascade:
+  build:
+    render: never
+    list: local
+  target:
+    kind: page
 ---

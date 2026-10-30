@@ -1,0 +1,38 @@
+# From Learn more in project-ecosystem/projects/openstef/openstef.md.
+- title: "Redispatch Without Black Boxes: Load Forecasting With OpenSTEF at E.ON"
+  url: https://lfenergysummiteu2026.sched.com/event/2PMXt/redispatch-without-black-boxes-load-forecasting-with-openstef-at-eon-alexander-geiseler-eon-digital-technology
+  type: Talk
+  venue: LF Energy Summit
+  date: 2026-09-15
+  featured: true
+- title: "Introduction to OpenSTEF"
+  url: https://www.youtube.com/watch?v=OgXk4r6U8Z8
+  type: Webinar
+  venue: LF Energy
+  date: 2026-08-26
+- title: "Building OpenSTEF 4.0 Alpha"
+  url: https://www.youtube.com/watch?v=wX-YyEAUWvI
+  type: Talk
+  venue: FOSDEM 2026
+  date: 2026-05-18
+  note: Date is the YouTube upload
+- title: "Optimizing Nordic District Heating: How OpenSTEF Powers 40% of Sweden's Heat Production"
+  url: https://lfenergy.org/openstef-sigholm-nordic-heating-case-study/
+  type: Case study
+  date: 2025-12-16
+  featured: true
+- title: "The Value of Open Source Short-term Energy Forecasting Demonstrated Through Real-world Use Cases"
+  url: https://lfenergysummiteu2025.sched.com/event/26Ixh/the-value-of-open-source-short-term-energy-forecasting-demonstrated-through-real-world-use-cases-bart-pleiter-alliander-jan-maarten-van-doorn-sigholm
+  type: Talk
+  venue: LF Energy Summit
+  date: 2025-09-10
+- title: "Net Congestion Forecasting at Liander"
+  url: https://lfenergysummit2024.sched.com/event/1ehJO/net-congestion-forecasting-daan-van-es-alliander
+  type: Talk
+  venue: LF Energy Summit
+  date: 2024-09-06
+- title: "OpenSTEF Delivers Operational Forecasts at Hundreds of Grid Locations for Alliander"
+  url: https://lfenergy.org/openstef-delivers-operational-forecasts-at-hundreds-of-grid-locations-for-alliander/
+  type: Case study
+  date: 2022-12-19
+  featured: true

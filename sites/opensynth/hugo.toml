@@ -1,0 +1,84 @@
+baseURL = "https://example.org/"   # TODO: set to the site's real domain before deploying
+title = "OpenSynth"
+locale = "en"
+theme = "lfe-project"
+themesDir = "../../themes"
+enableRobotsTXT = true
+# Root-relative links ("/get-started/") are rewritten relative to the site, so the site works
+# from a subfolder (GitHub Pages: /lfe-project-sites/<project>/) as well as at a domain root.
+relativeURLs = true
+disableKinds = ["taxonomy", "term", "RSS"]
+
+[markup.highlight]
+  style = "dracula"
+  noClasses = true
+
+[params]
+  noindex = true   # review drafts: keep out of search engines until launch
+  tagline = "Synthetic smart meter data and real grid topology for energy research"
+  description = "Open source data community for synthetic smart meter data, the AI models that create it, and real transmission grid topology, for when customer and operating data can't be shared with researchers."
+  logo = "images/opensynth-horizontal-color.svg"
+  logoOnDark = "images/opensynth-horizontal-white.svg"
+  icon = "images/opensynth-icon-color.svg"
+  # Overview this copy comes from (project-ecosystem), checked by scripts/check_site.py.
+  overview = "projects/opensynth/opensynth.md"
+  sourceCommit = "1a27628"
+  headerButton = { label = "GitHub", url = "https://github.com/OpenSynth-energy" }
+
+  # Colors from the OpenSynth logo (lf-energy/artwork). secondaryText is the navy accent of the
+  # approved OpenSynth flyer (2026-10-28). scripts/check_site.py checks contrast.
+  [params.brand]
+    primary = "#193966"
+    primaryDeep = "#0E2240"
+    secondary = "#2795D2"
+    secondaryText = "#183868"
+    accent = "#B3D67A"
+    onAccent = "#193966"
+    tint = "#F4F6FA"
+    ink = "#111D2E"
+
+  [[params.footerColumns]]
+    title = "Project"
+    links = [
+      { name = "Capabilities", url = "/capabilities/" },
+      { name = "Use cases", url = "/use-cases/" },
+      { name = "Get started", url = "/get-started/" },
+      { name = "Resources", url = "/resources/" },
+    ]
+  [[params.footerColumns]]
+    title = "Develop"
+    links = [
+      { name = "GitHub", url = "https://github.com/OpenSynth-energy" },
+      { name = "Hugging Face", url = "https://huggingface.co/OpenSynth" },
+      { name = "Grid data tutorials", url = "https://github.com/OpenSynth-energy/D-GITT" },
+    ]
+  [[params.footerColumns]]
+    title = "Community"
+    links = [
+      { name = "Mailing list", url = "https://lists.lfenergy.org/g/opensynth-discussion" },
+      { name = "Slack", url = "https://lfenergy.slack.com/archives/C09SF8UBUE9" },
+      { name = "Meeting calendar", url = "https://zoom-lfx.platform.linuxfoundation.org/meetings/opensynth?view=month" },
+      { name = "LF Energy", url = "https://lfenergy.org/projects/opensynth/" },
+    ]
+
+[menus]
+  [[menus.main]]
+    name = "Capabilities"
+    url = "/capabilities/"
+    weight = 10
+  [[menus.main]]
+    name = "Use cases"
+    url = "/use-cases/"
+    weight = 20
+  [[menus.main]]
+    name = "Get started"
+    url = "/get-started/"
+    weight = 30
+  [[menus.main]]
+    name = "Community"
+    url = "/community/"
+    weight = 40
+  [[menus.main]]
+    name = "Resources"
+    url = "/resources/"
+    weight = 50

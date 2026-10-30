@@ -1,12 +1,16 @@
-{{- /* Numbered list of short statements, e.g. use cases. Items: text, link {label, url}. */ -}}
+{{- /* Numbered list of short statements, e.g. use cases. Items: text, link {label, url}; or
+       `from: use-cases` (optionally `group`) for the first paragraph of each file in content/use-cases/.
+       titles: true starts each line with the item's title ("Daily operations: monitor..."). */ -}}
 {{- $b := .b }}
 <section class="section{{ if .tint }} tinted{{ end }}"{{ with $b.id }} id="{{ . }}"{{ end }}>
   <div class="container">
     {{- partial "section-head.html" $b }}
     <ol class="steps">
-      {{- range $b.items }}
+      {{- range partial "block-items.html" (dict "b" $b "place" "home") }}
+      {{- $text := .text }}
+      {{- if $b.titles }}{{ $text = printf "%s: %s%s" .title (lower (substr .text 0 1)) (substr .text 1) }}{{ end }}
       <li>
-        <p>{{ .text | markdownify }}</p>
+        <p>{{ $text | markdownify }}</p>
         {{- with .link }}<a class="more" href="{{ .url | relURL }}">{{ .label }}</a>{{ end }}
       </li>
       {{- end }}

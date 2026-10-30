@@ -1,0 +1,25 @@
+{{- /* Turns the Markdown files in a content section (capabilities/, use-cases/) into items for the
+       cards, steps, and usecases blocks. Each file: front matter title, weight (order), and optional
+       icon, group, show (home or page: show the item in one place only). Body: the first paragraph is
+       the short text shown everywhere; anything after it (bullets, a source list, links) is the detail
+       shown on the section's own page. */ -}}
+{{- $items := slice }}
+{{- with site.GetPage (printf "/%s" .section) }}
+  {{- range .RegularPages.ByWeight }}
+    {{- $raw := trim .RawContent " \n" }}
+    {{- $parts := split $raw "\n\n" }}
+    {{- $rest := trim (delimit (after 1 $parts) "\n\n") " \n" }}
+    {{- $details := "" }}
+    {{- if $rest }}
+      {{- $details = .RenderString (dict "display" "block") $rest }}
+      {{- /* A source line "- Case study, 2024: [Title](url)" gets the label styling. */}}
+      {{- $details = replaceRE `<li>([^<:]{1,60}):\s*(<a [^>]+>[^<]*</a>)</li>` `<li><span class="evidence-meta">$1</span>$2</li>` $details | safeHTML }}
+    {{- end }}
+    {{- $items = $items | append (dict
+          "title" .Title "icon" .Params.icon "text" (index $parts 0) "details" $details
+          "group" .Params.group "show" .Params.show "id" .File.ContentBaseName) }}
+  {{- end }}
+{{- else }}
+  {{- warnf "No content section %q for a block with from: %q" .section .section }}
+{{- end }}
+{{- return $items }}

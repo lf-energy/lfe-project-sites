@@ -7,4 +7,5 @@
   {{- range . }}<li>{{ . | markdownify }}</li>{{ end }}
 </ul>
 {{- end }}
+{{- with .details }}<div class="card-details">{{ . }}</div>{{ end }}
 {{- with .more }}<p class="card-more"><a class="more" href="{{ .url | relURL }}">{{ .label }}</a></p>{{ end }}

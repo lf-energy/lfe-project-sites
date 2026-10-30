@@ -1,0 +1,84 @@
+baseURL = "https://example.org/"   # TODO: set to the site's real domain before deploying
+title = "OpenSTEF"
+locale = "en"
+theme = "lfe-project"
+themesDir = "../../themes"
+enableRobotsTXT = true
+# Root-relative links ("/get-started/") are rewritten relative to the site, so the site works
+# from a subfolder (GitHub Pages: /lfe-project-sites/<project>/) as well as at a domain root.
+relativeURLs = true
+disableKinds = ["taxonomy", "term", "RSS"]
+
+[markup.highlight]
+  style = "dracula"
+  noClasses = true
+
+[params]
+  noindex = true   # review drafts: keep out of search engines until launch
+  tagline = "Machine learning pipelines for short-term energy forecasting"
+  description = "Open source Python framework for probabilistic forecasts of energy load and generation, minutes to days ahead, for grid operation and energy production planning."
+  logo = "images/openstef-horizontal-color.svg"
+  logoOnDark = "images/openstef-horizontal-white.svg"
+  icon = "images/openstef-icon-color.svg"
+  # Overview this copy comes from (project-ecosystem), checked by scripts/check_site.py.
+  overview = "projects/openstef/openstef.md"
+  sourceCommit = "1a27628"
+  headerButton = { label = "GitHub", url = "https://github.com/OpenSTEF/openstef" }
+
+  # Colors from the OpenSTEF logo (lf-energy/artwork). secondaryText is the green accent of the
+  # approved OpenSTEF flyer (2026-10-28). scripts/check_site.py checks contrast.
+  [params.brand]
+    primary = "#274C6A"
+    primaryDeep = "#162E42"
+    secondary = "#00E0AB"
+    secondaryText = "#058561"
+    accent = "#00E0AB"
+    onAccent = "#162E42"
+    tint = "#F0FAF7"
+    ink = "#13222F"
+
+  [[params.footerColumns]]
+    title = "Project"
+    links = [
+      { name = "Capabilities", url = "/capabilities/" },
+      { name = "Use cases", url = "/use-cases/" },
+      { name = "Get started", url = "/get-started/" },
+      { name = "Resources", url = "/resources/" },
+    ]
+  [[params.footerColumns]]
+    title = "Develop"
+    links = [
+      { name = "GitHub", url = "https://github.com/OpenSTEF/openstef" },
+      { name = "Documentation", url = "https://openstef.github.io/openstef/" },
+      { name = "Security policy", url = "https://github.com/OpenSTEF/.github/blob/main/SECURITY.md" },
+    ]
+  [[params.footerColumns]]
+    title = "Community"
+    links = [
+      { name = "Mailing list", url = "https://lists.lfenergy.org/g/openstef" },
+      { name = "Slack", url = "https://lfenergy.slack.com/archives/C04P56MSM40" },
+      { name = "Meeting calendar", url = "https://zoom-lfx.platform.linuxfoundation.org/meetings/openstef?view=month" },
+      { name = "Wiki", url = "https://lf-energy.atlassian.net/wiki/spaces/OS/overview" },
+    ]
+
+[menus]
+  [[menus.main]]
+    name = "Capabilities"
+    url = "/capabilities/"
+    weight = 10
+  [[menus.main]]
+    name = "Use cases"
+    url = "/use-cases/"
+    weight = 20
+  [[menus.main]]
+    name = "Get started"
+    url = "/get-started/"
+    weight = 30
+  [[menus.main]]
+    name = "Community"
+    url = "/community/"
+    weight = 40
+  [[menus.main]]
+    name = "Resources"
+    url = "/resources/"
+    weight = 50
