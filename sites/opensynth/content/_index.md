@@ -5,7 +5,8 @@ blocks:
     eyebrow: "An [LF Energy](https://lfenergy.org/) project · Linux Foundation"
     title: Synthetic smart meter data and real grid topology for energy research
     subtitle: Open source data community for synthetic smart meter data, the AI models that create it, and real transmission grid topology, for when customer and operating data can't be shared with researchers.
-    image: images/opensynth-icon-white.svg
+    image: images/opensynth-icon-color.svg
+    style: light
     buttons:
       - { label: Get started, url: /get-started/ }
       - { label: View on GitHub, url: "https://github.com/OpenSynth-energy" }

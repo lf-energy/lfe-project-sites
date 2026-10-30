@@ -113,6 +113,17 @@ p { margin: 0 0 1em; }
 .eyebrow a { color: inherit; }
 .hero-art { justify-self: center; }
 .hero-art img { width: 300px; max-width: 100%; filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.35)); }
+/* style: light. Light banner with dark text, for color icons drawn for white backgrounds. */
+.hero-light { color: var(--ink);
+  background:
+    radial-gradient(900px 500px at 85% 20%, color-mix(in srgb, var(--brand-secondary) 22%, transparent), transparent 60%),
+    linear-gradient(135deg, #fff, var(--brand-tint)); border-bottom: 1px solid var(--line); }
+.hero-light h1 { color: var(--brand-primary-deep); }
+.hero-light .hero-sub { color: var(--ink); }
+.hero-light .eyebrow { color: var(--brand-secondary-text); }
+.hero-light .btn-secondary { border-color: var(--brand-primary); color: var(--brand-primary); }
+.hero-light .btn-secondary:hover { background: var(--brand-primary); color: #fff; }
+.hero-light .hero-art img { filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.12)); }
 @media (max-width: 860px) {
   .hero-inner { grid-template-columns: 1fr; padding-top: 64px; padding-bottom: 72px; }
   .hero-art { display: none; }
