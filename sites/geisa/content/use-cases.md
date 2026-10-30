@@ -35,28 +35,6 @@ blocks:
       text: The Industry Working Group meets monthly to write and review use cases. Utilities and vendors are welcome.
       link: { label: Join the industry list, url: "https://lists.lfenergy.org/g/geisa-industry" }
 
-  - type: facts
-    heading: On the roadmap
-    items:
-      - title: Also reviewed
-        icon: book
-        points:
-          - Outage management (cold load pickup)
-          - Transformer connectivity mapping
-      - title: Next for review
-        icon: calendar
-        points:
-          - Primary fault location
-          - Secondary faults, such as hot sockets
-          - Power quality
-      - title: Later
-        icon: chart
-        points:
-          - OMS, ADMS, and DERMS integration
-          - Load flexibility forecasting
-          - Long-term planning
-    link: { label: AMI 2.0 use case roadmap, url: "https://lf-energy.atlassian.net/wiki/spaces/GEISA/pages/961019905" }
-
   - type: orgs
     heading: Who's involved
     intro: Utilities, meter and device makers, and software companies that take part in GEISA.

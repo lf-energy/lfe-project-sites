@@ -16,7 +16,7 @@ Not from the overview (checked 2026-10-30):
 - Specification README: reStructuredText and Sphinx, `schemas/` (Protocol Buffer definitions, JSON Schemas, profiles, examples), Community Specification License for the spec and Apache 2.0 for schemas, fork and pull request.
 - Conformance README: three suites, `launch_conformance_tests.sh` with `--ip` or `--serial`, per-suite skip options, report generation, container support. License Apache-2.0.
 - Community README and CONTRIBUTING: scope, not normative, Apache 2.0 default; folder list (applications, example implementations for ADM and API, platforms).
-- Wiki: AMI2.0 Use Case Roadmap (961019905) for the roadmap lists; use case pages for details (Primary Fault Detection 1016954881, Waveform Capture 1007026223, Unauthorized Generation 1004929029, DER Communications 1045004289); Onboarding (66617382) for the meeting structure, Microsoft Teams, self-registration, and "your company does not have to join LF Energy"; Introduction (TSC).
+- Wiki: use case pages for details (Primary Fault Detection 1016954881, Waveform Capture 1007026223, Unauthorized Generation 1004929029, DER Communications 1045004289); Onboarding (66617382) for the meeting structure, Microsoft Teams, self-registration, and "your company does not have to join LF Energy"; Introduction (TSC).
 - Logos and colors: lf-energy/artwork, projects/geisa.
 
 Not used: meeting times (they change; linked instead), TSC member names, the product release roadmap's version targets, and the "For regulators and policymakers" list from the website.
