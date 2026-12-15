@@ -1,5 +1,6 @@
 {{- /* Try it: text beside a terminal-style panel with tabs and a copy button.
-       Fields: heading, text (markdown), buttons, tabs [{label, language, code, note, link {label, url}}].
+       Fields: heading, text (markdown), buttons, tabs [{label, language, code, note, link {label, url}}],
+       or tabs [{label, body}] where body is Markdown (a code block, then a note) from a home section file.
        Without JavaScript every tab shows, one under another. */ -}}
 {{- $b := .b }}
 {{- $id := printf "tryit-%d" (len $b.tabs) | printf "%s-%s" ($b.heading | default "tryit" | urlize) }}
@@ -23,9 +24,14 @@
       {{- range $i, $t := $b.tabs }}
       <div class="terminal-panel" role="tabpanel" id="{{ $id }}-panel-{{ $i }}" aria-labelledby="{{ $id }}-tab-{{ $i }}">
         <p class="terminal-label">{{ $t.label }}</p>
+        {{- if $t.body }}
+        {{- /* From a Markdown section file: a code block, then an optional note. */}}
+        <div class="terminal-body">{{ $.page.RenderString (dict "display" "block") $t.body }}</div>
+        {{- else }}
         {{ highlight (strings.TrimSpace $t.code) ($t.language | default "bash") "" }}
         {{- if or $t.note $t.link }}
         <p class="terminal-note">{{ with $t.note }}{{ . | markdownify }} {{ end }}{{ with $t.link }}<a class="more" href="{{ .url | relURL }}">{{ .label }}</a>{{ end }}</p>
+        {{- end }}
         {{- end }}
       </div>
       {{- end }}

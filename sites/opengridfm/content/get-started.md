@@ -1,20 +1,8 @@
 ---
 title: Get started
-lead: Install from PyPI, or try the tutorials in your browser first. Apache License 2.0.
-aside:
-  - title: Resources
-    links:
-      - { label: datakit documentation, text: Data generation, configuration, and validation, url: "https://gridfm.github.io/gridfm-datakit/", icon: book }
-      - { label: graphkit documentation, text: Training, fine-tuning, and evaluation, url: "https://gridfm.github.io/gridfm-graphkit/", icon: book }
-      - { label: Tutorials, text: Notebooks that run in Colab or Codespaces, url: "https://github.com/gridfm/gridfm-tutorials", icon: code }
-      - { label: Hugging Face, text: Pretrained models and datasets, url: "https://huggingface.co/gridfm", icon: chart }
-      - { label: Ask the community, text: The OpenGridFM channel on LF Energy Slack, url: "https://lfenergy.slack.com/archives/C07U2PCSBN1", icon: chat }
-  - title: At a glance
-    facts:
-      - { label: Language, value: Python }
-      - { label: Packages, value: "gridfm-datakit, gridfm-graphkit" }
-      - { label: License, value: Apache 2.0 }
 ---
+
+Install from PyPI, or try the tutorials in your browser first. Apache License 2.0.
 
 ## Try it in your browser
 
@@ -48,3 +36,17 @@ gridfm_graphkit train --config path/to/config.yaml
 ## Start from a pretrained model
 
 GENCO models and their datasets are on [Hugging Face](https://huggingface.co/gridfm). Fine-tune one with `gridfm_graphkit finetune`, or reproduce the paper from [its repository](https://github.com/gridfm/gridfm-paper-genco).
+
+## Resources {block="aside"}
+
+- [datakit documentation](https://gridfm.github.io/gridfm-datakit/) Data generation, configuration, and validation {icon="book"}
+- [graphkit documentation](https://gridfm.github.io/gridfm-graphkit/) Training, fine-tuning, and evaluation {icon="book"}
+- [Tutorials](https://github.com/gridfm/gridfm-tutorials) Notebooks that run in Colab or Codespaces {icon="code"}
+- [Hugging Face](https://huggingface.co/gridfm) Pretrained models and datasets {icon="chart"}
+- [Ask the community](https://lfenergy.slack.com/archives/C07U2PCSBN1) The OpenGridFM channel on LF Energy Slack {icon="chat"}
+
+## At a glance {block="aside"}
+
+- **Language**: Python
+- **Packages**: gridfm-datakit, gridfm-graphkit
+- **License**: Apache 2.0

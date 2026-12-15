@@ -1,11 +1,9 @@
 ---
 title: Resources
-lead: Papers, talks, and articles.
-blocks:
-  - type: resources
-    groupByType: [Research paper, Talk, Article]
-    tint: false
-  - type: video
-    heading: Videos
-    playlist: PLJmPvT6FAZr8
 ---
+
+## Papers, talks, and articles {block="resources" groupByType="Research paper, Talk, Article"}
+
+<!-- The entries come from data/resources.yaml, newest first. -->
+
+## Videos {block="video" playlist="PLJmPvT6FAZr8"}

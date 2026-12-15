@@ -8,7 +8,7 @@ themes/lfe-project/   shared theme: layouts, block partials, CSS
 sites/<project>/      one project's site
   EDITING.md          for the project's maintainers: what to edit where
   hugo.toml           name, logo, brand colors, menus, footer links
-  content/*.md        pages (markdown body + optional `blocks` in front matter)
+  content/*.md        pages: Markdown sections (see below), or a markdown body + optional `blocks` in front matter
   content/capabilities/, content/use-cases/
                       one Markdown file per capability or use case, read by the home page and the
                       section's own page (`from:` in a block)
@@ -56,8 +56,25 @@ Carried over from the flyers where the reasoning holds on the web; print-only co
 2. Logos: download the horizontal (color and white) and icon SVGs from `lf-energy/artwork/projects/<project>/` into `static/images/`.
 3. In `hugo.toml`, set the title, tagline, logo paths, links, and `[params.brand]`. Take colors from the logo SVG's `<style>` block. Check small-text colors for contrast against white (`secondaryText` exists for this).
 4. Rewrite `content/` and `data/` from the project's overview in `project-ecosystem` (Messaging and Reference sections only). Record the source commit in `SOURCES.md` and as `sourceCommit` in `hugo.toml`, with `overview` set to the overview's path.
-5. Put each capability and use case in its own file under `content/capabilities/` and `content/use-cases/` (copy an existing site's), and adapt `EDITING.md`.
+5. Write each page as one Markdown file in sections (see "Pages written as Markdown sections"; copy `sites/opengridfm`), and adapt `EDITING.md`.
 6. Run `scripts/check_site.py` and fix what it reports.
+
+## Pages written as Markdown sections
+
+A page can be written top to bottom in plain Markdown instead of a `blocks` list (every OpenGridFM page is). Text before the first `##` is the page's lead. Each `## Heading {block="type"}` starts a section shown as that block (types in the table below); a `##` heading without `{block=...}` is ordinary text. Other settings go in the same braces: `{block="cards" columns="2"}`.
+
+Inside a section:
+
+- a paragraph that is only links becomes the section's buttons (`intro`, `cta`, `hero`, `tryit`) or its "more" link (other blocks)
+- `### Title {icon="..." meta="..." url="..."}` starts an item: a card, a pipeline step (`label`, `icon`, `url`), a try-it tab (a code block, then a note), a use case (first paragraph, then bullets and sources as `- Type, year: [Title](url)`), or an option in `compare`; `{closing="true"}` marks a `usecases` closing card
+- a list is a `steps` block's lines; in a `spotlight`, `- **value**: label` lines are the facts
+- `![alt](image.png "caption")` is an `intro` image
+- `## Heading {block="aside"}` is a sidebar panel beside the page's text: a list of links, each `- [Label](url) Short description {icon="book"}`, or facts, each `- **Label**: value`
+- HTML comments (`<!-- -->`) are notes for editors and are not shown
+
+`##` sections without a block are the page's text; consecutive ones form one reading column, with the sidebar panels beside the first.
+
+On the home page, the `hero` block shows the tagline and description from `hugo.toml`. A page whose sections have no `{block=...}` braces at all keeps working the old way.
 
 ## Page building blocks
 

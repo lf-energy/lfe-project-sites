@@ -107,7 +107,8 @@ def main(project):
                                  + (f"; files not found: {', '.join(absent)}" if absent else ""))
 
     print("Verbatim fields (home page)")
-    home = (site / "content/_index.md").read_text()
+    # The home banner can take the tagline and description from hugo.toml.
+    home = (site / "content/_index.md").read_text() + "\n" + (site / "hugo.toml").read_text()
     for field in (("Tagline", "Short description", "Long description") if overview else ()):
         m = re.search(rf"^### {field}\n\n(.+?)\n", overview, re.M)
         value = m.group(1).strip() if m else None

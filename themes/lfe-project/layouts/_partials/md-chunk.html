@@ -1,0 +1,31 @@
+{{- /* Reads a piece of Markdown into parts the blocks use. Paragraphs are split on blank lines:
+         - a paragraph that is only links -> links [{label, url}] (buttons, or a "more" link)
+         - ![alt](image.png "caption") -> image {src, alt, caption}
+         - list lines (- or 1.) -> points; "- **value**: label" lines also -> facts [{value, label}]
+         - anything else -> text (joined with blank lines) */ -}}
+{{- $text := slice }}{{ $points := slice }}{{ $facts := slice }}{{ $links := slice }}{{ $image := dict }}
+{{- range split (strings.TrimSpace .) "\n\n" }}
+  {{- $p := strings.TrimSpace . }}
+  {{- if not $p }}{{ continue }}{{ end }}
+  {{- if findRE `^!\[` $p }}
+    {{- range findRESubmatch `^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)` $p 1 }}
+      {{- $image = dict "alt" (index . 1) "src" (index . 2) "caption" (index . 3) }}
+    {{- end }}
+  {{- else if findRE `^(?:\s*\[[^\]]+\]\([^)]+\)\s*)+$` $p }}
+    {{- range findRESubmatch `\[([^\]]+)\]\(([^)]+)\)` $p }}
+      {{- $links = $links | append (dict "label" (index . 1) "url" (index . 2)) }}
+    {{- end }}
+  {{- else if findRE `^(?:[-*]|\d+\.)\s` $p }}
+    {{- range split $p "\n" }}
+      {{- $line := replaceRE `^\s*(?:[-*]|\d+\.)\s+` "" . }}
+      {{- if not $line }}{{ continue }}{{ end }}
+      {{- $points = $points | append $line }}
+      {{- range findRESubmatch `^\*\*(.+?)\*\*:?\s*(.*)$` $line 1 }}
+        {{- $facts = $facts | append (dict "value" (index . 1) "label" (index . 2)) }}
+      {{- end }}
+    {{- end }}
+  {{- else }}
+    {{- $text = $text | append $p }}
+  {{- end }}
+{{- end }}
+{{- return dict "text" (delimit $text "\n\n") "points" $points "facts" $facts "links" $links "image" $image }}

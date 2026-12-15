@@ -6,60 +6,43 @@ To preview locally, install Hugo (extended, v0.146 or later) and run `hugo serve
 
 ## Where things are
 
-| To change | Edit |
+Each page is one Markdown file, written top to bottom in the order it appears on the site.
+
+| Page | File |
 |---|---|
-| A capability (home page and Capabilities page) | `content/capabilities/<name>.md`, one file each |
-| A use case (home page and Use cases page) | `content/use-cases/<name>.md`, one file each |
-| Get started, Community | `content/get-started.md`, `content/community.md` (Markdown) |
-| Vision | `content/vision.md`: the Markdown at the bottom is the opening essay; the list of problem areas is in its `blocks:` list |
-| Talks, case studies, articles (Resources page and home page) | `data/resources.yaml` |
+| Home | `content/_index.md` |
+| Capabilities | `content/capabilities/_index.md` |
+| Use cases | `content/use-cases/_index.md` |
+| Vision | `content/vision.md` |
+| Get started, Community | `content/get-started.md`, `content/community.md` |
+| Talks, papers, articles (Resources page and home page) | `data/resources.yaml` |
 | Organizations and logos in "Who's involved" | `data/organizations.yaml`, logo files in `static/images/orgs/` |
-| Other sections of a page (introductions, the featured deployment, call to action) | the `blocks:` list at the top of `content/_index.md`, `content/capabilities/_index.md`, or `content/use-cases/_index.md` |
-| Menu, footer links, colors | `hugo.toml` |
+| Menu, footer links, colors, tagline | `hugo.toml` |
 
-## A capability
+## How a page is written
 
-Each file in `content/capabilities/` is one card. The first paragraph is the short description shown on the home page and the Capabilities page. Bullets and a final link below it appear only on the Capabilities page.
-
-```markdown
----
-title: Benchmarking
-icon: chart
-weight: 30
----
-
-Data validation, and comparison of models against AC and DC power flow baselines and solver runtimes
-
-- Checks generated data for integrity and physical consistency before training
-- Logs solver runtimes alongside each dataset, so model speed is compared on the same scenarios
-
-[Validation commands in the datakit docs](https://gridfm.github.io/gridfm-datakit/)
-```
-
-`weight` sets the order (lower first). `icon` is one of: exchange, analysis, optimize, simulation, diagram, code, chat, mail, calendar, book, shield, users, link, chart. `show: home` or `show: page` limits a card to one place.
-
-## A use case
-
-Each file in `content/use-cases/` is one use case. The first paragraph is the use case itself, shown on the home page and the Use cases page; a case study can be linked at its end in parentheses. Everything after it appears only on the Use cases page: a paragraph of detail, then sources as a list, each `- Type, year: [Title](link)`.
+Each `##` heading is one section of the page. The part in braces after it says what kind of section it is:
 
 ```markdown
----
-title: Training datasets
-weight: 10
----
+## Beyond power flow {block="cta"}
 
-Generate realistic power flow and optimal power flow datasets to train and benchmark machine learning models
+The longer-term goal is a family of grid foundation models that utilities adapt to their own networks, for problems from forecasting to planning.
 
-Public grid data rarely covers enough operating conditions to train a model. gridfm-datakit perturbs a grid's load, topology, and generation to produce many solved scenarios.
-
-- Research paper, 2025: [gridfm-datakit-v1](https://arxiv.org/abs/2512.14658)
+[Read the vision](/vision/)
 ```
 
-To add a use case or capability, copy an existing file, give it a new name, and change the text and `weight`.
+- To move a section, move its text. To remove one, delete it. To add one, copy a similar section.
+- A line that is only links becomes buttons (or a "more" link under a list of cards).
+- `###` headings inside a section are its items: cards on the Capabilities page, steps in "How it works", tabs in "Try it", use cases on the Use cases page. The braces after a `###` heading set its icon, small label, or link, e.g. `### Benchmarking {icon="chart"}`.
+- Icons: exchange, analysis, optimize, simulation, diagram, code, chat, mail, calendar, book, shield, users, link, chart.
+- A `##` heading with no braces is ordinary text. `{block="aside"}` makes a sidebar panel beside that text: links as `- [Label](link) Short description {icon="book"}`, or facts as `- **License**: Apache 2.0`.
+- `<!-- ... -->` is a note for editors; it doesn't show on the site.
+
+A use case is its first paragraph, then a line of detail, then sources as a list, each `- Type, year: [Title](link)`. If you rename a use case, update its link in "What it's used for" on the home page.
 
 ## Rules
 
-- **Text fields to keep in sync.** The tagline and the descriptions at the top of the home page match OpenGridFM's project overview at LF Energy, which also feeds the lfenergy.org project page, slides, and printed flyers. To change them, contact LF Energy so every version changes together.
+- **Text fields to keep in sync.** The tagline and description in `hugo.toml` (the home page banner) and the text under "What is OpenGridFM?" on the home page match OpenGridFM's project overview at LF Energy, which also feeds the lfenergy.org project page, slides, and printed flyers. To change them, contact LF Energy so every version changes together.
 - **Logos.** The OpenGridFM logo files are the official ones from [artwork.lfenergy.org](https://artwork.lfenergy.org/); don't edit them. If a logo doesn't show well on a background, change the background instead.
 - **Who's involved.** List only organizations that have agreed to be named publicly, and each one only with its logo.
 - **Claims.** Link a public source (case study, talk, documentation) for each use case and figure.
