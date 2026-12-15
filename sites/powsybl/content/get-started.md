@@ -1,22 +1,8 @@
 ---
 title: Get started
-lead: Start in Python with PyPowSyBl, build on the Java framework directly, or run commands from a terminal. PowSyBl is licensed under the Mozilla Public License 2.0.
-aside:
-  - title: Resources
-    links:
-      - { label: PyPowSyBl documentation, text: API reference and code samples for Python, url: "https://pypowsybl.readthedocs.io/", icon: book }
-      - { label: Notebooks, text: Jupyter notebooks that demonstrate PyPowSyBl, url: "https://github.com/powsybl/pypowsybl-notebooks", icon: code }
-      - { label: Java tutorials, text: Build your own application on the framework, url: "https://powsybl.readthedocs.io/projects/powsybl-tutorials/", icon: book }
-      - { label: PowSyBl documentation, text: "Grid model, formats, and simulators", url: "https://powsybl.readthedocs.io/en/latest/", icon: book }
-      - { label: Ask on Slack, text: Questions about getting set up, url: "https://slack.powsybl.org", icon: chat }
-  - title: At a glance
-    facts:
-      - { label: Python, value: "PyPI: Linux, Windows, macOS" }
-      - { label: Java, value: Core framework }
-      - { label: Command line, value: iTools }
-      - { label: Releases, value: Every 2 to 3 months }
-      - { label: License, value: MPL 2.0 }
 ---
+
+Start in Python with PyPowSyBl, build on the Java framework directly, or run commands from a terminal. PowSyBl is licensed under the Mozilla Public License 2.0.
 
 ## Python
 
@@ -59,3 +45,19 @@ PowSyBl is written in Java. Its core provides a complete, extendable grid model,
 ## Command line
 
 iTools runs PowSyBl commands from a Windows or Linux terminal, for example to convert a network between formats or run a load flow without writing code. See the [iTools documentation](https://powsybl.readthedocs.io/projects/powsybl-core/en/latest/user/itools/index.html) to install and configure it, and the [tutorials](https://powsybl.readthedocs.io/projects/powsybl-tutorials/) for worked examples.
+
+## Resources {block="aside"}
+
+- [PyPowSyBl documentation](https://pypowsybl.readthedocs.io/) API reference and code samples for Python {icon="book"}
+- [Notebooks](https://github.com/powsybl/pypowsybl-notebooks) Jupyter notebooks that demonstrate PyPowSyBl {icon="code"}
+- [Java tutorials](https://powsybl.readthedocs.io/projects/powsybl-tutorials/) Build your own application on the framework {icon="book"}
+- [PowSyBl documentation](https://powsybl.readthedocs.io/en/latest/) Grid model, formats, and simulators {icon="book"}
+- [Ask on Slack](https://slack.powsybl.org) Questions about getting set up {icon="chat"}
+
+## At a glance {block="aside"}
+
+- **Python**: PyPI: Linux, Windows, macOS
+- **Java**: Core framework
+- **Command line**: iTools
+- **Releases**: Every 2 to 3 months
+- **License**: MPL 2.0

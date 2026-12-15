@@ -8,10 +8,8 @@ themes/lfe-project/   shared theme: layouts, block partials, CSS
 sites/<project>/      one project's site
   EDITING.md          for the project's maintainers: what to edit where
   hugo.toml           name, logo, brand colors, menus, footer links
-  content/*.md        pages: Markdown sections (see below), or a markdown body + optional `blocks` in front matter
-  content/capabilities/, content/use-cases/
-                      one Markdown file per capability or use case, read by the home page and the
-                      section's own page (`from:` in a block)
+  content/            one Markdown file per page, written as sections (see "Pages written as Markdown
+                      sections"); capabilities/_index.md and use-cases/_index.md are those two pages
   data/*.yaml         organizations and resources, reused across pages
   static/images/      logos (from lf-energy/artwork) and images
   SOURCES.md          where the copy came from
@@ -61,7 +59,7 @@ Carried over from the flyers where the reasoning holds on the web; print-only co
 
 ## Pages written as Markdown sections
 
-A page can be written top to bottom in plain Markdown instead of a `blocks` list (every OpenGridFM page is). Text before the first `##` is the page's lead. Each `## Heading {block="type"}` starts a section shown as that block (types in the table below); a `##` heading without `{block=...}` is ordinary text. Other settings go in the same braces: `{block="cards" columns="2"}`.
+A page can be written top to bottom in plain Markdown instead of a `blocks` list (every page of every site is). Text before the first `##` is the page's lead. Each `## Heading {block="type"}` starts a section shown as that block (types in the table below); a `##` heading without `{block=...}` is ordinary text. Other settings go in the same braces: `{block="cards" columns="2"}`.
 
 Inside a section:
 
@@ -102,7 +100,7 @@ Every block also takes `heading`, `link {label, url}`, `id` (anchor), and `tint`
 `intro` also takes `statement: true`: the first sentence of `text` is set large as the section's headline and the rest sits beside it in smaller type. The text itself is unchanged, so a verbatim Long description still passes the checker.
 `texture = true` in a site's `[params]` draws a faint grid-network pattern (buses, lines, substations) behind the home banner, page banners, pipeline, and call-to-action bands. Off by default.
 
-`cards`, `steps`, and `usecases` can take their items from a content folder instead of `items`: `from: capabilities` or `from: use-cases`. Each Markdown file in the folder is one item: front matter `title`, `weight` (order), and optional `icon`, `group`, and `show` (`home` or `page`, to show an item in one place only); the first paragraph of the body is the short text, and anything after it (bullets, a detail paragraph, sources as `- Type, year: [Title](url)`, a final link) appears only on the section's own page. Block options: `detail: true` on `cards` shows that detail; `group:` filters `steps` and `usecases`; `titles: true` on `steps` starts each line with the item's title. The folder's `_index.md` sets `cascade` so the item files get no pages of their own. Edit capabilities and use cases there, not in block YAML: maintainers edit them as plain Markdown, and the home page and detail page can't drift apart.
+The older way, still supported by the theme but no longer used by any site: a `blocks` list in a page's front matter, with the fields below, and items read from per-item files with `from: capabilities` or `from: use-cases`. `cards`, `steps`, and `usecases` can take their items from a content folder instead of `items`: `from: capabilities` or `from: use-cases`. Each Markdown file in the folder is one item: front matter `title`, `weight` (order), and optional `icon`, `group`, and `show` (`home` or `page`, to show an item in one place only); the first paragraph of the body is the short text, and anything after it (bullets, a detail paragraph, sources as `- Type, year: [Title](url)`, a final link) appears only on the section's own page. Block options: `detail: true` on `cards` shows that detail; `group:` filters `steps` and `usecases`; `titles: true` on `steps` starts each line with the item's title. The folder's `_index.md` sets `cascade` so the item files get no pages of their own. Edit capabilities and use cases there, not in block YAML: maintainers edit them as plain Markdown, and the home page and detail page can't drift apart.
 Card icons: exchange, analysis, optimize, simulation, diagram, code, chat, mail, calendar, book, shield, users, link, chart.
 Markdown body text renders above the blocks on inner pages. Give a page with a markdown body an `aside` (panels of `links [{label, text, url, icon}]` or `facts [{label, value}]`) so the reading column has a sidebar beside it rather than empty space.
 Buttons that link to github.com get the GitHub mark automatically.

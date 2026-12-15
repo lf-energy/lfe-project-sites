@@ -4,11 +4,13 @@ title: Capabilities
 
 Two Python libraries. datakit generates training data; graphkit trains and benchmarks models on it.
 
-## Two libraries {block="compare" prosLabel="What's in it"}
+## Two libraries {block="compare"}
 
 ### gridfm-datakit
 
 Turns a grid model into many solved scenarios. [On GitHub](https://github.com/gridfm/gridfm-datakit).
+
+#### What's in it
 
 - Power flow and optimal power flow scenarios
 - Time-domain responses to disturbances, through Dynaωo
@@ -17,6 +19,8 @@ Turns a grid model into many solved scenarios. [On GitHub](https://github.com/gr
 ### gridfm-graphkit
 
 Trains models on datakit's output and compares them with conventional solvers. [On GitHub](https://github.com/gridfm/gridfm-graphkit).
+
+#### What's in it
 
 - Power flow, optimal power flow, and state estimation tasks
 - Several model families, including GENCO

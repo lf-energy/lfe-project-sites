@@ -54,13 +54,24 @@
   {{- else if eq $type "hero" }}
     {{- $b = merge $b (dict "title" site.Params.tagline "subtitle" (cond (ne $c.text "") $c.text site.Params.description) "buttons" $c.links) }}
   {{- else if in (slice "intro" "cta") $type }}
-    {{- $b = merge $b (dict "text" $c.text "buttons" $c.links) }}
+    {{- $b = merge $b (dict "text" $c.prose "buttons" $c.links) }}
     {{- with $first }}{{ $b = merge $b (dict "link" .) }}{{ end }}
     {{- with $c.image }}{{ $b = merge $b (dict "image" .) }}{{ end }}
+    {{- with $c.video }}{{ $b = merge $b (dict "video" (merge . (dict "duration" $b.duration))) }}{{ end }}
   {{- else if eq $type "spotlight" }}
     {{- $b = merge $b (dict "text" $c.text "facts" $c.facts "links" $c.links) }}
   {{- else if eq $type "steps" }}
     {{- $b = merge $b (dict "items" (apply $c.points "dict" "text" ".")) }}
+  {{- else if eq $type "code" }}
+    {{- /* Text and buttons, then each ### heading is a labelled code snippet. */}}
+    {{- $snips := slice }}
+    {{- range $items }}
+      {{- $label := .title }}
+      {{- range findRESubmatch "(?s)```(\\w*)\\n(.*?)\\n```" .body 1 }}
+        {{- $snips = $snips | append (dict "label" $label "language" (index . 1) "code" (index . 2)) }}
+      {{- end }}
+    {{- end }}
+    {{- $b = merge $b (dict "text" $c.prose "buttons" $c.links "snippets" $snips) }}
   {{- else if eq $type "tryit" }}
     {{- $tabs := slice }}{{ range $items }}{{ $tabs = $tabs | append (dict "label" .title "body" .body) }}{{ end }}
     {{- $b = merge $b (dict "text" $c.text "buttons" $c.links "tabs" $tabs) }}
@@ -68,24 +79,44 @@
     {{- /* Blocks with ### items: cards, pipeline, compare, facts, usecases. */}}
     {{- $out := slice }}
     {{- $closing := dict }}
+    {{- $pl := "" }}{{ $cl := "" }}
     {{- range $items }}
-      {{- $ic := partial "md-chunk.html" .body }}
-      {{- $paras := split $ic.text "\n\n" }}
-      {{- $it := merge . (dict "text" (index $paras 0) "points" $ic.points "pros" $ic.points) }}
-      {{- if not .url }}{{ with index $ic.links 0 }}{{ $it = merge $it (dict "more" . "link" .) }}{{ end }}{{ end }}
-      {{- if eq $type "usecases" }}
-        {{- $rest := delimit (after 1 (split .body "\n\n")) "\n\n" }}
+      {{- $it := . }}
+      {{- if in (slice "cards" "usecases") $type }}
+        {{- /* First paragraph: the short text. Anything after it (bullets, a paragraph, sources as
+               "- Type, year: [Title](url)", a final link) is the detail below it. */}}
+        {{- $paras := split .body "\n\n" }}
         {{- $html := "" }}
-        {{- with strings.TrimSpace $rest }}
+        {{- with strings.TrimSpace (delimit (after 1 $paras) "\n\n") }}
           {{- $html = $page.RenderString (dict "display" "block") . }}
           {{- $html = replaceRE `<li>([^<:]{1,60}):\s*(<a [^>]+>[^<]*</a>)</li>` `<li><span class="evidence-meta">$1</span>$2</li>` $html | safeHTML }}
         {{- end }}
-        {{- $it = merge $it (dict "points" slice "details" $html "id" (urlize .title)) }}
+        {{- $it = merge $it (dict "text" (strings.TrimSpace (index $paras 0)) "details" $html) }}
+        {{- if not .url }}{{ $it = merge $it (dict "id" (urlize .title)) }}{{ end }}
+        {{- if .closing }}{{ with index (partial "md-chunk.html" .body).links 0 }}{{ $it = merge $it (dict "link" .) }}{{ end }}{{ end }}
+      {{- else if eq $type "compare" }}
+        {{- /* Text, then lists under "#### " headings: the first list is the benefits, the second the trade-offs. */}}
+        {{- $parts := split (printf "\n%s" .body) "\n#### " }}
+        {{- $head := partial "md-chunk.html" (index $parts 0) }}
+        {{- $it = merge $it (dict "text" $head.text "pros" $head.points) }}
+        {{- range $j, $part := after 1 $parts }}
+          {{- $l := split $part "\n" }}
+          {{- $pts := (partial "md-chunk.html" (delimit (after 1 $l) "\n")).points }}
+          {{- if eq $j 0 }}{{ $it = merge $it (dict "pros" $pts) }}{{ $pl = $pl | default (strings.TrimSpace (index $l 0)) }}
+          {{- else }}{{ $it = merge $it (dict "cons" $pts) }}{{ $cl = $cl | default (strings.TrimSpace (index $l 0)) }}{{ end }}
+        {{- end }}
+      {{- else }}
+        {{- /* pipeline, facts: a short text, a list of points, and an optional link. */}}
+        {{- $ic := partial "md-chunk.html" .body }}
+        {{- $it = merge $it (dict "text" (index (split $ic.text "\n\n") 0) "points" $ic.points) }}
+        {{- if not .url }}{{ with index $ic.links 0 }}{{ $it = merge $it (dict "more" . "link" .) }}{{ end }}{{ end }}
       {{- end }}
       {{- if .closing }}{{ $closing = $it }}{{ continue }}{{ end }}
       {{- $out = $out | append $it }}
     {{- end }}
-    {{- $b = merge $b (dict "items" $out) }}
+    {{- $b = merge $b (dict "items" $out "detail" true) }}
+    {{- with $pl }}{{ $b = merge $b (dict "prosLabel" .) }}{{ end }}
+    {{- with $cl }}{{ $b = merge $b (dict "consLabel" .) }}{{ end }}
     {{- with $closing }}{{ $b = merge $b (dict "closing" .) }}{{ end }}
     {{- with $c.text }}{{ $b = merge $b (dict "intro" .) }}{{ end }}
     {{- with $first }}{{ $b = merge $b (dict "link" .) }}{{ end }}

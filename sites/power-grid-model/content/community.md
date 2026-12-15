@@ -1,23 +1,8 @@
 ---
 title: Community
-lead: Power Grid Model is developed in the open by grid operators, universities, and companies, under neutral governance at LF Energy, part of the Linux Foundation.
-aside:
-  - title: Talk with the community
-    links:
-      - { label: GitHub Discussions, text: "Questions, ideas, and help", url: "https://github.com/orgs/PowerGridModel/discussions", icon: chat }
-      - { label: Mailing list, text: News and releases, url: "https://lists.lfenergy.org/g/powergridmodel", icon: mail }
-      - { label: Slack, text: The Power Grid Model channel on LF Energy Slack, url: "https://lfenergy.slack.com/archives/C04UBM6S539", icon: chat }
-      - { label: Community meetings, text: Upcoming meetings on the LFX calendar, url: "https://zoom-lfx.platform.linuxfoundation.org/meetings/powergridmodel?view=month", icon: calendar }
-  - title: Project facts
-    facts:
-      - { label: License, value: MPL 2.0 }
-      - { label: Governance, value: Technical Steering Committee }
-blocks:
-  - type: orgs
-    heading: Who's involved
-    intro: Grid operators, universities, and companies that use Power Grid Model or contribute to it.
-    link: { label: See contributor activity on LFX Insights, url: "https://insights.linuxfoundation.org/project/powergridmodel" }
 ---
+
+Power Grid Model is developed in the open by grid operators, universities, and companies, under neutral governance at LF Energy, part of the Linux Foundation.
 
 ## Contribute
 
@@ -35,3 +20,21 @@ Ask questions and propose features in [GitHub Discussions](https://github.com/or
 ## Governance
 
 Power Grid Model is an [LF Energy](https://lfenergy.org/projects/power-grid-model/) project, hosted by the Linux Foundation. Decisions are made by consensus; when that takes too long or a decision is needed, the Technical Steering Committee decides. See the [governance document](https://github.com/PowerGridModel/.github/blob/main/GOVERNANCE.md) and the [release strategy](https://github.com/PowerGridModel/.github/blob/main/RELEASE.md).
+
+## Talk with the community {block="aside"}
+
+- [GitHub Discussions](https://github.com/orgs/PowerGridModel/discussions) Questions, ideas, and help {icon="chat"}
+- [Mailing list](https://lists.lfenergy.org/g/powergridmodel) News and releases {icon="mail"}
+- [Slack](https://lfenergy.slack.com/archives/C04UBM6S539) The Power Grid Model channel on LF Energy Slack {icon="chat"}
+- [Community meetings](https://zoom-lfx.platform.linuxfoundation.org/meetings/powergridmodel?view=month) Upcoming meetings on the LFX calendar {icon="calendar"}
+
+## Project facts {block="aside"}
+
+- **License**: MPL 2.0
+- **Governance**: Technical Steering Committee
+
+## Who's involved {block="orgs"}
+
+Grid operators, universities, and companies that use Power Grid Model or contribute to it.
+
+[See contributor activity on LFX Insights](https://insights.linuxfoundation.org/project/powergridmodel)

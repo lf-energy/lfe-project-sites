@@ -1,13 +1,20 @@
 {{- /* Reads a piece of Markdown into parts the blocks use. Paragraphs are split on blank lines:
          - a paragraph that is only links -> links [{label, url}] (buttons, or a "more" link)
          - ![alt](image.png "caption") -> image {src, alt, caption}
+         - [![title](thumbnail.jpg "caption")](YouTube link) -> video {id, title, thumbnail, caption}
          - list lines (- or 1.) -> points; "- **value**: label" lines also -> facts [{value, label}]
-         - anything else -> text (joined with blank lines) */ -}}
-{{- $text := slice }}{{ $points := slice }}{{ $facts := slice }}{{ $links := slice }}{{ $image := dict }}
+         - anything else -> text (joined with blank lines)
+       prose is text and lists together, in order. */ -}}
+{{- $text := slice }}{{ $prose := slice }}{{ $points := slice }}{{ $facts := slice }}{{ $links := slice }}{{ $image := dict }}{{ $video := dict }}
 {{- range split (strings.TrimSpace .) "\n\n" }}
   {{- $p := strings.TrimSpace . }}
   {{- if not $p }}{{ continue }}{{ end }}
-  {{- if findRE `^!\[` $p }}
+  {{- if findRE `^\[!\[` $p }}
+    {{- /* A thumbnail linked to YouTube: [![Title](thumbnail.jpg "caption")](https://www.youtube.com/watch?v=ID) */}}
+    {{- range findRESubmatch `^\[!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)\]\(https?://(?:www\.)?(?:youtube\.com/watch\?v=|youtu\.be/)([\w-]+)[^)]*\)` $p 1 }}
+      {{- $video = dict "title" (index . 1) "thumbnail" (index . 2) "caption" (index . 3) "id" (index . 4) }}
+    {{- end }}
+  {{- else if findRE `^!\[` $p }}
     {{- range findRESubmatch `^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)` $p 1 }}
       {{- $image = dict "alt" (index . 1) "src" (index . 2) "caption" (index . 3) }}
     {{- end }}
@@ -16,6 +23,7 @@
       {{- $links = $links | append (dict "label" (index . 1) "url" (index . 2)) }}
     {{- end }}
   {{- else if findRE `^(?:[-*]|\d+\.)\s` $p }}
+    {{- $prose = $prose | append $p }}
     {{- range split $p "\n" }}
       {{- $line := replaceRE `^\s*(?:[-*]|\d+\.)\s+` "" . }}
       {{- if not $line }}{{ continue }}{{ end }}
@@ -25,7 +33,7 @@
       {{- end }}
     {{- end }}
   {{- else }}
-    {{- $text = $text | append $p }}
+    {{- $text = $text | append $p }}{{ $prose = $prose | append $p }}
   {{- end }}
 {{- end }}
-{{- return dict "text" (delimit $text "\n\n") "points" $points "facts" $facts "links" $links "image" $image }}
+{{- return dict "text" (delimit $text "\n\n") "points" $points "facts" $facts "links" $links "image" $image "video" $video "prose" (delimit $prose "\n\n") }}

@@ -1,20 +1,8 @@
 ---
 title: Get started
-lead: Read the specification, run the conformance tests on your own hardware, or try the community's example applications. The specification is under the Community Specification License; schemas, tests, and community code are under the Apache License 2.0.
-aside:
-  - title: Resources
-    links:
-      - { label: Specification, text: "Releases and the development draft, in HTML and PDF", url: "https://spec.geisa-energy.org/", icon: book }
-      - { label: Specification on GitHub, text: Source and machine-readable schemas, url: "https://github.com/geisa/specification", icon: code }
-      - { label: Conformance tests, text: Test framework for implementations, url: "https://github.com/geisa/conformance", icon: analysis }
-      - { label: Community repository, text: "Example applications, implementations, and platforms", url: "https://github.com/geisa/community", icon: diagram }
-      - { label: Wiki, text: "Meeting notes, use cases, and roadmap", url: "https://lf-energy.atlassian.net/wiki/spaces/GEISA/overview", icon: book }
-  - title: At a glance
-    facts:
-      - { label: Latest release, value: "0.9.0 (draft), July 2026" }
-      - { label: Specification license, value: Community Specification }
-      - { label: Code license, value: Apache 2.0 }
 ---
+
+Read the specification, run the conformance tests on your own hardware, or try the community's example applications. The specification is under the Community Specification License; schemas, tests, and community code are under the Apache License 2.0.
 
 ## Read the specification
 
@@ -39,3 +27,17 @@ The [community repository](https://github.com/geisa/community) collects software
 ## Comment on the specification
 
 Fork the specification repository and open a pull request with additions or corrections, or bring questions to the [technical working group](/community/).
+
+## Resources {block="aside"}
+
+- [Specification](https://spec.geisa-energy.org/) Releases and the development draft, in HTML and PDF {icon="book"}
+- [Specification on GitHub](https://github.com/geisa/specification) Source and machine-readable schemas {icon="code"}
+- [Conformance tests](https://github.com/geisa/conformance) Test framework for implementations {icon="analysis"}
+- [Community repository](https://github.com/geisa/community) Example applications, implementations, and platforms {icon="diagram"}
+- [Wiki](https://lf-energy.atlassian.net/wiki/spaces/GEISA/overview) Meeting notes, use cases, and roadmap {icon="book"}
+
+## At a glance {block="aside"}
+
+- **Latest release**: 0.9.0 (draft), July 2026
+- **Specification license**: Community Specification
+- **Code license**: Apache 2.0

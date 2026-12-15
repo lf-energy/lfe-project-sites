@@ -1,23 +1,8 @@
 ---
 title: Community
-lead: SEAPATH is developed in the open by grid operators and vendors, under neutral governance at LF Energy, part of the Linux Foundation.
-aside:
-  - title: Talk with the community
-    links:
-      - { label: Mailing list, text: The main project list, url: "https://lists.lfenergy.org/g/SEAPATH", icon: mail }
-      - { label: Slack, text: The SEAPATH channel on LF Energy Slack, url: "https://lfenergy.slack.com/archives/C01EH8ZLJTC", icon: chat }
-      - { label: Community meetings, text: Upcoming meetings on the LFX calendar, url: "https://zoom-lfx.platform.linuxfoundation.org/meetings/seapath?view=month", icon: calendar }
-      - { label: LinkedIn, text: Project news, url: "https://www.linkedin.com/showcase/seapath-project/", icon: link }
-  - title: Project facts
-    facts:
-      - { label: License, value: Apache 2.0 }
-      - { label: Governance, value: Technical Steering Committee }
-blocks:
-  - type: orgs
-    heading: Who's involved
-    intro: Grid operators, PAC vendors, hardware makers, and Linux distributions that use SEAPATH or contribute to it.
-    link: { label: See contributor activity on LFX Insights, url: "https://insights.linuxfoundation.org/project/seapath" }
 ---
+
+SEAPATH is developed in the open by grid operators and vendors, under neutral governance at LF Energy, part of the Linux Foundation.
 
 ## Contribute
 
@@ -31,3 +16,21 @@ Code, documentation, test results, and adopter stories are all welcome.
 ## Governance
 
 SEAPATH is an [LF Energy](https://lfenergy.org/projects/seapath/) project, hosted by the Linux Foundation. A Technical Steering Committee guides the project; see the [governance document](https://github.com/seapath/.github/blob/main/seapath_governance.md).
+
+## Talk with the community {block="aside"}
+
+- [Mailing list](https://lists.lfenergy.org/g/SEAPATH) The main project list {icon="mail"}
+- [Slack](https://lfenergy.slack.com/archives/C01EH8ZLJTC) The SEAPATH channel on LF Energy Slack {icon="chat"}
+- [Community meetings](https://zoom-lfx.platform.linuxfoundation.org/meetings/seapath?view=month) Upcoming meetings on the LFX calendar {icon="calendar"}
+- [LinkedIn](https://www.linkedin.com/showcase/seapath-project/) Project news {icon="link"}
+
+## Project facts {block="aside"}
+
+- **License**: Apache 2.0
+- **Governance**: Technical Steering Committee
+
+## Who's involved {block="orgs"}
+
+Grid operators, PAC vendors, hardware makers, and Linux distributions that use SEAPATH or contribute to it.
+
+[See contributor activity on LFX Insights](https://insights.linuxfoundation.org/project/seapath)

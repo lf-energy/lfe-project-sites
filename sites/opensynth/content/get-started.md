@@ -1,20 +1,8 @@
 ---
 title: Get started
-lead: Download a dataset, explore the French transmission grid in your browser, or train a model on your own smart meter data. Code is licensed under the Apache License 2.0 and data under the Community Data License Agreement, Permissive 2.0.
-aside:
-  - title: Resources
-    links:
-      - { label: Datasets on Hugging Face, text: Every OpenSynth dataset, url: "https://huggingface.co/OpenSynth", icon: chart }
-      - { label: Grid data tutorials, text: D-GITT notebooks for PyPowSyBl, url: "https://github.com/OpenSynth-energy/D-GITT", icon: diagram }
-      - { label: Model repository, text: Generative models and tests, url: "https://github.com/OpenSynth-energy/OpenSynth", icon: code }
-      - { label: Ask the community, text: Questions about the data or models, url: "https://lists.lfenergy.org/g/opensynth-discussion", icon: mail }
-  - title: At a glance
-    facts:
-      - { label: Code, value: Python }
-      - { label: Grid data format, value: PowSyBl XIIDM }
-      - { label: Code license, value: Apache 2.0 }
-      - { label: Data license, value: CDLA-Permissive 2.0 }
 ---
+
+Download a dataset, explore the French transmission grid in your browser, or train a model on your own smart meter data. Code is licensed under the Apache License 2.0 and data under the Community Data License Agreement, Permissive 2.0.
 
 ## Download the data
 
@@ -42,3 +30,17 @@ cd OpenSynth
 make setup
 pipenv run python app/app.py   # lists the available commands
 ```
+
+## Resources {block="aside"}
+
+- [Datasets on Hugging Face](https://huggingface.co/OpenSynth) Every OpenSynth dataset {icon="chart"}
+- [Grid data tutorials](https://github.com/OpenSynth-energy/D-GITT) D-GITT notebooks for PyPowSyBl {icon="diagram"}
+- [Model repository](https://github.com/OpenSynth-energy/OpenSynth) Generative models and tests {icon="code"}
+- [Ask the community](https://lists.lfenergy.org/g/opensynth-discussion) Questions about the data or models {icon="mail"}
+
+## At a glance {block="aside"}
+
+- **Code**: Python
+- **Grid data format**: PowSyBl XIIDM
+- **Code license**: Apache 2.0
+- **Data license**: CDLA-Permissive 2.0
