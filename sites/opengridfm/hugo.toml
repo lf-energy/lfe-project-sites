@@ -1,0 +1,90 @@
+baseURL = "https://example.org/"   # TODO: set to the site's real domain before deploying
+title = "OpenGridFM"
+locale = "en"
+theme = "lfe-project"
+themesDir = "../../themes"
+enableRobotsTXT = true
+# Root-relative links ("/get-started/") are rewritten relative to the site, so the site works
+# from a subfolder (GitHub Pages: /lfe-project-sites/<project>/) as well as at a domain root.
+relativeURLs = true
+disableKinds = ["taxonomy", "term", "RSS"]
+
+[markup.highlight]
+  style = "dracula"
+  noClasses = true
+
+[params]
+  noindex = true   # review drafts: keep out of search engines until launch
+  tagline = "Toolkit for building foundation models for power grid analysis"
+  description = "Open source toolkit for utilities and researchers to build AI models that solve power flow and related grid studies faster than conventional solvers."
+  logo = "images/opengridfm-horizontal-color.svg"
+  logoOnDark = "images/opengridfm-horizontal-white.svg"
+  icon = "images/opengridfm-icon-color.svg"
+  # Overview this copy comes from (project-ecosystem), checked by scripts/check_site.py.
+  overview = "projects/opengridfm/opengridfm.md"
+  sourceCommit = "1a27628"
+  headerButton = { label = "GitHub", url = "https://github.com/gridfm" }
+  texture = true   # grid-network texture behind dark bands (design prototype, 2026-12-15)
+
+  # Colors from the OpenGridFM logo (lf-energy/artwork): blue #002D9C, orange #FF9B00, navy #003764.
+  # No flyer yet, so secondaryText is the logo blue. scripts/check_site.py checks contrast.
+  [params.brand]
+    primary = "#002D9C"
+    primaryDeep = "#003764"
+    secondary = "#009ADE"
+    secondaryText = "#002D9C"
+    accent = "#FF9B00"
+    onAccent = "#001E66"
+    tint = "#F3F5FB"
+    ink = "#0F1A33"
+
+  [[params.footerColumns]]
+    title = "Project"
+    links = [
+      { name = "Capabilities", url = "/capabilities/" },
+      { name = "Use cases", url = "/use-cases/" },
+      { name = "Vision", url = "/vision/" },
+      { name = "Get started", url = "/get-started/" },
+      { name = "Resources", url = "/resources/" },
+    ]
+  [[params.footerColumns]]
+    title = "Develop"
+    links = [
+      { name = "GitHub", url = "https://github.com/gridfm" },
+      { name = "datakit docs", url = "https://gridfm.github.io/gridfm-datakit/" },
+      { name = "graphkit docs", url = "https://gridfm.github.io/gridfm-graphkit/" },
+      { name = "Hugging Face", url = "https://huggingface.co/gridfm" },
+    ]
+  [[params.footerColumns]]
+    title = "Community"
+    links = [
+      { name = "Slack", url = "https://lfenergy.slack.com/archives/C07U2PCSBN1" },
+      { name = "Meeting calendar", url = "https://zoom-lfx.platform.linuxfoundation.org/meetings/opengridfm?view=month" },
+      { name = "LF Energy", url = "https://lfenergy.org/projects/opengridfm/" },
+    ]
+
+[menus]
+  [[menus.main]]
+    name = "Capabilities"
+    url = "/capabilities/"
+    weight = 10
+  [[menus.main]]
+    name = "Use cases"
+    url = "/use-cases/"
+    weight = 20
+  [[menus.main]]
+    name = "Vision"
+    url = "/vision/"
+    weight = 30
+  [[menus.main]]
+    name = "Get started"
+    url = "/get-started/"
+    weight = 40
+  [[menus.main]]
+    name = "Community"
+    url = "/community/"
+    weight = 50
+  [[menus.main]]
+    name = "Resources"
+    url = "/resources/"
+    weight = 60

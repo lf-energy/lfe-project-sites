@@ -1,0 +1,40 @@
+# From Learn more in project-ecosystem/projects/opengridfm/opengridfm.md.
+- title: "Towards Industrial Grid Foundation Models with PowSyBl and OpenGridFM"
+  url: https://lfenergysummiteu2026.sched.com/event/2PMYo/towards-industrial-grid-foundation-models-with-powsybl-and-gridfm-nicolas-lair-artelys
+  type: Talk
+  venue: LF Energy Summit
+  date: 2026-09-15
+  featured: true
+- title: "Towards GridFM: GENCO, a Unified Neural Solver for Steady-State Grid Analysis"
+  url: https://lfenergysummiteu2026.sched.com/event/2PMYu/towards-gridfm-genco-a-unified-neural-solver-for-steady-state-grid-analysis-thomas-brunschwiler-alban-puech-ibm-research
+  type: Talk
+  venue: LF Energy Summit
+  date: 2026-09-15
+- title: "A neural solver for the power grid"
+  url: https://research.ibm.com/blog/gridfm-neural-solver-power-grid
+  type: Article
+  venue: IBM Research blog
+  date: 2026-08-11
+  featured: true
+- title: "GENCO: A Unified Neural Solver Embedded in a Development Framework for Steady-State Grid Analysis"
+  url: https://arxiv.org/abs/2608.09921
+  type: Research paper
+  venue: arXiv (preprint)
+  date: 2026-08-10
+  featured: true
+- title: "gridfm-datakit-v1: A Python Library for Scalable and Realistic Power Flow and Optimal Power Flow Data Generation"
+  url: https://arxiv.org/abs/2512.14658
+  type: Research paper
+  venue: arXiv (preprint)
+  date: 2025-12-16
+- title: "GridFM: Towards Foundation Models for the Electric Grid"
+  url: https://lfenergysummiteu2025.sched.com/event/26IxS/gridfm-towards-foundation-models-for-the-electric-grid-thomas-brunschwiler-ibm-research-kibaek-kim-argonne-national-laboratory
+  type: Talk
+  venue: LF Energy Summit
+  date: 2025-09-10
+- title: "A Perspective on Foundation Models for the Electric Power Grid"
+  url: https://arxiv.org/abs/2407.09434
+  type: Research paper
+  venue: Joule
+  date: 2024-07-12
+  note: The project's original roadmap

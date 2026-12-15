@@ -3,6 +3,7 @@
 {{- $b := .b }}
 {{- $light := eq $b.style "light" }}
 <section class="hero{{ if $light }} hero-light{{ end }}">
+  {{- partial "texture.html" . }}
   <div class="container hero-inner">
     <div class="hero-text">
       {{- with $b.eyebrow }}<p class="eyebrow">{{ . | markdownify }}</p>{{ end }}

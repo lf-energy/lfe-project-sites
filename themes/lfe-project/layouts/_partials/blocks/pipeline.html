@@ -1,0 +1,24 @@
+{{- /* How it works: a dark band with the project's pipeline as connected steps, left to right.
+       Fields: heading, intro, items [{label, title, text, icon, url}], link {label, url}.
+       Best with three to five steps. */ -}}
+{{- $b := .b }}
+<section class="pipeline-band"{{ with $b.id }} id="{{ . }}"{{ end }}>
+  {{- partial "texture.html" . }}
+  <div class="container">
+    {{- partial "section-head.html" $b }}
+    <ol class="pipeline cols-{{ len $b.items }}">
+      {{- range $b.items }}
+      <li class="pipeline-step">
+        {{- $inner := printf "%s%s<h3>%s</h3>%s"
+              (cond (isset . "icon") (printf "<span class=\"pipeline-icon\">%s</span>" (partial "icon.html" .icon)) "")
+              (cond (isset . "label") (printf "<span class=\"pipeline-label\">%s</span>" .label) "")
+              .title
+              (cond (isset . "text") (printf "<p>%s</p>" (.text | markdownify)) "") }}
+        {{- if .url }}<a class="pipeline-card" href="{{ .url | relURL }}">{{ $inner | safeHTML }}</a>
+        {{- else }}<div class="pipeline-card">{{ $inner | safeHTML }}</div>{{ end }}
+      </li>
+      {{- end }}
+    </ol>
+    {{- with $b.link }}<p class="section-more"><a class="more" href="{{ .url | relURL }}">{{ .label }}</a></p>{{ end }}
+  </div>
+</section>

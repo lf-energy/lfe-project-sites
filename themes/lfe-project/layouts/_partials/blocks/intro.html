@@ -1,4 +1,22 @@
 {{- $b := .b }}
+{{- if $b.statement }}
+{{- /* statement: true sets the first sentence of `text` large, as the section's headline, with the rest
+       beside it in smaller type. The text itself is unchanged (verbatim fields stay checkable). */}}
+{{- $first := replaceRE `(?s)^(.*?[.!?])\s+[A-Z].*$` "$1" $b.text }}
+{{- $rest := strings.TrimSpace (strings.TrimPrefix $first $b.text) }}
+<section class="section{{ if .tint }} tinted{{ end }}"{{ with $b.id }} id="{{ . }}"{{ end }}>
+  <div class="container statement">
+    <div class="statement-lead">
+      {{- with $b.heading }}<p class="kicker">{{ . }}</p>{{ end }}
+      <p class="statement-text">{{ $first | markdownify }}</p>
+    </div>
+    <div class="statement-rest">
+      <div class="prose">{{ $rest | markdownify }}</div>
+      {{- with $b.link }}<p><a class="more" href="{{ .url | relURL }}">{{ .label }}</a></p>{{ end }}
+    </div>
+  </div>
+</section>
+{{- else }}
 <section class="section{{ if .tint }} tinted{{ end }}"{{ with $b.id }} id="{{ . }}"{{ end }}>
   <div class="container intro{{ if or $b.image $b.video }} has-image{{ end }}{{ if $b.flip }} flip{{ end }}{{ if $b.wideImage }} wide-image{{ end }}{{ if $b.stack }} stacked{{ end }}">
     <div class="intro-text">
@@ -38,3 +56,4 @@
     {{- end }}
   </div>
 </section>
+{{- end }}
