@@ -1,11 +1,16 @@
 {{ define "main" }}
+  {{- $md := dict }}
+  {{- if findRE `(?m)^## .*\{[^}]*block=` .RawContent }}{{ $md = partial "md-sections.html" . }}{{ end }}
   <section class="page-hero">
     {{- partial "texture.html" . }}
     <div class="container">
       <h1>{{ .Title }}</h1>
-      {{- with .Params.lead }}<p class="lead">{{ . | markdownify }}</p>{{ end }}
+      {{- with .Params.lead | default $md.lead }}<p class="lead">{{ . | markdownify }}</p>{{ end }}
     </div>
   </section>
+  {{- if $md }}
+  {{- partial "md-blocks.html" (dict "page" . "blocks" $md.blocks) }}
+  {{- else }}
   {{- with .Content }}
   {{- /* Markdown body. With an `aside` in front matter, panels of links and facts sit
          beside it, so the reading column doesn't leave half the page empty. Panels:
@@ -41,4 +46,5 @@
   </section>
   {{- end }}
   {{- partial "blocks.html" . }}
+  {{- end }}
 {{ end }}

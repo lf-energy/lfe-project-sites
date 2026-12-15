@@ -6,7 +6,9 @@
   {{- if site.Params.noindex }}<meta name="robots" content="noindex, nofollow">{{ end }}
   {{- $title := cond .IsHome (printf "%s: %s" site.Title site.Params.tagline) (printf "%s | %s" .Title site.Title) }}
   <title>{{ $title }}</title>
-  {{- $desc := .Params.description | default .Params.lead | default site.Params.description }}
+  {{- $desc := .Params.description | default .Params.lead }}
+  {{- if and (not $desc) (not .IsHome) (findRE `(?m)^## .*\{[^}]*block=` .RawContent) }}{{ $desc = (partial "md-sections.html" .).lead }}{{ end }}
+  {{- $desc = $desc | default site.Params.description }}
   <meta name="description" content="{{ $desc | plainify }}">
   <meta property="og:title" content="{{ $title }}">
   <meta property="og:description" content="{{ $desc | plainify }}">

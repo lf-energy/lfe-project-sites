@@ -1,0 +1,10 @@
+{{- /* Plain text under a heading: a `##` section with no block. */ -}}
+{{- $b := .b }}
+<section class="section{{ if .tint }} tinted{{ end }}"{{ with $b.id }} id="{{ . }}"{{ end }}>
+  <div class="container">
+    <div class="prose">
+      {{- with $b.heading }}<h2>{{ . }}</h2>{{ end }}
+      {{ $b.html }}
+    </div>
+  </div>
+</section>

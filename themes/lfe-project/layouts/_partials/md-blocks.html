@@ -1,0 +1,11 @@
+{{- /* Renders the blocks read by md-sections.html, alternating tints like blocks.html. */ -}}
+{{- $page := .page }}
+{{- range $i, $b := .blocks }}
+  {{- $tpl := printf "blocks/%s.html" $b.type }}
+  {{- if templates.Exists (printf "_partials/%s" $tpl) }}
+    {{- $tint := cond (isset $b "tint") $b.tint (eq (mod $i 2) 1) }}
+    {{- partial $tpl (dict "b" $b "page" $page "tint" $tint) }}
+  {{- else }}
+    {{- warnf "Unknown block %q on %s" $b.type $page.File.Path }}
+  {{- end }}
+{{- end }}
