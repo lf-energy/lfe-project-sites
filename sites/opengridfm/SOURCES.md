@@ -1,6 +1,6 @@
 # Sources
 
-Prototype. Copy is adapted from `projects/opengridfm/opengridfm.md` in project-ecosystem, source_commit 1a27628 (Messaging and Reference sections only), also recorded as `sourceCommit` in hugo.toml.
+Prototype. Copy is adapted from `projects/opengridfm/opengridfm.md` in project-ecosystem, source_commit 0d498be (maintainers' "framework" wording, 2026-12-11) (Messaging and Reference sections only), also recorded as `sourceCommit` in hugo.toml.
 
 - Tagline, Short description, Long description: verbatim.
 - Key capabilities and Use cases: as written. Use-case evidence links come from Learn more.

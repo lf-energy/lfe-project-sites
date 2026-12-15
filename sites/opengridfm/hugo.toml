@@ -15,14 +15,14 @@ disableKinds = ["taxonomy", "term", "RSS"]
 
 [params]
   noindex = true   # review drafts: keep out of search engines until launch
-  tagline = "Toolkit for building foundation models for power grid analysis"
-  description = "Open source toolkit for utilities and researchers to build AI models that solve power flow and related grid studies faster than conventional solvers."
+  tagline = "Framework for building foundation models for power grid analysis"
+  description = "Open source framework for utilities and researchers to build AI models that solve power flow and related grid studies faster than conventional solvers."
   logo = "images/opengridfm-horizontal-color.svg"
   logoOnDark = "images/opengridfm-horizontal-white.svg"
   icon = "images/opengridfm-icon-color.svg"
   # Overview this copy comes from (project-ecosystem), checked by scripts/check_site.py.
   overview = "projects/opengridfm/opengridfm.md"
-  sourceCommit = "1a27628"
+  sourceCommit = "0d498be"
   headerButton = { label = "GitHub", url = "https://github.com/gridfm" }
   texture = true   # grid-network texture behind dark bands (design prototype, 2026-12-15)
 

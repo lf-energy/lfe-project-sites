@@ -3,8 +3,8 @@ title: OpenGridFM
 blocks:
   - type: hero
     eyebrow: "An [LF Energy](https://lfenergy.org/) project · Linux Foundation"
-    title: Toolkit for building foundation models for power grid analysis
-    subtitle: Open source toolkit for utilities and researchers to build AI models that solve power flow and related grid studies faster than conventional solvers.
+    title: Framework for building foundation models for power grid analysis
+    subtitle: Open source framework for utilities and researchers to build AI models that solve power flow and related grid studies faster than conventional solvers.
     image: images/opengridfm-icon-color.svg
     style: light
     buttons:
@@ -15,7 +15,7 @@ blocks:
     heading: What is OpenGridFM?
     statement: true
     text: |
-      OpenGridFM is a toolkit for building foundation models for power grids: AI models pre-trained on many solved grid scenarios, then fine-tuned for tasks such as power flow, optimal power flow, and state estimation. It generates synthetic training data from standard test cases or a utility's own grid models, including dynamic data from time-domain simulation. It trains and fine-tunes models and benchmarks them against conventional solvers. GENCO, a reference model built with the toolkit, shows the approach; its pretrained versions and datasets are public. It is built for researchers and utility teams developing AI models for grid analysis.
+      OpenGridFM is a framework for building foundation models for power grids: AI models pre-trained on many solved grid scenarios, then fine-tuned for tasks such as power flow, optimal power flow, and state estimation. It generates synthetic training data from standard test cases or a utility's own grid models, including dynamic data from time-domain simulation. It trains and fine-tunes models and benchmarks them against conventional solvers. GENCO, a reference model built with the framework, shows the approach; its pretrained versions and datasets are public. It is built for researchers and utility teams developing AI models for grid analysis.
     link: { label: Capabilities, url: /capabilities/ }
 
   - type: pipeline
