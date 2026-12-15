@@ -35,19 +35,19 @@ blocks:
   - type: cards
     id: vision
     heading: Where it's heading
-    intro: Power flow is the starting point, not the destination. The project's roadmap aims at a family of grid foundation models that a utility can adapt to its own network and its own problems.
+    intro: Power flow is the starting point, not the destination. The aim is a family of grid foundation models that each utility can adapt to its own network and its own problems.
     columns: 3
     items:
-      - title: Now
+      - title: Today
         icon: simulation
-        text: Steady-state power flow, optimal power flow, and state estimation, with tools to screen contingencies and put error bars on every prediction
+        text: Models that learn power flow, and the studies built on it, from data generated on any grid
       - title: Next
         icon: analysis
-        text: Training on dynamic data, distribution networks, and application kits for tasks utilities are asking for, such as voltage control and node ranking
-      - title: Later
+        text: More of the grid's behavior, more kinds of networks, and applications shaped by what utilities need
+      - title: Over time
         icon: optimize
-        text: Models that forecast, support control and planning decisions, and detect cyber intrusions, learning from weather and other data alongside the grid
-    link: {label: Read the vision and roadmap, url: /vision/}
+        text: A family of models that helps with operating, planning, and protecting the grid, learning from many kinds of data
+    link: {label: Read the vision, url: /vision/}
 
   - type: orgs
     heading: Who's involved

@@ -11,7 +11,7 @@ To preview locally, install Hugo (extended, v0.146 or later) and run `hugo serve
 | A capability (home page and Capabilities page) | `content/capabilities/<name>.md`, one file each |
 | A use case (home page and Use cases page) | `content/use-cases/<name>.md`, one file each |
 | Get started, Community | `content/get-started.md`, `content/community.md` (Markdown) |
-| Vision and roadmap | `content/vision.md`: the Markdown at the bottom is the opening essay; the roadmap phases, work under way, long-term map, and open problems are in its `blocks:` list |
+| Vision | `content/vision.md`: the Markdown at the bottom is the opening essay; the path, the areas, and the principles are in its `blocks:` list |
 | Talks, case studies, articles (Resources page and home page) | `data/resources.yaml` |
 | Organizations and logos in "Who's involved" | `data/organizations.yaml`, logo files in `static/images/orgs/` |
 | Other sections of a page (introductions, the featured deployment, call to action) | the `blocks:` list at the top of `content/_index.md`, `content/capabilities/_index.md`, or `content/use-cases/_index.md` |
@@ -63,7 +63,7 @@ To add a use case or capability, copy an existing file, give it a new name, and 
 - **Logos.** The OpenGridFM logo files are the official ones from [artwork.lfenergy.org](https://artwork.lfenergy.org/); don't edit them. If a logo doesn't show well on a background, change the background instead.
 - **Who's involved.** List only organizations that have agreed to be named publicly, and each one only with its logo.
 - **Claims.** Link a public source (case study, talk, documentation) for each use case and figure.
-- **The vision page.** Keep the status labels (Under way, Next, Planned) current as work lands, and say when something is research rather than production use. Plans should come from the project's published roadmap, talks, or repositories.
+- **The vision page.** Keep it broad: direction, not dates, versions, or feature lists. Specific plans belong in the project's own roadmap and repositories.
 - **Style.** Bullets without periods; plain words over jargon.
 
 ## Checking your change
