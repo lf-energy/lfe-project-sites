@@ -1,5 +1,13 @@
 {{ define "main" }}
-  {{- partial "blocks.html" . }}
+  {{- /* With content/home/ (one Markdown file per section), the home page is built from those files;
+         otherwise from the `blocks` list in content/_index.md. */}}
+  {{- $sections := slice }}
+  {{- with site.GetPage "/home" }}{{ $sections = .Pages.ByWeight }}{{ end }}
+  {{- if $sections }}
+    {{- partial "home-sections.html" (dict "page" . "sections" $sections) }}
+  {{- else }}
+    {{- partial "blocks.html" . }}
+  {{- end }}
   {{- with .Content }}
   <section class="section"><div class="container"><div class="prose">{{ . }}</div></div></section>
   {{- end }}

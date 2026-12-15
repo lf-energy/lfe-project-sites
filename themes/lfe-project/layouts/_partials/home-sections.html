@@ -1,0 +1,54 @@
+{{- /* Home page built from content/home/: one Markdown file per section, shown in `weight` order.
+       Front matter: `block` (the section type: hero, intro, pipeline, tryit, cards, steps, cta, orgs,
+       resources, video, ...), `weight`, `title` (the section heading), and that block's settings
+       (buttons, link, from, ...). The Markdown body is the section's text:
+         - intro, cta: the body is the text
+         - pipeline, tryit: text before the first `###` is the introduction; each `###` heading starts
+           a step or tab. A pipeline heading may end with {label="..." icon="..." url="..."}.
+         - other blocks: the body, if any, is the introduction under the heading
+       hero: title and subtitle default to the site's tagline and description in hugo.toml. */ -}}
+{{- $page := .page }}
+{{- range $i, $p := .sections }}
+  {{- $type := $p.Params.block }}
+  {{- $b := dict "type" $type "heading" $p.Title }}
+  {{- range $k, $v := $p.Params }}
+    {{- if not (in (slice "block" "title" "weight" "draft" "iscjklanguage" "date" "lastmod" "publishdate" "expirydate") $k) }}
+      {{- $b = merge $b (dict $k $v) }}
+    {{- end }}
+  {{- end }}
+  {{- $raw := strings.TrimSpace $p.RawContent }}
+  {{- if eq $type "hero" }}
+    {{- $b = merge $b (dict "title" ($p.Params.heading | default site.Params.tagline) "subtitle" ($p.Params.subtitle | default site.Params.description)) }}
+  {{- else if in (slice "intro" "cta") $type }}
+    {{- $b = merge $b (dict "text" $raw) }}
+  {{- else if in (slice "pipeline" "tryit") $type }}
+    {{- $parts := split (printf "\n%s" $raw) "\n### " }}
+    {{- $intro := strings.TrimSpace (index $parts 0) }}
+    {{- $items := slice }}
+    {{- range after 1 $parts }}
+      {{- $lines := split . "\n" }}
+      {{- $head := index $lines 0 }}
+      {{- $title := strings.TrimSpace (replaceRE `\s*\{[^}]*\}\s*$` "" $head) }}
+      {{- $item := dict "title" $title "body" (strings.TrimSpace (delimit (after 1 $lines) "\n")) }}
+      {{- range findRESubmatch `(\w+)="([^"]*)"` (index (findRE `\{[^}]*\}\s*$` $head) 0 | default "") }}
+        {{- $item = merge $item (dict (index . 1) (index . 2)) }}
+      {{- end }}
+      {{- if eq $type "pipeline" }}{{ $item = merge $item (dict "text" $item.body) }}{{ else }}{{ $item = merge $item (dict "label" $title) }}{{ end }}
+      {{- $items = $items | append $item }}
+    {{- end }}
+    {{- if eq $type "pipeline" }}
+      {{- $b = merge $b (dict "intro" $intro "items" $items) }}
+    {{- else }}
+      {{- $b = merge $b (dict "text" $intro "tabs" $items) }}
+    {{- end }}
+  {{- else if $raw }}
+    {{- $b = merge $b (dict "intro" $raw) }}
+  {{- end }}
+  {{- $tpl := printf "blocks/%s.html" $type }}
+  {{- if templates.Exists (printf "_partials/%s" $tpl) }}
+    {{- $tint := cond (isset $b "tint") $b.tint (eq (mod $i 2) 1) }}
+    {{- partial $tpl (dict "b" $b "page" $page "tint" $tint) }}
+  {{- else }}
+    {{- warnf "Unknown block %q in %s" $type $p.File.Path }}
+  {{- end }}
+{{- end }}

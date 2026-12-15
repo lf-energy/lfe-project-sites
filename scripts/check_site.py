@@ -107,7 +107,10 @@ def main(project):
                                  + (f"; files not found: {', '.join(absent)}" if absent else ""))
 
     print("Verbatim fields (home page)")
-    home = (site / "content/_index.md").read_text()
+    # The home page is content/_index.md, or one file per section in content/home/ with the banner text
+    # coming from hugo.toml (tagline, description).
+    home = "\n".join(f.read_text() for f in [site / "content/_index.md", site / "hugo.toml",
+                                               *sorted((site / "content/home").glob("*.md"))] if f.exists())
     for field in (("Tagline", "Short description", "Long description") if overview else ()):
         m = re.search(rf"^### {field}\n\n(.+?)\n", overview, re.M)
         value = m.group(1).strip() if m else None

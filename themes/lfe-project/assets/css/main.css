@@ -473,3 +473,9 @@ a.pipeline-card:hover { background: rgba(255, 255, 255, 0.14); color: #fff; tran
 .js-tabs .copy-btn { display: inline-block; }
 .copy-btn:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
 @media (max-width: 960px) { .tryit { grid-template-columns: 1fr; gap: 32px; } }
+.terminal-body p { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.1); color: rgba(255, 255, 255, 0.7); font-size: 0.92rem; }
+.terminal-body a { color: #fff; font-weight: 600; }
+.terminal-body code { font-family: var(--font-mono); font-size: 0.88em; }
+.terminal-body pre code { font-size: inherit; }
+.terminal-body p a { text-decoration: none; }
+.terminal-body p a::after { content: " \2192"; }

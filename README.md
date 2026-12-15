@@ -9,6 +9,7 @@ sites/<project>/      one project's site
   EDITING.md          for the project's maintainers: what to edit where
   hugo.toml           name, logo, brand colors, menus, footer links
   content/*.md        pages (markdown body + optional `blocks` in front matter)
+  content/home/       optional: the home page as one Markdown file per section
   content/capabilities/, content/use-cases/
                       one Markdown file per capability or use case, read by the home page and the
                       section's own page (`from:` in a block)
@@ -58,6 +59,10 @@ Carried over from the flyers where the reasoning holds on the web; print-only co
 4. Rewrite `content/` and `data/` from the project's overview in `project-ecosystem` (Messaging and Reference sections only). Record the source commit in `SOURCES.md` and as `sourceCommit` in `hugo.toml`, with `overview` set to the overview's path.
 5. Put each capability and use case in its own file under `content/capabilities/` and `content/use-cases/` (copy an existing site's), and adapt `EDITING.md`.
 6. Run `scripts/check_site.py` and fix what it reports.
+
+## Home page as section files
+
+A site can build its home page from `content/home/`, one Markdown file per section, instead of a `blocks` list in `content/_index.md` (OpenGridFM does). Each file's front matter sets `block` (the section type from the table below), `weight` (its place, lower first), `title` (the section heading), and that block's settings; the Markdown body is the section's text. For `pipeline` and `tryit`, each `###` heading starts a step or tab: a pipeline heading may end with `{label="..." icon="..." url="..."}`, and a try-it tab holds a code block and a note. The banner takes its heading and text from the tagline and description in `hugo.toml`. Projects add, remove, or reorder sections by adding or deleting files or changing weights.
 
 ## Page building blocks
 
