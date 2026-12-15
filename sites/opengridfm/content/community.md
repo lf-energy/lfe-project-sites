@@ -1,6 +1,6 @@
 ---
 title: Community
-lead: OpenGridFM is developed in the open by grid operators, research institutes, and companies, under neutral governance at LF Energy, part of the Linux Foundation.
+lead: Grid operators, research institutes, and companies build OpenGridFM in the open, under neutral governance at LF Energy, part of the Linux Foundation.
 aside:
   - title: Talk with the community
     links:
@@ -14,22 +14,19 @@ aside:
 blocks:
   - type: orgs
     heading: Who's involved
-    intro: Grid operators, research institutes, and companies that contribute code, data, or research to OpenGridFM.
     link: { label: See contributor activity on LFX Insights, url: "https://insights.linuxfoundation.org/project/gridfm" }
 ---
 
 ## Contribute
 
-Code, models, data, and use cases are all welcome.
-
-- Improve data generation or add a grid format in [gridfm-datakit](https://github.com/gridfm/gridfm-datakit), or a training task in [gridfm-graphkit](https://github.com/gridfm/gridfm-graphkit), through a pull request
-- Add your own model to graphkit as a plugin, starting from the [module template](https://github.com/gridfm/gridfm-graphkit-module-template)
-- Share a use case your utility needs. The [vision and roadmap](/vision/) page shows where the project is heading, and community meetings are where the next steps are discussed
+- Improve data generation in [datakit](https://github.com/gridfm/gridfm-datakit) or add a training task in [graphkit](https://github.com/gridfm/gridfm-graphkit)
+- Add your own model to graphkit from the [module template](https://github.com/gridfm/gridfm-graphkit-module-template)
+- Bring a use case to a community meeting
 
 ## The wider research community
 
-OpenGridFM is the open source code of a wider research effort on grid foundation models. The [GridFM community](https://gridfm.org/) holds regular workshops where researchers and utilities compare results and plan next steps.
+OpenGridFM is the open source code behind the [GridFM community](https://gridfm.org/), which runs regular research workshops.
 
 ## Governance
 
-OpenGridFM is an [LF Energy](https://lfenergy.org/projects/opengridfm/) project, hosted by the Linux Foundation. Its committers are listed in each repository's `COMMITTERS.csv`.
+OpenGridFM is an [LF Energy](https://lfenergy.org/projects/opengridfm/) project, hosted by the Linux Foundation. Committers are listed in each repository's `COMMITTERS.csv`.

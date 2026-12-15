@@ -1,6 +1,6 @@
 ---
 title: Get started
-lead: Generate a dataset with datakit, train a model with graphkit, or start from a pretrained GENCO model. Everything is licensed under the Apache License 2.0 and installs from PyPI.
+lead: Install from PyPI, or try the tutorials in your browser first. Apache License 2.0.
 aside:
   - title: Resources
     links:
@@ -18,28 +18,26 @@ aside:
 
 ## Try it in your browser
 
-The [OpenGridFM tutorials](https://github.com/gridfm/gridfm-tutorials) run without installing anything: train a GENCO model for AC optimal power flow in Google Colab, or build steady-state and dynamic datasets with PowSyBl and Dynaωo in GitHub Codespaces.
+The [tutorials](https://github.com/gridfm/gridfm-tutorials) run in Google Colab or GitHub Codespaces, with nothing to install.
 
 ## Generate training data
 
-gridfm-datakit needs Python 3.10 or later. It uses Julia with PowerModels and Ipopt to solve scenarios, and installs them with one command.
+Needs Python 3.10 or later.
 
 ```bash
 pip install gridfm-datakit
-gridfm_datakit setup_pm                          # installs Julia, PowerModels, and Ipopt
-gridfm_datakit generate path/to/config.yaml      # generate a dataset
-gridfm_datakit validate path/to/data/            # check it for integrity and physical consistency
+gridfm_datakit setup_pm                          # installs the Julia solvers
+gridfm_datakit generate path/to/config.yaml
+gridfm_datakit validate path/to/data/
 ```
 
-To read CGMES, XIIDM, PSS/E, or UCTE models, or to solve power flow with PowSyBl, add the `powsybl` extra: `pip install 'gridfm-datakit[powsybl]'`. The [datakit documentation](https://gridfm.github.io/gridfm-datakit/) explains the configuration file, and there is also an interactive notebook interface.
+For CGMES, XIIDM, PSS/E, or UCTE models, install `'gridfm-datakit[powsybl]'`. The [docs](https://gridfm.github.io/gridfm-datakit/) cover the configuration file.
 
 ## Train a model
 
-gridfm-graphkit needs Python 3.10 to 3.12 and PyTorch. The install command depends on whether you have an NVIDIA GPU; this is the CPU version.
+Needs Python 3.10 to 3.12. CPU version shown; the [README](https://github.com/gridfm/gridfm-graphkit) has GPU, container, and HPC options.
 
 ```bash
-python -m venv venv
-source venv/bin/activate
 pip install gridfm-graphkit "torch==2.12.*" torch-scatter \
   --extra-index-url https://download.pytorch.org/whl/cpu \
   -f https://data.pyg.org/whl/torch-2.12.0+cpu.html
@@ -47,8 +45,6 @@ export MLFLOW_ALLOW_FILE_STORE=true
 gridfm_graphkit train --config path/to/config.yaml
 ```
 
-The other commands are `finetune`, `evaluate`, and `predict`. The [graphkit README](https://github.com/gridfm/gridfm-graphkit) has the GPU commands, a container image, and an image for HPC clusters.
-
 ## Start from a pretrained model
 
-Pretrained GENCO models and the datasets they were trained on are on the [OpenGridFM Hugging Face page](https://huggingface.co/gridfm). Fine-tune one on your own data with `gridfm_graphkit finetune`, or reproduce the GENCO paper's results from [its repository](https://github.com/gridfm/gridfm-paper-genco).
+GENCO models and their datasets are on [Hugging Face](https://huggingface.co/gridfm). Fine-tune one with `gridfm_graphkit finetune`, or reproduce the paper from [its repository](https://github.com/gridfm/gridfm-paper-genco).

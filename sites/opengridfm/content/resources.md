@@ -1,6 +1,6 @@
 ---
 title: Resources
-lead: Research papers, talks, and articles about OpenGridFM.
+lead: Papers, talks, and articles.
 blocks:
   - type: resources
     groupByType: [Research paper, Talk, Article]

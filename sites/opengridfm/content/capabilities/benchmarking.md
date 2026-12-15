@@ -6,8 +6,7 @@ weight: 30
 
 Data validation, and comparison of models against AC and DC power flow baselines and solver runtimes
 
-- Checks generated data for integrity and physical consistency before training
-- Compares a model's accuracy and power imbalance with the AC solution and the DC approximation
-- Logs solver runtimes alongside each dataset, so model speed is compared on the same scenarios
+- Checks generated data for physical consistency before training
+- Compares accuracy and power imbalance with AC and DC power flow
 
-[Validation commands in the datakit docs](https://gridfm.github.io/gridfm-datakit/)
+[datakit docs](https://gridfm.github.io/gridfm-datakit/)

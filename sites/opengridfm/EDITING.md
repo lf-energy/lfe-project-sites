@@ -11,7 +11,7 @@ To preview locally, install Hugo (extended, v0.146 or later) and run `hugo serve
 | A capability (home page and Capabilities page) | `content/capabilities/<name>.md`, one file each |
 | A use case (home page and Use cases page) | `content/use-cases/<name>.md`, one file each |
 | Get started, Community | `content/get-started.md`, `content/community.md` (Markdown) |
-| Vision | `content/vision.md`: the Markdown at the bottom is the opening essay; the path, the areas, and the principles are in its `blocks:` list |
+| Vision | `content/vision.md`: the Markdown at the bottom is the opening essay; the list of problem areas is in its `blocks:` list |
 | Talks, case studies, articles (Resources page and home page) | `data/resources.yaml` |
 | Organizations and logos in "Who's involved" | `data/organizations.yaml`, logo files in `static/images/orgs/` |
 | Other sections of a page (introductions, the featured deployment, call to action) | the `blocks:` list at the top of `content/_index.md`, `content/capabilities/_index.md`, or `content/use-cases/_index.md` |
