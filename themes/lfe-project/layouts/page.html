@@ -1,5 +1,6 @@
 {{ define "main" }}
   <section class="page-hero">
+    {{- partial "texture.html" . }}
     <div class="container">
       <h1>{{ .Title }}</h1>
       {{- with .Params.lead }}<p class="lead">{{ . | markdownify }}</p>{{ end }}

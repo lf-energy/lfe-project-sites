@@ -78,8 +78,12 @@ Any page can list `blocks` in its front matter. Each block's `type` selects a pa
 | `spotlight` | featured deployment: story beside key facts | `eyebrow`, `heading`, `text`, `facts [{value, label}]`, `links`, `logo` |
 | `compare` | side-by-side options with benefits and trade-offs | `items [{title, text, pros, cons}]` |
 | `facts` | columns of short labelled lists | `items [{title, icon, points}]` |
+| `pipeline` | "how it works": a dark band of connected steps, left to right (three to five) | `heading`, `intro`, `items [{label, title, text, icon, url}]`, `link` |
+| `tryit` | text beside a terminal-style panel with tabs and a copy button | `heading`, `text`, `buttons`, `tabs [{label, language, code, note, link}]` |
 
 Every block also takes `heading`, `link {label, url}`, `id` (anchor), and `tint` (override the alternating background).
+`intro` also takes `statement: true`: the first sentence of `text` is set large as the section's headline and the rest sits beside it in smaller type. The text itself is unchanged, so a verbatim Long description still passes the checker.
+`texture = true` in a site's `[params]` draws a faint grid-network pattern (buses, lines, substations) behind the home banner, page banners, pipeline, and call-to-action bands. Off by default.
 
 `cards`, `steps`, and `usecases` can take their items from a content folder instead of `items`: `from: capabilities` or `from: use-cases`. Each Markdown file in the folder is one item: front matter `title`, `weight` (order), and optional `icon`, `group`, and `show` (`home` or `page`, to show an item in one place only); the first paragraph of the body is the short text, and anything after it (bullets, a detail paragraph, sources as `- Type, year: [Title](url)`, a final link) appears only on the section's own page. Block options: `detail: true` on `cards` shows that detail; `group:` filters `steps` and `usecases`; `titles: true` on `steps` starts each line with the item's title. The folder's `_index.md` sets `cascade` so the item files get no pages of their own. Edit capabilities and use cases there, not in block YAML: maintainers edit them as plain Markdown, and the home page and detail page can't drift apart.
 Card icons: exchange, analysis, optimize, simulation, diagram, code, chat, mail, calendar, book, shield, users, link, chart.

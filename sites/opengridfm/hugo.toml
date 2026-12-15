@@ -24,6 +24,7 @@ disableKinds = ["taxonomy", "term", "RSS"]
   overview = "projects/opengridfm/opengridfm.md"
   sourceCommit = "1a27628"
   headerButton = { label = "GitHub", url = "https://github.com/gridfm" }
+  texture = true   # grid-network texture behind dark bands (design prototype, 2026-12-15)
 
   # Colors from the OpenGridFM logo (lf-energy/artwork): blue #002D9C, orange #FF9B00, navy #003764.
   # No flyer yet, so secondaryText is the logo blue. scripts/check_site.py checks contrast.

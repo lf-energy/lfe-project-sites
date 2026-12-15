@@ -1,0 +1,67 @@
+{{- /* Try it: text beside a terminal-style panel with tabs and a copy button.
+       Fields: heading, text (markdown), buttons, tabs [{label, language, code, note, link {label, url}}].
+       Without JavaScript every tab shows, one under another. */ -}}
+{{- $b := .b }}
+{{- $id := printf "tryit-%d" (len $b.tabs) | printf "%s-%s" ($b.heading | default "tryit" | urlize) }}
+<section class="section{{ if .tint }} tinted{{ end }}"{{ with $b.id }} id="{{ . }}"{{ end }}>
+  <div class="container tryit">
+    <div class="tryit-text">
+      {{- partial "section-head.html" (dict "heading" $b.heading) }}
+      <div class="prose">{{ $b.text | markdownify }}</div>
+      {{- partial "buttons.html" (dict "buttons" $b.buttons) }}
+    </div>
+    <div class="terminal" data-tabs>
+      <div class="terminal-bar">
+        <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="terminal-tabs" role="tablist" aria-label="{{ $b.heading }}">
+          {{- range $i, $t := $b.tabs }}
+          <button type="button" role="tab" id="{{ $id }}-tab-{{ $i }}" aria-controls="{{ $id }}-panel-{{ $i }}" aria-selected="{{ cond (eq $i 0) "true" "false" }}"{{ if ne $i 0 }} tabindex="-1"{{ end }}>{{ $t.label }}</button>
+          {{- end }}
+        </div>
+        <button type="button" class="copy-btn" aria-label="Copy the commands in this tab">Copy</button>
+      </div>
+      {{- range $i, $t := $b.tabs }}
+      <div class="terminal-panel" role="tabpanel" id="{{ $id }}-panel-{{ $i }}" aria-labelledby="{{ $id }}-tab-{{ $i }}">
+        <p class="terminal-label">{{ $t.label }}</p>
+        {{ highlight (strings.TrimSpace $t.code) ($t.language | default "bash") "" }}
+        {{- if or $t.note $t.link }}
+        <p class="terminal-note">{{ with $t.note }}{{ . | markdownify }} {{ end }}{{ with $t.link }}<a class="more" href="{{ .url | relURL }}">{{ .label }}</a>{{ end }}</p>
+        {{- end }}
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  document.querySelectorAll('[data-tabs]:not([data-ready])').forEach(function (root) {
+    root.setAttribute('data-ready', '');
+    root.classList.add('js-tabs');
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('[role=tab]'));
+    function show(t) {
+      tabs.forEach(function (x) {
+        var on = x === t;
+        x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+        document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+      });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(t); });
+      t.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { var n = tabs[(i + d + tabs.length) % tabs.length]; show(n); n.focus(); }
+      });
+    });
+    show(tabs[0]);
+    root.querySelectorAll('.copy-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var panel = root.querySelector('.terminal-panel:not([hidden])');
+        var code = panel.querySelector('pre').innerText.trim();
+        navigator.clipboard.writeText(code).then(function () {
+          b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1600);
+        });
+      });
+    });
+  });
+})();
+</script>
