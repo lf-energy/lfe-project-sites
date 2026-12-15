@@ -1,21 +1,8 @@
 ---
 title: Get started
-lead: Install the Python package and run a power flow on a two-node grid. Power Grid Model is licensed under the Mozilla Public License 2.0.
-aside:
-  - title: Resources
-    links:
-      - { label: Documentation, text: User manual, calculations, and API reference, url: "https://power-grid-model.readthedocs.io/en/stable/", icon: book }
-      - { label: Workshop, text: Exercises and example notebooks, url: "https://github.com/PowerGridModel/power-grid-model-workshop", icon: code }
-      - { label: power-grid-model-io, text: Convert Vision and pandapower data, url: "https://github.com/PowerGridModel/power-grid-model-io", icon: exchange }
-      - { label: power-grid-model-ds, text: The data science toolkit, url: "https://github.com/PowerGridModel/power-grid-model-ds", icon: diagram }
-      - { label: Ask the community, text: Questions in GitHub Discussions, url: "https://github.com/orgs/PowerGridModel/discussions", icon: chat }
-  - title: At a glance
-    facts:
-      - { label: Python, value: "PyPI and conda-forge" }
-      - { label: Platforms, value: "Linux, Windows, macOS" }
-      - { label: Core, value: "C++, with a C API" }
-      - { label: License, value: MPL 2.0 }
 ---
+
+Install the Python package and run a power flow on a two-node grid. Power Grid Model is licensed under the Mozilla Public License 2.0.
 
 ## Install
 
@@ -103,3 +90,18 @@ print(pd.DataFrame(result[ComponentType.node]))
 - Run many scenarios at once: the [power flow example notebook](https://power-grid-model.readthedocs.io/en/stable/example_notebooks/Power%20Flow%20Example.html) covers batch calculations.
 - Check your input data with the [data validator](https://power-grid-model.readthedocs.io/en/stable/user_manual/data-validator.html).
 - Work through the [workshop](https://github.com/PowerGridModel/power-grid-model-workshop) exercises.
+
+## Resources {block="aside"}
+
+- [Documentation](https://power-grid-model.readthedocs.io/en/stable/) User manual {icon="book"}
+- [Workshop](https://github.com/PowerGridModel/power-grid-model-workshop) Exercises and example notebooks {icon="code"}
+- [power-grid-model-io](https://github.com/PowerGridModel/power-grid-model-io) Convert Vision and pandapower data {icon="exchange"}
+- [power-grid-model-ds](https://github.com/PowerGridModel/power-grid-model-ds) The data science toolkit {icon="diagram"}
+- [Ask the community](https://github.com/orgs/PowerGridModel/discussions) Questions in GitHub Discussions {icon="chat"}
+
+## At a glance {block="aside"}
+
+- **Python**: PyPI and conda-forge
+- **Platforms**: Linux, Windows, macOS
+- **Core**: C++, with a C API
+- **License**: MPL 2.0

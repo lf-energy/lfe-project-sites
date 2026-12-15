@@ -1,21 +1,8 @@
 ---
 title: Get started
-lead: Install OpenSTEF from PyPI, train a model on a public Liander dataset, and make your first probabilistic forecast. OpenSTEF is licensed under the Mozilla Public License 2.0.
-aside:
-  - title: Resources
-    links:
-      - { label: Documentation, text: "User guide, concepts, and API reference", url: "https://openstef.github.io/openstef/", icon: book }
-      - { label: Quick start, text: Train a model and forecast in minutes, url: "https://openstef.github.io/openstef/user_guide/getting_started/quick_start_tutorial.html", icon: code }
-      - { label: Tutorials, text: "Backtesting, ensembles, tuning, and more", url: "https://github.com/OpenSTEF/openstef/tree/main/examples/tutorials", icon: code }
-      - { label: Deployment examples, text: "Airflow, Dagster, and Celery", url: "https://github.com/OpenSTEF/openstef/tree/main/examples/deployment", icon: diagram }
-      - { label: Ask on Slack, text: The OpenSTEF channel on LF Energy Slack, url: "https://lfenergy.slack.com/archives/C04P56MSM40", icon: chat }
-  - title: At a glance
-    facts:
-      - { label: Python, value: 3.12 or later }
-      - { label: Platforms, value: "Windows, macOS, Linux" }
-      - { label: Package, value: "PyPI: openstef" }
-      - { label: License, value: MPL 2.0 }
 ---
+
+Install OpenSTEF from PyPI, train a model on a public Liander dataset, and make your first probabilistic forecast. OpenSTEF is licensed under the Mozilla Public License 2.0.
 
 ## Install
 
@@ -76,3 +63,18 @@ No history to train on? The [foundation model quick start](https://openstef.gith
 - Compare models fairly with the [backtesting tutorial](https://github.com/OpenSTEF/openstef/tree/main/examples/tutorials) and BEAM.
 - Run OpenSTEF on a schedule with the [deployment examples](https://github.com/OpenSTEF/openstef/tree/main/examples/deployment) for Airflow, Dagster, or Celery.
 - Upgrading from version 3? Follow the [migration guide](https://openstef.github.io/openstef/user_guide/getting_started/migration.html).
+
+## Resources {block="aside"}
+
+- [Documentation](https://openstef.github.io/openstef/) User guide, concepts, and API reference {icon="book"}
+- [Quick start](https://openstef.github.io/openstef/user_guide/getting_started/quick_start_tutorial.html) Train a model and forecast in minutes {icon="code"}
+- [Tutorials](https://github.com/OpenSTEF/openstef/tree/main/examples/tutorials) Backtesting, ensembles, tuning, and more {icon="code"}
+- [Deployment examples](https://github.com/OpenSTEF/openstef/tree/main/examples/deployment) Airflow, Dagster, and Celery {icon="diagram"}
+- [Ask on Slack](https://lfenergy.slack.com/archives/C04P56MSM40) The OpenSTEF channel on LF Energy Slack {icon="chat"}
+
+## At a glance {block="aside"}
+
+- **Python**: 3.12 or later
+- **Platforms**: Windows, macOS, Linux
+- **Package**: PyPI: openstef
+- **License**: MPL 2.0

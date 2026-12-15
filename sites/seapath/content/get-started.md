@@ -1,22 +1,8 @@
 ---
 title: Get started
-lead: Try SEAPATH as a virtual cluster on a Linux workstation, then install it on servers and configure it with Ansible. SEAPATH is licensed under the Apache License 2.0.
-aside:
-  - title: Resources
-    links:
-      - { label: SEAPATH wiki, text: "Installation, configuration, and advanced setups", url: "https://lf-energy.atlassian.net/wiki/spaces/SEAP/overview", icon: book }
-      - { label: Virtual cluster, text: A three-node SEAPATH cluster on QEMU/KVM, url: "https://github.com/seapath/virtual-cluster", icon: diagram }
-      - { label: Pre-built Debian images, text: Release images for physical hardware, url: "https://github.com/seapath/build_debian_iso/releases", icon: code }
-      - { label: Ansible playbooks, text: Configure the network and the cluster, url: "https://github.com/seapath/ansible", icon: code }
-      - { label: Ask the community, text: Questions about getting set up, url: "https://lists.lfenergy.org/g/SEAPATH", icon: mail }
-  - title: Server requirements
-    facts:
-      - { label: Architecture, value: x86-64 }
-      - { label: Virtualization, value: Intel VT-x or AMD-V }
-      - { label: IOMMU, value: Required }
-      - { label: Firmware, value: UEFI }
-      - { label: Cluster, value: "Three machines, two disks each" }
 ---
+
+Try SEAPATH as a virtual cluster on a Linux workstation, then install it on servers and configure it with Ansible. SEAPATH is licensed under the Apache License 2.0.
 
 ## Try it without substation hardware
 
@@ -31,3 +17,19 @@ Deploying SEAPATH takes three steps.
 3. **Configure with Ansible.** The [Ansible playbooks](https://github.com/seapath/ansible) set up networking and the high-availability cluster on each machine, so the same configuration can be rolled out across substations.
 
 For advanced setups, see the [SEAPATH wiki](https://lf-energy.atlassian.net/wiki/spaces/SEAP/overview).
+
+## Resources {block="aside"}
+
+- [SEAPATH wiki](https://lf-energy.atlassian.net/wiki/spaces/SEAP/overview) Installation, configuration, and advanced setups {icon="book"}
+- [Virtual cluster](https://github.com/seapath/virtual-cluster) A three-node SEAPATH cluster on QEMU/KVM {icon="diagram"}
+- [Pre-built Debian images](https://github.com/seapath/build_debian_iso/releases) Release images for physical hardware {icon="code"}
+- [Ansible playbooks](https://github.com/seapath/ansible) Configure the network and the cluster {icon="code"}
+- [Ask the community](https://lists.lfenergy.org/g/SEAPATH) Questions about getting set up {icon="mail"}
+
+## Server requirements {block="aside"}
+
+- **Architecture**: x86-64
+- **Virtualization**: Intel VT-x or AMD-V
+- **IOMMU**: Required
+- **Firmware**: UEFI
+- **Cluster**: Three machines, two disks each

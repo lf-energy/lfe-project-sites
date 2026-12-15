@@ -9,9 +9,9 @@
       {{- $item := cond $b.detail . (merge . (dict "details" "")) }}
       {{- $inner := partial "card-inner.html" $item }}
       {{- if .url }}
-      <a class="card card-link" href="{{ .url | relURL }}">{{ $inner }}</a>
+      <a class="card card-link" href="{{ .url | relURL }}"{{ with .id }} id="{{ . }}"{{ end }}>{{ $inner }}</a>
       {{- else }}
-      <div class="card">{{ $inner }}</div>
+      <div class="card"{{ with .id }} id="{{ . }}"{{ end }}>{{ $inner }}</div>
       {{- end }}
       {{- end }}
     </div>

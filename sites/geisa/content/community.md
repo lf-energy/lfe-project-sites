@@ -1,25 +1,8 @@
 ---
 title: Community
-lead: GEISA is developed in the open by utilities, device makers, and software companies, under neutral governance at LF Energy, part of the Linux Foundation. Your company doesn't have to join LF Energy to take part.
-aside:
-  - title: Talk with the community
-    links:
-      - { label: Discussion list, text: Technical discussion, url: "https://lists.lfenergy.org/g/geisa-discussion", icon: mail }
-      - { label: Industry list, text: For utilities and vendors, url: "https://lists.lfenergy.org/g/geisa-industry", icon: mail }
-      - { label: Slack, text: The GEISA channel on LF Energy Slack, url: "https://lfenergy.slack.com/archives/C07PULLH00P", icon: chat }
-      - { label: Meeting calendar, text: Upcoming meetings on the LFX calendar, url: "https://zoom-lfx.platform.linuxfoundation.org/meetings/geisa?view=month", icon: calendar }
-      - { label: LinkedIn, text: Project news, url: "https://www.linkedin.com/showcase/geisa-project", icon: link }
-  - title: Project facts
-    facts:
-      - { label: Specification license, value: Community Specification }
-      - { label: Code license, value: Apache 2.0 }
-      - { label: Governance, value: Technical Steering Committee }
-blocks:
-  - type: orgs
-    heading: Who's involved
-    intro: Utilities, meter and device makers, and software companies that take part in GEISA.
-    link: { label: See contributor activity on LFX Insights, url: "https://insights.linuxfoundation.org/project/geisa" }
 ---
+
+GEISA is developed in the open by utilities, device makers, and software companies, under neutral governance at LF Energy, part of the Linux Foundation. Your company doesn't have to join LF Energy to take part.
 
 ## Working groups
 
@@ -41,3 +24,23 @@ Most GEISA meetings use Microsoft Teams, since many US utilities restrict Zoom.
 ## Governance
 
 GEISA is an [LF Energy](https://lfenergy.org/projects/geisa/) project, hosted by the Linux Foundation. A Technical Steering Committee guides the project.
+
+## Talk with the community {block="aside"}
+
+- [Discussion list](https://lists.lfenergy.org/g/geisa-discussion) Technical discussion {icon="mail"}
+- [Industry list](https://lists.lfenergy.org/g/geisa-industry) For utilities and vendors {icon="mail"}
+- [Slack](https://lfenergy.slack.com/archives/C07PULLH00P) The GEISA channel on LF Energy Slack {icon="chat"}
+- [Meeting calendar](https://zoom-lfx.platform.linuxfoundation.org/meetings/geisa?view=month) Upcoming meetings on the LFX calendar {icon="calendar"}
+- [LinkedIn](https://www.linkedin.com/showcase/geisa-project) Project news {icon="link"}
+
+## Project facts {block="aside"}
+
+- **Specification license**: Community Specification
+- **Code license**: Apache 2.0
+- **Governance**: Technical Steering Committee
+
+## Who's involved {block="orgs"}
+
+Utilities, meter and device makers, and software companies that take part in GEISA.
+
+[See contributor activity on LFX Insights](https://insights.linuxfoundation.org/project/geisa)

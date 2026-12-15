@@ -1,22 +1,8 @@
 ---
 title: Community
-lead: OpenSynth is developed in the open by grid operators, research institutes, and companies, under neutral governance at LF Energy, part of the Linux Foundation.
-aside:
-  - title: Talk with the community
-    links:
-      - { label: Mailing list, text: News and questions, url: "https://lists.lfenergy.org/g/opensynth-discussion", icon: mail }
-      - { label: Slack, text: The OpenSynth channel on LF Energy Slack, url: "https://lfenergy.slack.com/archives/C09SF8UBUE9", icon: chat }
-      - { label: Community meetings, text: Upcoming meetings on the LFX calendar, url: "https://zoom-lfx.platform.linuxfoundation.org/meetings/opensynth?view=month", icon: calendar }
-  - title: Project facts
-    facts:
-      - { label: Code license, value: Apache 2.0 }
-      - { label: Data license, value: CDLA-Permissive 2.0 }
-blocks:
-  - type: orgs
-    heading: Who's involved
-    intro: Grid operators, research institutes, and companies that contribute models, data, or code to OpenSynth.
-    link: { label: See contributor activity on LFX Insights, url: "https://insights.linuxfoundation.org/project/opensynth" }
 ---
+
+OpenSynth is developed in the open by grid operators, research institutes, and companies, under neutral governance at LF Energy, part of the Linux Foundation.
 
 ## Contribute
 
@@ -29,3 +15,20 @@ Models, tests, datasets, and tutorials are all welcome.
 ## Governance
 
 OpenSynth is an [LF Energy](https://lfenergy.org/projects/opensynth/) project, hosted by the Linux Foundation.
+
+## Talk with the community {block="aside"}
+
+- [Mailing list](https://lists.lfenergy.org/g/opensynth-discussion) News and questions {icon="mail"}
+- [Slack](https://lfenergy.slack.com/archives/C09SF8UBUE9) The OpenSynth channel on LF Energy Slack {icon="chat"}
+- [Community meetings](https://zoom-lfx.platform.linuxfoundation.org/meetings/opensynth?view=month) Upcoming meetings on the LFX calendar {icon="calendar"}
+
+## Project facts {block="aside"}
+
+- **Code license**: Apache 2.0
+- **Data license**: CDLA-Permissive 2.0
+
+## Who's involved {block="orgs"}
+
+Grid operators, research institutes, and companies that contribute models, data, or code to OpenSynth.
+
+[See contributor activity on LFX Insights](https://insights.linuxfoundation.org/project/opensynth)

@@ -6,58 +6,43 @@ To preview locally, install Hugo (extended, v0.146 or later) and run `hugo serve
 
 ## Where things are
 
-| To change | Edit |
+Each page is one Markdown file, written top to bottom in the order it appears on the site.
+
+| Page | File |
 |---|---|
-| A capability (home page and Capabilities page) | `content/capabilities/<name>.md`, one file each |
-| A use case (home page and Use cases page) | `content/use-cases/<name>.md`, one file each |
-| Get started, Community | `content/get-started.md`, `content/community.md` (Markdown) |
+| Home | `content/_index.md` |
+| Capabilities | `content/capabilities/_index.md` |
+| Use cases | `content/use-cases/_index.md` |
+| Get started, Community, Resources | `content/get-started.md`, `content/community.md`, `content/resources.md` |
 | Talks, case studies, articles (Resources page and home page) | `data/resources.yaml` |
 | Organizations and logos in "Who's involved" | `data/organizations.yaml`, logo files in `static/images/orgs/` |
-| Other sections of a page (introductions, the featured deployment, call to action) | the `blocks:` list at the top of `content/_index.md`, `content/capabilities/_index.md`, or `content/use-cases/_index.md` |
-| Menu, footer links, colors | `hugo.toml` |
+| Menu, footer links, colors, tagline | `hugo.toml` |
 
-## A capability
+## How a page is written
 
-Each file in `content/capabilities/` is one card. The first paragraph is the short description shown on the home page and the Capabilities page. Bullets and a final link below it appear only on the Capabilities page.
-
-```markdown
----
-title: Analysis
-icon: analysis
-weight: 10
----
-
-Power flow, state estimation, and short circuit calculation based on IEC 60909, each for balanced or fully asymmetric (per-phase) grids
-
-- Power flow with a choice of methods: Newton-Raphson for any grid, iterative current for fast time series on radial grids, and linear methods for very large numbers of approximate calculations
-- State estimation finds the most probable state of the grid from voltage, power, and current measurements with their uncertainties, and reports how far each measurement is from the estimate
-- Short circuit calculation gives minimum or maximum fault currents under IEC 60909, for three-phase and unbalanced faults, to size conductors and breakers and coordinate protection
-
-[Calculations in the docs](https://power-grid-model.readthedocs.io/en/stable/user_manual/calculations.html)
-```
-
-`weight` sets the order (lower first). `icon` is one of: exchange, analysis, optimize, simulation, diagram, code, chat, mail, calendar, book, shield, users, link, chart. `show: home` or `show: page` limits a card to one place.
-
-## A use case
-
-Each file in `content/use-cases/` is one use case. The first paragraph is the use case itself, shown on the home page and the Use cases page; a case study can be linked at its end in parentheses. Everything after it appears only on the Use cases page: a paragraph of detail, then sources as a list, each `- Type, year: [Title](link)`.
+Each `##` heading is one section of the page. The part in braces after it says what kind of section it is:
 
 ```markdown
----
-title: Daily operations
-weight: 10
----
+## Join the community {block="cta"}
 
-Monitor MV grids in near real time with state estimation from limited measurements, and forecast congestion a day or two ahead to decide how much flexibility to activate and where
+Follow the mailing list, chat on Slack, or join a community meeting.
 
-- LF Energy Summit talk, 2024: [Distribution system analysis using Power Grid Model](https://lfenergysummit2024.sched.com/event/1ehHh/distribution-system-analysis-using-power-grid-model-peter-salemink-alliander)
+[Get involved](/community/) [Slack](https://lfenergy.slack.com/)
 ```
 
-To add a use case or capability, copy an existing file, give it a new name, and change the text and `weight`.
+- To move a section, move its text. To remove one, delete it. To add one, copy a similar section.
+- A line that is only links becomes buttons, or the "more" link of a section with cards.
+- `###` headings inside a section are its items: cards, use cases, options to compare, code samples. The braces after a `###` heading set its icon, label, or link, e.g. `### Analysis {icon="chart"}`.
+- A card or use case is its first paragraph, then any bullets, detail, and sources, each source as `- Type, year: [Title](link)`.
+- Icons: exchange, analysis, optimize, simulation, diagram, code, chat, mail, calendar, book, shield, users, link, chart.
+- A `##` heading with no braces is ordinary text. `{block="aside"}` makes a sidebar panel beside that text: links as `- [Label](link) Short description {icon="book"}`, or facts as `- **License**: Apache 2.0`.
+- `<!-- ... -->` is a note for editors; it doesn't show on the site.
+
+The home page lists capabilities and use cases by title, linking to their pages. If you rename or add one, update that list too.
 
 ## Rules
 
-- **Text fields to keep in sync.** The tagline and the descriptions at the top of the home page match Power Grid Model's project overview at LF Energy, which also feeds the lfenergy.org project page, slides, and printed flyers. To change them, contact LF Energy so every version changes together.
+- **Text fields to keep in sync.** The tagline and description in `hugo.toml` (the home page banner) and the text under "What is Power Grid Model?" on the home page match Power Grid Model's project overview at LF Energy, which also feeds the lfenergy.org project page, slides, and printed flyers. To change them, contact LF Energy so every version changes together.
 - **Logos.** The Power Grid Model logo files are the official ones from [artwork.lfenergy.org](https://artwork.lfenergy.org/); don't edit them. If a logo doesn't show well on a background, change the background instead.
 - **Who's involved.** List only organizations that have agreed to be named publicly, and each one only with its logo.
 - **Claims.** Link a public source (case study, talk, documentation) for each use case and figure.
