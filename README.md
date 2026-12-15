@@ -56,7 +56,7 @@ Carried over from the flyers where the reasoning holds on the web; print-only co
 2. Logos: download the horizontal (color and white) and icon SVGs from `lf-energy/artwork/projects/<project>/` into `static/images/`.
 3. In `hugo.toml`, set the title, tagline, logo paths, links, and `[params.brand]`. Take colors from the logo SVG's `<style>` block. Check small-text colors for contrast against white (`secondaryText` exists for this).
 4. Rewrite `content/` and `data/` from the project's overview in `project-ecosystem` (Messaging and Reference sections only). Record the source commit in `SOURCES.md` and as `sourceCommit` in `hugo.toml`, with `overview` set to the overview's path.
-5. Put each capability and use case in its own file under `content/capabilities/` and `content/use-cases/` (copy an existing site's), and adapt `EDITING.md`.
+5. Write each page as one Markdown file in sections (see "Pages written as Markdown sections"; copy `sites/opengridfm`), and adapt `EDITING.md`.
 6. Run `scripts/check_site.py` and fix what it reports.
 
 ## Pages written as Markdown sections
