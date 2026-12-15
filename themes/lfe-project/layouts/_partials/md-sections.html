@@ -35,7 +35,21 @@
   {{- $c := partial "md-chunk.html" $intro }}
   {{- $first := index $c.links 0 }}
 
-  {{- if eq $type "prose" }}
+  {{- if eq $type "aside" }}
+    {{- /* A sidebar panel beside the page's text: a list of links, each
+           "- [Label](url) Short description {icon="book"}", or facts, each "- **Label**: value". */}}
+    {{- $links := slice }}{{ $facts := slice }}
+    {{- range split $body "\n" }}
+      {{- $line := strings.TrimSpace (replaceRE `^\s*[-*]\s+` "" .) }}
+      {{- range findRESubmatch `^\[([^\]]+)\]\(([^)]+)\)\s*(.*?)\s*(?:\{icon="([^"]*)"\})?$` $line 1 }}
+        {{- $links = $links | append (dict "label" (index . 1) "url" (index . 2) "text" (index . 3) "icon" (index . 4)) }}
+      {{- end }}
+      {{- range findRESubmatch `^\*\*(.+?)\*\*:?\s*(.*)$` $line 1 }}
+        {{- $facts = $facts | append (dict "label" (index . 1) "value" (index . 2)) }}
+      {{- end }}
+    {{- end }}
+    {{- $b = merge $b (dict "title" $b.heading "links" $links "facts" $facts) }}
+  {{- else if eq $type "prose" }}
     {{- $b = merge $b (dict "html" ($page.RenderString (dict "display" "block") $body)) }}
   {{- else if eq $type "hero" }}
     {{- $b = merge $b (dict "title" site.Params.tagline "subtitle" (cond (ne $c.text "") $c.text site.Params.description) "buttons" $c.links) }}
@@ -79,4 +93,25 @@
   {{- if and (eq $type "steps") $first }}{{ $b = merge $b (dict "link" $first) }}{{ end }}
   {{- $blocks = $blocks | append $b }}
 {{- end }}
+{{- /* Text sections in a row become one reading column; sidebar panels sit beside the first one. */}}
+{{- $asides := where $blocks "type" "aside" }}
+{{- $out := slice }}{{ $article := dict }}{{ $used := false }}
+{{- range $blocks }}
+  {{- if eq .type "aside" }}{{ continue }}{{ end }}
+  {{- if eq .type "prose" }}
+    {{- $h := printf "%s%s" (cond (ne .heading "") (printf "<h2 id=\"%s\">%s</h2>\n" (urlize .heading) .heading) "") .html }}
+    {{- if $article }}
+      {{- $article = merge $article (dict "html" (printf "%s\n%s" $article.html $h)) }}
+    {{- else }}
+      {{- $article = dict "type" "article" "html" $h "asides" (cond $used slice $asides) }}
+      {{- $used = true }}
+    {{- end }}
+  {{- else }}
+    {{- with $article }}{{ $out = $out | append (merge . (dict "html" (safeHTML .html))) }}{{ end }}
+    {{- $article = dict }}
+    {{- $out = $out | append . }}
+  {{- end }}
+{{- end }}
+{{- with $article }}{{ $out = $out | append (merge . (dict "html" (safeHTML .html))) }}{{ end }}
+{{- $blocks = $out }}
 {{- return dict "lead" (strings.TrimSpace (index $parts 0)) "blocks" $blocks }}

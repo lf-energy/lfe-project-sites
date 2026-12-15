@@ -1,21 +1,8 @@
 ---
 title: Community
-lead: Grid operators, research institutes, and companies build OpenGridFM in the open, under neutral governance at LF Energy, part of the Linux Foundation.
-aside:
-  - title: Talk with the community
-    links:
-      - { label: Slack, text: The OpenGridFM channel on LF Energy Slack, url: "https://lfenergy.slack.com/archives/C07U2PCSBN1", icon: chat }
-      - { label: Community meetings, text: Upcoming meetings on the LFX calendar, url: "https://zoom-lfx.platform.linuxfoundation.org/meetings/opengridfm?view=month", icon: calendar }
-      - { label: GitHub, text: Issues and pull requests, url: "https://github.com/gridfm", icon: code }
-  - title: Project facts
-    facts:
-      - { label: License, value: Apache 2.0 }
-      - { label: Hosted by, value: LF Energy }
-blocks:
-  - type: orgs
-    heading: Who's involved
-    link: { label: See contributor activity on LFX Insights, url: "https://insights.linuxfoundation.org/project/gridfm" }
 ---
+
+Grid operators, research institutes, and companies build OpenGridFM in the open, under neutral governance at LF Energy, part of the Linux Foundation.
 
 ## Contribute
 
@@ -30,3 +17,20 @@ OpenGridFM is the open source code behind the [GridFM community](https://gridfm.
 ## Governance
 
 OpenGridFM is an [LF Energy](https://lfenergy.org/projects/opengridfm/) project, hosted by the Linux Foundation. Committers are listed in each repository's `COMMITTERS.csv`.
+
+## Talk with the community {block="aside"}
+
+- [Slack](https://lfenergy.slack.com/archives/C07U2PCSBN1) The OpenGridFM channel on LF Energy Slack {icon="chat"}
+- [Community meetings](https://zoom-lfx.platform.linuxfoundation.org/meetings/opengridfm?view=month) Upcoming meetings on the LFX calendar {icon="calendar"}
+- [GitHub](https://github.com/gridfm) Issues and pull requests {icon="code"}
+
+## Project facts {block="aside"}
+
+- **License**: Apache 2.0
+- **Hosted by**: LF Energy
+
+## Who's involved {block="orgs"}
+
+<!-- The logos come from data/organizations.yaml. -->
+
+[See contributor activity on LFX Insights](https://insights.linuxfoundation.org/project/gridfm)

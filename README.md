@@ -61,7 +61,7 @@ Carried over from the flyers where the reasoning holds on the web; print-only co
 
 ## Pages written as Markdown sections
 
-A page can be written top to bottom in plain Markdown instead of a `blocks` list (OpenGridFM's home, Capabilities, and Use cases pages are). Text before the first `##` is the page's lead. Each `## Heading {block="type"}` starts a section shown as that block (types in the table below); a `##` heading without `{block=...}` is ordinary text. Other settings go in the same braces: `{block="cards" columns="2"}`.
+A page can be written top to bottom in plain Markdown instead of a `blocks` list (every OpenGridFM page is). Text before the first `##` is the page's lead. Each `## Heading {block="type"}` starts a section shown as that block (types in the table below); a `##` heading without `{block=...}` is ordinary text. Other settings go in the same braces: `{block="cards" columns="2"}`.
 
 Inside a section:
 
@@ -69,7 +69,10 @@ Inside a section:
 - `### Title {icon="..." meta="..." url="..."}` starts an item: a card, a pipeline step (`label`, `icon`, `url`), a try-it tab (a code block, then a note), a use case (first paragraph, then bullets and sources as `- Type, year: [Title](url)`), or an option in `compare`; `{closing="true"}` marks a `usecases` closing card
 - a list is a `steps` block's lines; in a `spotlight`, `- **value**: label` lines are the facts
 - `![alt](image.png "caption")` is an `intro` image
+- `## Heading {block="aside"}` is a sidebar panel beside the page's text: a list of links, each `- [Label](url) Short description {icon="book"}`, or facts, each `- **Label**: value`
 - HTML comments (`<!-- -->`) are notes for editors and are not shown
+
+`##` sections without a block are the page's text; consecutive ones form one reading column, with the sidebar panels beside the first.
 
 On the home page, the `hero` block shows the tagline and description from `hugo.toml`. A page whose sections have no `{block=...}` braces at all keeps working the old way.
 

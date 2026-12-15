@@ -1,0 +1,33 @@
+{{- /* Text sections of a page (## headings without a block), with any sidebar panels
+       (## Heading {block="aside"}) beside them. Panels: title, links [{label, url, text, icon}],
+       facts [{label, value}]. */ -}}
+{{- $b := .b }}
+<section class="section{{ if .tint }} tinted{{ end }}">
+  <div class="container{{ with $b.asides }} with-aside{{ end }}">
+    <div class="prose">{{ $b.html }}</div>
+    {{- with $b.asides }}
+    <aside class="page-aside">
+      {{- range . }}
+      <div class="aside-panel">
+        <h2>{{ .title }}</h2>
+        {{- with .links }}
+        <ul class="aside-links">
+          {{- range . }}
+          <li><a href="{{ .url | relURL }}">
+            {{- with .icon }}<span class="aside-icon">{{ partial "icon.html" . }}</span>{{ end }}
+            <span><span class="aside-label">{{ .label }}</span>{{ with .text }}<span class="aside-text">{{ . }}</span>{{ end }}</span>
+          </a></li>
+          {{- end }}
+        </ul>
+        {{- end }}
+        {{- with .facts }}
+        <dl class="aside-facts">
+          {{- range . }}<div><dt>{{ .label }}</dt><dd>{{ .value | markdownify }}</dd></div>{{ end }}
+        </dl>
+        {{- end }}
+      </div>
+      {{- end }}
+    </aside>
+    {{- end }}
+  </div>
+</section>

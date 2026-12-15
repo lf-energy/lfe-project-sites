@@ -13,7 +13,7 @@ Each page is one Markdown file, written top to bottom in the order it appears on
 | Home | `content/_index.md` |
 | Capabilities | `content/capabilities/_index.md` |
 | Use cases | `content/use-cases/_index.md` |
-| Vision | `content/vision.md` (the list of problem areas is still in its `blocks:` list) |
+| Vision | `content/vision.md` |
 | Get started, Community | `content/get-started.md`, `content/community.md` |
 | Talks, papers, articles (Resources page and home page) | `data/resources.yaml` |
 | Organizations and logos in "Who's involved" | `data/organizations.yaml`, logo files in `static/images/orgs/` |
@@ -35,6 +35,7 @@ The longer-term goal is a family of grid foundation models that utilities adapt 
 - A line that is only links becomes buttons (or a "more" link under a list of cards).
 - `###` headings inside a section are its items: cards on the Capabilities page, steps in "How it works", tabs in "Try it", use cases on the Use cases page. The braces after a `###` heading set its icon, small label, or link, e.g. `### Benchmarking {icon="chart"}`.
 - Icons: exchange, analysis, optimize, simulation, diagram, code, chat, mail, calendar, book, shield, users, link, chart.
+- A `##` heading with no braces is ordinary text. `{block="aside"}` makes a sidebar panel beside that text: links as `- [Label](link) Short description {icon="book"}`, or facts as `- **License**: Apache 2.0`.
 - `<!-- ... -->` is a note for editors; it doesn't show on the site.
 
 A use case is its first paragraph, then a line of detail, then sources as a list, each `- Type, year: [Title](link)`. If you rename a use case, update its link in "What it's used for" on the home page.
